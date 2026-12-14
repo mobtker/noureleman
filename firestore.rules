@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// مسودة قواعد أمان Firestore لمنصة «اختبر معلوماتك — نور الإيمان والمعرفة».
+// المبدأ: منع افتراضي، والسماح فقط بما يلزم. تُراجع وتُختبر في Firebase
+// Emulator Suite قبل أي نشر إنتاجي. مفاتيح الإجابة والدرجات وفتح المستويات
+// لا يكتبها العميل أبداً؛ تتم عبر Cloud Functions بعد التحقق من الهوية.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // بيانات عامة للعرض: المسابقات والمستويات والأسئلة بلا مفاتيح إجابة
+    match /competitions/{competitionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+
+      match /levels/{levelId} {
+        allow read: if true;
+        allow write: if isAdmin();
+
+        match /questionsPublic/{questionId} {
+          allow read: if true;
+          allow write: if isAdmin();
+        }
+        // مفاتيح الإجابة: لا قراءة ولا كتابة من العميل إطلاقاً
+        match /answerKeys/{questionId} {
+          allow read, write: if false;
+        }
+      }
+    }
+
+    // ملف المستخدم وتقدمه: صاحبه فقط، ولا يكتب الدرجات بنفسه
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid) &&
+        !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['role', 'isAdmin']);
+      allow delete: if isAdmin();
+
+      match /progress/{progressId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow write: if false; // تُكتب من Cloud Functions بعد تصحيح الجولة
+      }
+    }
+
+    // المحاولات: تُنشأ وتُصحح من الخادم فقط
+    match /attempts/{attemptId} {
+      allow read: if signedIn() &&
+        (resource.data.uid == request.auth.uid || isAdmin());
+      allow write: if false;
+    }
+
+    // لوحة الصدارة: قراءة عامة، كتابة من الخادم فقط
+    match /leaderboards/{competitionId}/entries/{uid} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // الشهادات: تحقق عام برقمها دون بيانات خاصة، إصدار من الخادم فقط
+    match /certificates/{certificateId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // إعدادات الموقع العامة
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // أدوار الإدارة وسجل التدقيق: لا وصول من العميل
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+    match /adminAuditLogs/{eventId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // منع افتراضي لكل ما عدا ذلك
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
