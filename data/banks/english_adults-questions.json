@@ -1,0 +1,4544 @@
+{
+ "levels": [
+  {
+   "id": "eng1",
+   "title": "المستوى الأول · أساسيات متقدمة",
+   "subtitle": "شرط ومبني للمجهول وكلام منقول ومفردات أساسية للكبار",
+   "icon": "A"
+  },
+  {
+   "id": "eng2",
+   "title": "المستوى الثاني · قواعد ومفردات أوسع",
+   "subtitle": "قلب وافتراض وأفعال ناقصة تامة وتعبيرات اصطلاحية",
+   "icon": "B"
+  },
+  {
+   "id": "eng3",
+   "title": "المستوى الثالث · تراكيب دقيقة",
+   "subtitle": "جمل اسم الفاعل وفروق دقيقة وفهم مقروء قصير",
+   "icon": "C"
+  },
+  {
+   "id": "eng4",
+   "title": "المستوى الرابع · إنجليزية متقدمة",
+   "subtitle": "مفردات أكاديمية وتراكيب رسمية وفهم مقروء",
+   "icon": "D"
+  },
+  {
+   "id": "eng5",
+   "title": "المستوى الخامس · إتقان وأدب",
+   "subtitle": "تراكيب عليا ومتلازمات وأدب إنجليزي مشهور",
+   "icon": "E"
+  }
+ ],
+ "questions": [
+  {
+   "id": "english_adults-00001",
+   "levelId": "eng1",
+   "question": "If she ___ earlier, she would not have missed the train.",
+   "options": [
+    "leaves",
+    "left",
+    "would leave",
+    "had left"
+   ],
+   "answerIndex": 3,
+   "explanation": "في الشرط الثالث نستخدم had + التصريف الثالث للماضي غير الحقيقي.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الثالث"
+  },
+  {
+   "id": "english_adults-00002",
+   "levelId": "eng1",
+   "question": "If I ___ you, I would apologise at once.",
+   "options": [
+    "am",
+    "was being",
+    "were",
+    "be"
+   ],
+   "answerIndex": 2,
+   "explanation": "في الشرط الثاني الافتراضي نستخدم were مع جميع الضمائر في الأسلوب الرسمي.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الثاني"
+  },
+  {
+   "id": "english_adults-00003",
+   "levelId": "eng1",
+   "question": "The report ___ by the committee yesterday.",
+   "options": [
+    "was approved",
+    "approved",
+    "has approve",
+    "is approving"
+   ],
+   "answerIndex": 0,
+   "explanation": "المبني للمجهول في الماضي: was + التصريف الثالث.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00004",
+   "levelId": "eng1",
+   "question": "This bridge ___ in 1960.",
+   "options": [
+    "built",
+    "has build",
+    "is building",
+    "was built"
+   ],
+   "answerIndex": 3,
+   "explanation": "حدث ماضٍ مجهول الفاعل فيتطلب was built.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00005",
+   "levelId": "eng1",
+   "question": "She said that she ___ tired.",
+   "options": [
+    "was",
+    "is being",
+    "will be yesterday",
+    "be"
+   ],
+   "answerIndex": 0,
+   "explanation": "عند نقل الكلام يتحول المضارع is إلى الماضي was.",
+   "reference": "Grammar: Reported Speech",
+   "topic": "الكلام المنقول"
+  },
+  {
+   "id": "english_adults-00006",
+   "levelId": "eng1",
+   "question": "He asked me where I ___.",
+   "options": [
+    "do live",
+    "lived",
+    "live yesterday",
+    "am live"
+   ],
+   "answerIndex": 1,
+   "explanation": "في السؤال المنقول يتحول المضارع إلى ماضٍ ويعود ترتيب الجملة خبرياً.",
+   "reference": "Grammar: Reported Speech",
+   "topic": "الكلام المنقول"
+  },
+  {
+   "id": "english_adults-00007",
+   "levelId": "eng1",
+   "question": "The man ___ car was stolen called the police.",
+   "options": [
+    "whose",
+    "who",
+    "whom",
+    "which"
+   ],
+   "answerIndex": 0,
+   "explanation": "whose تفيد الملكية قبل الاسم car.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00008",
+   "levelId": "eng1",
+   "question": "The book ___ you lent me was fascinating.",
+   "options": [
+    "what",
+    "whose",
+    "that",
+    "whom"
+   ],
+   "answerIndex": 2,
+   "explanation": "that تحل محل المفعول به في جملة الوصل المحددة.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00009",
+   "levelId": "eng1",
+   "question": "You ___ smoke here; it is strictly forbidden.",
+   "options": [
+    "don't have to",
+    "mustn't",
+    "needn't",
+    "wouldn't"
+   ],
+   "answerIndex": 1,
+   "explanation": "mustn't تعني المنع، بينما don't have to تعني عدم الضرورة.",
+   "reference": "Grammar: Modals",
+   "topic": "الأفعال الناقصة"
+  },
+  {
+   "id": "english_adults-00010",
+   "levelId": "eng1",
+   "question": "He ___ have forgotten; he never misses meetings.",
+   "options": [
+    "can't",
+    "couldn't to",
+    "mustn't to",
+    "shouldn't to"
+   ],
+   "answerIndex": 0,
+   "explanation": "can't have + التصريف الثالث تنفي إمكان حدوث أمر ماضٍ.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00011",
+   "levelId": "eng1",
+   "question": "I look forward to ___ from you soon.",
+   "options": [
+    "hear",
+    "heard",
+    "hearing",
+    "be hear"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد look forward to يأتي اسم أو فعل مضاف إليه ing لأن to حرف جر هنا.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00012",
+   "levelId": "eng1",
+   "question": "She decided ___ a new course.",
+   "options": [
+    "taking to",
+    "take yesterday",
+    "taken",
+    "to take"
+   ],
+   "answerIndex": 3,
+   "explanation": "يتبع decide المصدر بـ to.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00013",
+   "levelId": "eng1",
+   "question": "He avoided ___ the question.",
+   "options": [
+    "to answer",
+    "answer",
+    "answered",
+    "answering"
+   ],
+   "answerIndex": 3,
+   "explanation": "يتبع avoid فعلاً مضافاً إليه ing.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00014",
+   "levelId": "eng1",
+   "question": "___ sun rises in the east.",
+   "options": [
+    "A",
+    "An",
+    "No article needed here as a name",
+    "The"
+   ],
+   "answerIndex": 3,
+   "explanation": "نستخدم the مع الأجرام الفريدة مثل الشمس.",
+   "reference": "Grammar: Articles",
+   "topic": "أدوات التعريف والتنكير"
+  },
+  {
+   "id": "english_adults-00015",
+   "levelId": "eng1",
+   "question": "She is ___ honest person.",
+   "options": [
+    "an",
+    "a",
+    "the one",
+    "one of"
+   ],
+   "answerIndex": 0,
+   "explanation": "an قبل صوت متحرك، وحرف h في honest صامت.",
+   "reference": "Grammar: Articles",
+   "topic": "أدوات التعريف والتنكير"
+  },
+  {
+   "id": "english_adults-00016",
+   "levelId": "eng1",
+   "question": "He is good ___ mathematics.",
+   "options": [
+    "in at",
+    "on",
+    "at",
+    "for at"
+   ],
+   "answerIndex": 2,
+   "explanation": "التركيب الثابت good at بمعنى ماهر في.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00017",
+   "levelId": "eng1",
+   "question": "She depends ___ her parents financially.",
+   "options": [
+    "of",
+    "on",
+    "from on",
+    "at"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب الثابت depend on بمعنى يعتمد على.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00018",
+   "levelId": "eng1",
+   "question": "Please fill ___ this form.",
+   "options": [
+    "up in",
+    "on in",
+    "in",
+    "over in"
+   ],
+   "answerIndex": 2,
+   "explanation": "fill in تعني يملأ استمارة.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00019",
+   "levelId": "eng1",
+   "question": "The meeting was put ___ until Friday.",
+   "options": [
+    "out off",
+    "up off",
+    "down off",
+    "off"
+   ],
+   "answerIndex": 3,
+   "explanation": "put off تعني يؤجل.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00020",
+   "levelId": "eng1",
+   "question": "We ran ___ of milk this morning.",
+   "options": [
+    "away out",
+    "out",
+    "off out",
+    "over out"
+   ],
+   "answerIndex": 1,
+   "explanation": "run out of تعني ينفد منه الشيء.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00021",
+   "levelId": "eng1",
+   "question": "Which word is closest in meaning to 'rapid'?",
+   "options": [
+    "swift",
+    "slow",
+    "weak",
+    "late"
+   ],
+   "answerIndex": 0,
+   "explanation": "swift مرادف rapid بمعنى سريع.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00022",
+   "levelId": "eng1",
+   "question": "Which word is closest in meaning to 'generous'?",
+   "options": [
+    "selfish",
+    "giving",
+    "careful with money",
+    "proud"
+   ],
+   "answerIndex": 1,
+   "explanation": "generous تعني كريماً معطاءً.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00023",
+   "levelId": "eng1",
+   "question": "Which word is the opposite of 'scarce'?",
+   "options": [
+    "rare",
+    "limited",
+    "costly",
+    "plentiful"
+   ],
+   "answerIndex": 3,
+   "explanation": "scarce تعني نادراً قليلاً، وعكسها plentiful وفير.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00024",
+   "levelId": "eng1",
+   "question": "Which word is the opposite of 'transparent'?",
+   "options": [
+    "clear",
+    "opaque",
+    "bright",
+    "fragile"
+   ],
+   "answerIndex": 1,
+   "explanation": "opaque تعني معتماً لا يسمح بمرور الضوء.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00025",
+   "levelId": "eng1",
+   "question": "To 'break the ice' means to ___.",
+   "options": [
+    "start an argument",
+    "end a friendship",
+    "ease initial social awkwardness",
+    "tell a secret"
+   ],
+   "answerIndex": 2,
+   "explanation": "تعبير اصطلاحي يعني كسر الجليد وتخفيف التوتر في بداية التعارف.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00026",
+   "levelId": "eng1",
+   "question": "'Once in a blue moon' means ___.",
+   "options": [
+    "every night",
+    "quite often",
+    "very rarely",
+    "without warning"
+   ],
+   "answerIndex": 2,
+   "explanation": "يعني نادراً جداً.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00027",
+   "levelId": "eng1",
+   "question": "Choose the correct sentence about a new policy.",
+   "options": [
+    "The new policy will effect thousands of workers.",
+    "The new policy will affect thousands of workers.",
+    "The new policy will affects thousands of workers.",
+    "The new policy will affected thousands of workers."
+   ],
+   "answerIndex": 1,
+   "explanation": "affect فعل بمعنى يؤثر، وeffect غالباً اسم بمعنى الأثر.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00028",
+   "levelId": "eng1",
+   "question": "The medicine had a positive ___ on her health.",
+   "options": [
+    "affect",
+    "effect",
+    "effective",
+    "affective"
+   ],
+   "answerIndex": 1,
+   "explanation": "effect اسم بمعنى الأثر أو النتيجة.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00029",
+   "levelId": "eng1",
+   "question": "An ___ car uses little fuel.",
+   "options": [
+    "economical",
+    "economic",
+    "economy",
+    "economics"
+   ],
+   "answerIndex": 0,
+   "explanation": "economical تعني موفراً غير مسرف، وeconomic تتعلق بالاقتصاد.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00030",
+   "levelId": "eng1",
+   "question": "___ news surprised everyone.",
+   "options": [
+    "A",
+    "An",
+    "These",
+    "The"
+   ],
+   "answerIndex": 3,
+   "explanation": "news اسم لا يعد، فلا يسبق بـ a أو an.",
+   "reference": "Grammar: Articles",
+   "topic": "أدوات التعريف والتنكير"
+  },
+  {
+   "id": "english_adults-00031",
+   "levelId": "eng1",
+   "question": "Neither of the answers ___ correct.",
+   "options": [
+    "is",
+    "are",
+    "were",
+    "have been"
+   ],
+   "answerIndex": 0,
+   "explanation": "neither مفردة المعنى في الإنجليزية الرسمية فيتبعها is.",
+   "reference": "Grammar: Subject-Verb Agreement",
+   "topic": "مطابقة الفاعل والفعل"
+  },
+  {
+   "id": "english_adults-00032",
+   "levelId": "eng1",
+   "question": "Each of the students ___ a locker.",
+   "options": [
+    "has",
+    "have",
+    "are having",
+    "were"
+   ],
+   "answerIndex": 0,
+   "explanation": "each مفرد فيتبعه has.",
+   "reference": "Grammar: Subject-Verb Agreement",
+   "topic": "مطابقة الفاعل والفعل"
+  },
+  {
+   "id": "english_adults-00033",
+   "levelId": "eng1",
+   "question": "By this time tomorrow, we ___ in Cairo.",
+   "options": [
+    "arrive yesterday",
+    "will be arriving",
+    "arrived",
+    "are arrive"
+   ],
+   "answerIndex": 1,
+   "explanation": "المستقبل المستمر يصف حدثاً جارياً في وقت محدد مستقبلاً.",
+   "reference": "Grammar: Future Forms",
+   "topic": "صيغ المستقبل"
+  },
+  {
+   "id": "english_adults-00034",
+   "levelId": "eng1",
+   "question": "I have lived here ___ 2015.",
+   "options": [
+    "for",
+    "from since",
+    "since",
+    "until since"
+   ],
+   "answerIndex": 2,
+   "explanation": "since تسبق نقطة بداية محددة في الزمن.",
+   "reference": "Grammar: Present Perfect",
+   "topic": "المضارع التام"
+  },
+  {
+   "id": "english_adults-00035",
+   "levelId": "eng1",
+   "question": "She has worked here ___ ten years.",
+   "options": [
+    "since",
+    "during for",
+    "by for",
+    "for"
+   ],
+   "answerIndex": 3,
+   "explanation": "for تسبق مدة زمنية.",
+   "reference": "Grammar: Present Perfect",
+   "topic": "المضارع التام"
+  },
+  {
+   "id": "english_adults-00036",
+   "levelId": "eng1",
+   "question": "When I arrived, they ___ dinner.",
+   "options": [
+    "have yesterday",
+    "were having",
+    "had have",
+    "are have"
+   ],
+   "answerIndex": 1,
+   "explanation": "الماضي المستمر لحدث كان جارياً عند حدث ماضٍ آخر.",
+   "reference": "Grammar: Past Continuous",
+   "topic": "الماضي المستمر"
+  },
+  {
+   "id": "english_adults-00037",
+   "levelId": "eng1",
+   "question": "He is taller ___ his brother.",
+   "options": [
+    "than",
+    "then",
+    "from than",
+    "as than"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد صفة المقارنة taller نستخدم than.",
+   "reference": "Grammar: Comparatives",
+   "topic": "المقارنة"
+  },
+  {
+   "id": "english_adults-00038",
+   "levelId": "eng1",
+   "question": "This is the ___ book I have ever read.",
+   "options": [
+    "better",
+    "goodest",
+    "best",
+    "most good"
+   ],
+   "answerIndex": 2,
+   "explanation": "صيغة التفضيل من good هي best.",
+   "reference": "Grammar: Superlatives",
+   "topic": "التفضيل"
+  },
+  {
+   "id": "english_adults-00039",
+   "levelId": "eng1",
+   "question": "The more you practise, ___ you become.",
+   "options": [
+    "better the",
+    "the best",
+    "more better",
+    "the better"
+   ],
+   "answerIndex": 3,
+   "explanation": "تركيب the more ... the better يفيد التناسب الطردي.",
+   "reference": "Grammar: Comparatives",
+   "topic": "المقارنة"
+  },
+  {
+   "id": "english_adults-00040",
+   "levelId": "eng1",
+   "question": "She speaks English ___ fluently than her sister.",
+   "options": [
+    "most",
+    "more",
+    "mucher",
+    "very more"
+   ],
+   "answerIndex": 1,
+   "explanation": "مع الظرف fluently نستخدم more للمقارنة.",
+   "reference": "Grammar: Comparatives",
+   "topic": "المقارنة"
+  },
+  {
+   "id": "english_adults-00041",
+   "levelId": "eng1",
+   "question": "I wish I ___ more time to read.",
+   "options": [
+    "have yesterday",
+    "will have yesterday",
+    "had",
+    "am have"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد wish للماضي غير الحقيقي نستخدم الماضي البسيط.",
+   "reference": "Grammar: Wishes",
+   "topic": "التمني"
+  },
+  {
+   "id": "english_adults-00042",
+   "levelId": "eng1",
+   "question": "It's time we ___ home.",
+   "options": [
+    "go yesterday",
+    "will went",
+    "went",
+    "going"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد It's time نستخدم الماضي البسيط لمعنى الحاضر.",
+   "reference": "Grammar: Unreal Past",
+   "topic": "الماضي غير الحقيقي"
+  },
+  {
+   "id": "english_adults-00043",
+   "levelId": "eng1",
+   "question": "Unless you hurry, you ___ late.",
+   "options": [
+    "would be yesterday",
+    "are being yesterday",
+    "be",
+    "will be"
+   ],
+   "answerIndex": 3,
+   "explanation": "unless تعني إن لم، ويتبعها مضارع ثم مستقبل في الجواب.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الأول"
+  },
+  {
+   "id": "english_adults-00044",
+   "levelId": "eng1",
+   "question": "Provided that you study, you ___ succeed.",
+   "options": [
+    "will",
+    "would yesterday",
+    "succeeded",
+    "succeeding"
+   ],
+   "answerIndex": 0,
+   "explanation": "provided that بمعنى بشرط أن في الشرط الأول.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الأول"
+  },
+  {
+   "id": "english_adults-00045",
+   "levelId": "eng1",
+   "question": "The house ___ roof was damaged needs repair.",
+   "options": [
+    "which its",
+    "whose",
+    "who",
+    "whom"
+   ],
+   "answerIndex": 1,
+   "explanation": "whose للملكية حتى مع غير العاقل في الأسلوب الرسمي.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00046",
+   "levelId": "eng1",
+   "question": "She is the teacher ___ helped me most.",
+   "options": [
+    "whose",
+    "who",
+    "which",
+    "whom help"
+   ],
+   "answerIndex": 1,
+   "explanation": "who فاعل عاقل في جملة الوصل.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00047",
+   "levelId": "eng1",
+   "question": "Coffee ___ in Brazil.",
+   "options": [
+    "is grown",
+    "grows by people",
+    "is grow",
+    "grew by"
+   ],
+   "answerIndex": 0,
+   "explanation": "المبني للمجهول في المضارع: is + التصريف الثالث.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00048",
+   "levelId": "eng1",
+   "question": "The letters ___ every morning.",
+   "options": [
+    "deliver by postman",
+    "is delivered",
+    "delivering",
+    "are delivered"
+   ],
+   "answerIndex": 3,
+   "explanation": "letters جمع، فالمبني للمجهول المضارع are delivered.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00049",
+   "levelId": "eng1",
+   "question": "He told me ___ wait outside.",
+   "options": [
+    "that to",
+    "for to",
+    "to",
+    "me to wait him"
+   ],
+   "answerIndex": 2,
+   "explanation": "tell someone to do something تركيب ثابت.",
+   "reference": "Grammar: Reported Speech",
+   "topic": "الكلام المنقول"
+  },
+  {
+   "id": "english_adults-00050",
+   "levelId": "eng1",
+   "question": "She asked if I ___ ready.",
+   "options": [
+    "am yesterday",
+    "be",
+    "was",
+    "will was"
+   ],
+   "answerIndex": 2,
+   "explanation": "if في السؤال المنقول بنعم أو لا مع تحويل الزمن للماضي.",
+   "reference": "Grammar: Reported Speech",
+   "topic": "الكلام المنقول"
+  },
+  {
+   "id": "english_adults-00051",
+   "levelId": "eng1",
+   "question": "You had better ___ a doctor.",
+   "options": [
+    "to see",
+    "seeing",
+    "see",
+    "seen"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد had better يأتي المصدر دون to.",
+   "reference": "Grammar: Modals",
+   "topic": "الأفعال الناقصة"
+  },
+  {
+   "id": "english_adults-00052",
+   "levelId": "eng1",
+   "question": "I'd rather ___ at home tonight.",
+   "options": [
+    "to stay",
+    "staying to",
+    "stayed to",
+    "stay"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد would rather يأتي المصدر دون to.",
+   "reference": "Grammar: Modals",
+   "topic": "الأفعال الناقصة"
+  },
+  {
+   "id": "english_adults-00053",
+   "levelId": "eng1",
+   "question": "He used to ___ football every week.",
+   "options": [
+    "play",
+    "playing to",
+    "played to",
+    "plays"
+   ],
+   "answerIndex": 0,
+   "explanation": "used to + مصدر لعادة ماضية منقطعة.",
+   "reference": "Grammar: Past Habits",
+   "topic": "عادات الماضي"
+  },
+  {
+   "id": "english_adults-00054",
+   "levelId": "eng1",
+   "question": "I am used to ___ up early.",
+   "options": [
+    "get to",
+    "got",
+    "gets",
+    "getting"
+   ],
+   "answerIndex": 3,
+   "explanation": "be used to + ing تعني معتاد على.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00055",
+   "levelId": "eng1",
+   "question": "She stopped ___ because she was tired; she sat down to rest.",
+   "options": [
+    "to work",
+    "working",
+    "work yesterday",
+    "worked to"
+   ],
+   "answerIndex": 1,
+   "explanation": "stop + ing تعني التوقف عن الفعل نفسه.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00056",
+   "levelId": "eng1",
+   "question": "He stopped ___ some water on his way home.",
+   "options": [
+    "to buy",
+    "buying to",
+    "buy yesterday",
+    "bought"
+   ],
+   "answerIndex": 0,
+   "explanation": "stop to do تعني التوقف لغرض فعل آخر.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00057",
+   "levelId": "eng1",
+   "question": "Remember ___ the door when you leave.",
+   "options": [
+    "locking to",
+    "to lock",
+    "lock yesterday",
+    "locked to"
+   ],
+   "answerIndex": 1,
+   "explanation": "remember to do تعني تذكر أن تفعل مستقبلاً.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00058",
+   "levelId": "eng1",
+   "question": "I remember ___ him at the conference last year.",
+   "options": [
+    "meeting",
+    "to meet yesterday",
+    "meet",
+    "met to"
+   ],
+   "answerIndex": 0,
+   "explanation": "remember + ing تعني تذكر حدثاً ماضياً.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00059",
+   "levelId": "eng1",
+   "question": "Which collocation with 'decision' is correct?",
+   "options": [
+    "do a decision",
+    "make a homework",
+    "do a mistake in decision",
+    "make a decision"
+   ],
+   "answerIndex": 3,
+   "explanation": "التركيب الثابت make a decision يتخذ قراراً.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00060",
+   "levelId": "eng1",
+   "question": "Which collocation with 'photo' is correct?",
+   "options": [
+    "make a photo",
+    "do a photo",
+    "take a photo",
+    "catch a photo by hand"
+   ],
+   "answerIndex": 2,
+   "explanation": "التركيب الثابت take a photo يلتقط صورة.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00061",
+   "levelId": "eng2",
+   "question": "Had I known about the delay, I ___ another route.",
+   "options": [
+    "will take",
+    "would have taken",
+    "take",
+    "would take yesterday"
+   ],
+   "answerIndex": 1,
+   "explanation": "قلب الشرط Had I known يعادل If I had known في الشرط الثالث.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00062",
+   "levelId": "eng2",
+   "question": "Never ___ such a beautiful sunset.",
+   "options": [
+    "I have seen never",
+    "have I seen",
+    "did I saw",
+    "I seen"
+   ],
+   "answerIndex": 1,
+   "explanation": "بعد Never في بداية الجملة يحدث قلب: have I seen.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00063",
+   "levelId": "eng2",
+   "question": "Seldom ___ late for work.",
+   "options": [
+    "he is seldom",
+    "does he is",
+    "he does be",
+    "is he"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد Seldom يحدث قلب الفعل المساعد والفاعل.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00064",
+   "levelId": "eng2",
+   "question": "The committee suggested that the report ___ revised.",
+   "options": [
+    "is being yesterday",
+    "was revise",
+    "revises",
+    "be"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد suggest that نستخدم صيغة الافتراض be في الأسلوب الرسمي.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00065",
+   "levelId": "eng2",
+   "question": "It is essential that he ___ on time.",
+   "options": [
+    "arrive",
+    "arrives yesterday",
+    "arriving",
+    "to arrives"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد It is essential that نستخدم المصدر دون to في الافتراض الرسمي.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00066",
+   "levelId": "eng2",
+   "question": "She demanded that the money ___ immediately.",
+   "options": [
+    "be returned",
+    "returns",
+    "is return yesterday",
+    "returning"
+   ],
+   "answerIndex": 0,
+   "explanation": "الافتراض في المبني للمجهول: be + التصريف الثالث.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00067",
+   "levelId": "eng2",
+   "question": "He must have left early; his car is gone. This expresses ___.",
+   "options": [
+    "an obligation in the past",
+    "permission",
+    "a future plan",
+    "a confident deduction about the past"
+   ],
+   "answerIndex": 3,
+   "explanation": "must have + التصريف الثالث استنتاج شبه مؤكد عن الماضي.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00068",
+   "levelId": "eng2",
+   "question": "You should have told me earlier. This expresses ___.",
+   "options": [
+    "a future duty",
+    "criticism of a past omission",
+    "permission",
+    "ability"
+   ],
+   "answerIndex": 1,
+   "explanation": "should have + التصريف الثالث لوم على ما لم يحدث.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00069",
+   "levelId": "eng2",
+   "question": "She might have missed the bus; I am not sure. This expresses ___.",
+   "options": [
+    "possibility about the past",
+    "certainty",
+    "prohibition",
+    "habit"
+   ],
+   "answerIndex": 0,
+   "explanation": "might have + التصريف الثالث احتمال ماضٍ غير مؤكد.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00070",
+   "levelId": "eng2",
+   "question": "The new law is expected ___ next month.",
+   "options": [
+    "to pass by them",
+    "passing",
+    "to be passed",
+    "be pass"
+   ],
+   "answerIndex": 2,
+   "explanation": "المصدر المبني للمجهول to be passed.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00071",
+   "levelId": "eng2",
+   "question": "He is believed ___ the country.",
+   "options": [
+    "to leaving",
+    "have leave",
+    "left to",
+    "to have left"
+   ],
+   "answerIndex": 3,
+   "explanation": "تركيب is believed to have left لماضٍ منقول.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00072",
+   "levelId": "eng2",
+   "question": "The project needs ___ before Friday.",
+   "options": [
+    "to finishing",
+    "finish yesterday",
+    "finished to",
+    "finishing"
+   ],
+   "answerIndex": 3,
+   "explanation": "need + ing بمعنى يحتاج أن يُنجز.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00073",
+   "levelId": "eng2",
+   "question": "I regret ___ you that your application was unsuccessful.",
+   "options": [
+    "informing yesterday",
+    "inform",
+    "to inform",
+    "informed to"
+   ],
+   "answerIndex": 2,
+   "explanation": "regret to inform صيغة رسمية للأسف عند إبلاغ خبر.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00074",
+   "levelId": "eng2",
+   "question": "She denied ___ the money.",
+   "options": [
+    "to take yesterday",
+    "take",
+    "taking",
+    "taken to"
+   ],
+   "answerIndex": 2,
+   "explanation": "يتبع deny فعل ing.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00075",
+   "levelId": "eng2",
+   "question": "He admitted ___ a mistake.",
+   "options": [
+    "to make yesterday",
+    "make",
+    "making",
+    "made to"
+   ],
+   "answerIndex": 2,
+   "explanation": "يتبع admit فعل ing.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00076",
+   "levelId": "eng2",
+   "question": "The students, ___ had studied hard, passed easily.",
+   "options": [
+    "who",
+    "that they",
+    "whose",
+    "whom"
+   ],
+   "answerIndex": 0,
+   "explanation": "who فاعل في جملة وصل غير محددة بعد فاصلة.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00077",
+   "levelId": "eng2",
+   "question": "The city ___ I was born has changed greatly.",
+   "options": [
+    "which there",
+    "where",
+    "that there",
+    "whose"
+   ],
+   "answerIndex": 1,
+   "explanation": "where تحل محل in which للمكان.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00078",
+   "levelId": "eng2",
+   "question": "The reason ___ he resigned remains unclear.",
+   "options": [
+    "which reason",
+    "what",
+    "whose",
+    "why"
+   ],
+   "answerIndex": 3,
+   "explanation": "why بعد reason في جملة الوصل.",
+   "reference": "Grammar: Relative Clauses",
+   "topic": "جمل الوصل"
+  },
+  {
+   "id": "english_adults-00079",
+   "levelId": "eng2",
+   "question": "___ the bad weather, the match continued.",
+   "options": [
+    "Despite",
+    "Although",
+    "Because",
+    "Unless"
+   ],
+   "answerIndex": 0,
+   "explanation": "Despite يتبعها اسم، بينما Although يتبعها جملة.",
+   "reference": "Grammar: Linking Words",
+   "topic": "أدوات الربط"
+  },
+  {
+   "id": "english_adults-00080",
+   "levelId": "eng2",
+   "question": "___ he was ill, he attended the meeting.",
+   "options": [
+    "Despite of",
+    "In spite",
+    "Because of he",
+    "Although"
+   ],
+   "answerIndex": 3,
+   "explanation": "Although يتبعها فاعل وفعل.",
+   "reference": "Grammar: Linking Words",
+   "topic": "أدوات الربط"
+  },
+  {
+   "id": "english_adults-00081",
+   "levelId": "eng2",
+   "question": "She studied hard ___ pass the exam.",
+   "options": [
+    "so to",
+    "for to pass she",
+    "in order passing",
+    "in order to"
+   ],
+   "answerIndex": 3,
+   "explanation": "in order to + مصدر لبيان الغرض.",
+   "reference": "Grammar: Purpose Clauses",
+   "topic": "جمل الغرض"
+  },
+  {
+   "id": "english_adults-00082",
+   "levelId": "eng2",
+   "question": "He spoke slowly ___ everyone could understand.",
+   "options": [
+    "in order to everyone",
+    "so that",
+    "so as everyone",
+    "for that"
+   ],
+   "answerIndex": 1,
+   "explanation": "so that يتبعها جملة كاملة لبيان الغرض.",
+   "reference": "Grammar: Purpose Clauses",
+   "topic": "جمل الغرض"
+  },
+  {
+   "id": "english_adults-00083",
+   "levelId": "eng2",
+   "question": "If only I ___ harder last year.",
+   "options": [
+    "study yesterday",
+    "would study yesterday",
+    "had studied",
+    "am studying"
+   ],
+   "answerIndex": 2,
+   "explanation": "If only + الماضي التام للندم على الماضي.",
+   "reference": "Grammar: Wishes",
+   "topic": "التمني"
+  },
+  {
+   "id": "english_adults-00084",
+   "levelId": "eng2",
+   "question": "I wish it ___ raining; I want to go out.",
+   "options": [
+    "would stop",
+    "stops yesterday",
+    "will stops",
+    "stopped to"
+   ],
+   "answerIndex": 0,
+   "explanation": "wish + would لتمني تغير مستقبلي مزعج.",
+   "reference": "Grammar: Wishes",
+   "topic": "التمني"
+  },
+  {
+   "id": "english_adults-00085",
+   "levelId": "eng2",
+   "question": "Were she to apply, she ___ the job.",
+   "options": [
+    "will gets",
+    "gets yesterday",
+    "would get",
+    "got yesterday"
+   ],
+   "answerIndex": 2,
+   "explanation": "قلب Were she to apply شرط ثانٍ رسمي.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الثاني"
+  },
+  {
+   "id": "english_adults-00086",
+   "levelId": "eng2",
+   "question": "Should you need help, ___ me.",
+   "options": [
+    "call",
+    "you calls",
+    "calling",
+    "called"
+   ],
+   "answerIndex": 0,
+   "explanation": "Should you need تعادل If you should need في الأسلوب الرسمي.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الرسمي"
+  },
+  {
+   "id": "english_adults-00087",
+   "levelId": "eng2",
+   "question": "If he had saved money, he ___ rich now.",
+   "options": [
+    "would be",
+    "would have been yesterday only",
+    "will be yesterday",
+    "is being"
+   ],
+   "answerIndex": 0,
+   "explanation": "شرط مختلط: ماضٍ غير حقيقي ونتيجة حاضرة would be.",
+   "reference": "Grammar: Mixed Conditionals",
+   "topic": "الشرط المختلط"
+  },
+  {
+   "id": "english_adults-00088",
+   "levelId": "eng2",
+   "question": "If she were more careful, she ___ that mistake yesterday.",
+   "options": [
+    "would not have made",
+    "will not make yesterday",
+    "does not made",
+    "would not makes"
+   ],
+   "answerIndex": 0,
+   "explanation": "شرط مختلط: صفة حاضرة ونتيجة ماضية would have made.",
+   "reference": "Grammar: Mixed Conditionals",
+   "topic": "الشرط المختلط"
+  },
+  {
+   "id": "english_adults-00089",
+   "levelId": "eng2",
+   "question": "Which word is closest in meaning to 'inevitable'?",
+   "options": [
+    "unlikely",
+    "temporary",
+    "unavoidable",
+    "optional"
+   ],
+   "answerIndex": 2,
+   "explanation": "inevitable تعني حتمياً لا مفر منه.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00090",
+   "levelId": "eng2",
+   "question": "Which word is closest in meaning to 'reluctant'?",
+   "options": [
+    "unwilling",
+    "eager",
+    "confident",
+    "careless"
+   ],
+   "answerIndex": 0,
+   "explanation": "reluctant تعني متردداً غير راغب.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00091",
+   "levelId": "eng2",
+   "question": "Which word is closest in meaning to 'meticulous'?",
+   "options": [
+    "quick and careless",
+    "generous",
+    "very careful and precise",
+    "noisy"
+   ],
+   "answerIndex": 2,
+   "explanation": "meticulous تعني دقيقاً شديد العناية بالتفاصيل.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00092",
+   "levelId": "eng2",
+   "question": "Which word is the opposite of 'expand'?",
+   "options": [
+    "extend",
+    "contract",
+    "increase",
+    "widen"
+   ],
+   "answerIndex": 1,
+   "explanation": "contract عكس expand بمعنى ينكمش أو يتقلص.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00093",
+   "levelId": "eng2",
+   "question": "Which word is the opposite of 'ancient'?",
+   "options": [
+    "old",
+    "modern",
+    "antique",
+    "historic"
+   ],
+   "answerIndex": 1,
+   "explanation": "modern عكس ancient.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00094",
+   "levelId": "eng2",
+   "question": "To 'let the cat out of the bag' means to ___.",
+   "options": [
+    "buy a pet",
+    "start a fight",
+    "hide the truth",
+    "reveal a secret accidentally"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني إفشاء سر دون قصد.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00095",
+   "levelId": "eng2",
+   "question": "'To cost an arm and a leg' means to be ___.",
+   "options": [
+    "very cheap",
+    "physically painful",
+    "very expensive",
+    "easy to buy"
+   ],
+   "answerIndex": 2,
+   "explanation": "يعني باهظ الثمن جداً.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00096",
+   "levelId": "eng2",
+   "question": "'To hit the books' means to ___.",
+   "options": [
+    "destroy books",
+    "go to sleep",
+    "write a book",
+    "start studying"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني يبدأ المذاكرة بجد.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00097",
+   "levelId": "eng2",
+   "question": "Choose the correct sentence using the noun for guidance.",
+   "options": [
+    "His advise was useful.",
+    "His advices were useful.",
+    "His advice were useful.",
+    "His advice was useful."
+   ],
+   "answerIndex": 3,
+   "explanation": "advice اسم لا يعد، وadvise فعل.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00098",
+   "levelId": "eng2",
+   "question": "Please ___ me on the best course.",
+   "options": [
+    "advise",
+    "advice",
+    "advices",
+    "advising to"
+   ],
+   "answerIndex": 0,
+   "explanation": "advise فعل بمعنى ينصح.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00099",
+   "levelId": "eng2",
+   "question": "The ___ of the story is surprising.",
+   "options": [
+    "end result of book",
+    "ending",
+    "last page only",
+    "finish line"
+   ],
+   "answerIndex": 1,
+   "explanation": "ending تعني نهاية القصة أو خاتمتها.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00100",
+   "levelId": "eng2",
+   "question": "He is ___ in history.",
+   "options": [
+    "interesting in it",
+    "interested",
+    "interest",
+    "interests"
+   ],
+   "answerIndex": 1,
+   "explanation": "interested تصف شعور الشخص، وinteresting تصف الشيء المثير للاهتمام.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00101",
+   "levelId": "eng2",
+   "question": "The lecture was very ___.",
+   "options": [
+    "interested",
+    "interestingly person",
+    "interesting",
+    "interest"
+   ],
+   "answerIndex": 2,
+   "explanation": "interesting تصف المحاضرة بأنها مشوقة.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00102",
+   "levelId": "eng2",
+   "question": "She was ___ by the loud noise.",
+   "options": [
+    "frightened",
+    "frightening person",
+    "frighten",
+    "fright"
+   ],
+   "answerIndex": 0,
+   "explanation": "frightened تصف شعورها بالخوف.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00103",
+   "levelId": "eng2",
+   "question": "Which collocation with 'rain' is correct?",
+   "options": [
+    "strong rain",
+    "big rain",
+    "hard rain falling",
+    "heavy rain"
+   ],
+   "answerIndex": 3,
+   "explanation": "التركيب الثابت heavy rain مطر غزير.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00104",
+   "levelId": "eng2",
+   "question": "Which collocation with 'progress' is correct?",
+   "options": [
+    "do progress",
+    "take progress",
+    "have a progress",
+    "make progress"
+   ],
+   "answerIndex": 3,
+   "explanation": "التركيب الثابت make progress يحرز تقدماً.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00105",
+   "levelId": "eng2",
+   "question": "Which collocation with 'attention' is correct?",
+   "options": [
+    "pay attention",
+    "give attention to pay",
+    "make attention",
+    "do attention"
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب الثابت pay attention ينتبه.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00106",
+   "levelId": "eng2",
+   "question": "He succeeded ___ passing the difficult test.",
+   "options": [
+    "on",
+    "at in",
+    "to",
+    "in"
+   ],
+   "answerIndex": 3,
+   "explanation": "التركيب succeed in + ing.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00107",
+   "levelId": "eng2",
+   "question": "She is capable ___ solving complex problems.",
+   "options": [
+    "to",
+    "of",
+    "for of",
+    "in of"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب capable of + ing.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00108",
+   "levelId": "eng2",
+   "question": "They accused him ___ stealing the documents.",
+   "options": [
+    "for of",
+    "of",
+    "with of",
+    "about of"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب accuse someone of something.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00109",
+   "levelId": "eng2",
+   "question": "I apologise ___ being late.",
+   "options": [
+    "of",
+    "about for",
+    "to for being",
+    "for"
+   ],
+   "answerIndex": 3,
+   "explanation": "التركيب apologise for + ing.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00110",
+   "levelId": "eng2",
+   "question": "The manager insisted ___ seeing the report.",
+   "options": [
+    "in on",
+    "on",
+    "to on",
+    "for on"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب insist on + ing.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00111",
+   "levelId": "eng2",
+   "question": "We congratulated her ___ her success.",
+   "options": [
+    "on",
+    "for on",
+    "about on",
+    "at on"
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب congratulate someone on something.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00112",
+   "levelId": "eng2",
+   "question": "She is married ___ a doctor.",
+   "options": [
+    "with",
+    "by to",
+    "to",
+    "from"
+   ],
+   "answerIndex": 2,
+   "explanation": "التركيب married to.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00113",
+   "levelId": "eng2",
+   "question": "He is afraid ___ spiders.",
+   "options": [
+    "from of",
+    "by of",
+    "of",
+    "with of"
+   ],
+   "answerIndex": 2,
+   "explanation": "التركيب afraid of.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00114",
+   "levelId": "eng2",
+   "question": "The company will carry ___ a survey next week.",
+   "options": [
+    "on out",
+    "out",
+    "off out",
+    "over out"
+   ],
+   "answerIndex": 1,
+   "explanation": "carry out تعني ينفذ أو يجري.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00115",
+   "levelId": "eng2",
+   "question": "Please look ___ the word in the dictionary.",
+   "options": [
+    "up",
+    "after up",
+    "for up in book",
+    "into up"
+   ],
+   "answerIndex": 0,
+   "explanation": "look up تعني يبحث عن معنى كلمة.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00116",
+   "levelId": "eng2",
+   "question": "She takes ___ her mother in appearance.",
+   "options": [
+    "off after",
+    "after",
+    "up after",
+    "over after"
+   ],
+   "answerIndex": 1,
+   "explanation": "take after تعني يشبه أحد الوالدين.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00117",
+   "levelId": "eng2",
+   "question": "The fire brigade put ___ the fire quickly.",
+   "options": [
+    "off out",
+    "up out",
+    "out",
+    "down out"
+   ],
+   "answerIndex": 2,
+   "explanation": "put out تعني يطفئ النار.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00118",
+   "levelId": "eng2",
+   "question": "We need to come ___ a solution soon.",
+   "options": [
+    "up to with",
+    "out with up",
+    "up with",
+    "over with"
+   ],
+   "answerIndex": 2,
+   "explanation": "come up with تعني يبتكر حلاً أو فكرة.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00119",
+   "levelId": "eng2",
+   "question": "He turned ___ the job offer because the salary was low.",
+   "options": [
+    "off down",
+    "out down",
+    "down",
+    "up down"
+   ],
+   "answerIndex": 2,
+   "explanation": "turn down تعني يرفض عرضاً.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00120",
+   "levelId": "eng2",
+   "question": "She is interested ___ learning languages.",
+   "options": [
+    "on in",
+    "in",
+    "about in",
+    "for in"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب interested in + ing مهتم بـ.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00121",
+   "levelId": "eng3",
+   "question": "Not only ___ the exam, but he also got the highest mark.",
+   "options": [
+    "he passed only",
+    "did he pass",
+    "passed he did",
+    "he did passes"
+   ],
+   "answerIndex": 1,
+   "explanation": "بعد Not only في البداية يحدث قلب: did he pass.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00122",
+   "levelId": "eng3",
+   "question": "Little ___ she know about the surprise.",
+   "options": [
+    "does yesterday",
+    "knew did",
+    "was",
+    "did"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد Little بمعنى النفي يحدث قلب did she know.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00123",
+   "levelId": "eng3",
+   "question": "Only after the meeting ___ the truth.",
+   "options": [
+    "we learned only",
+    "learned we did",
+    "we did learns",
+    "did we learn"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد Only after يحدث قلب في الجملة الرئيسة.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00124",
+   "levelId": "eng3",
+   "question": "Under no circumstances ___ you open this door.",
+   "options": [
+    "you should never",
+    "should",
+    "shoulds",
+    "you opening"
+   ],
+   "answerIndex": 1,
+   "explanation": "بعد Under no circumstances يحدث قلب should you.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00125",
+   "levelId": "eng3",
+   "question": "The judge ordered that the witness ___ silent.",
+   "options": [
+    "remain",
+    "remains yesterday",
+    "remaining",
+    "to remains"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد order that نستخدم الافتراض remain دون s.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00126",
+   "levelId": "eng3",
+   "question": "I insist that she ___ present at the meeting.",
+   "options": [
+    "is being yesterday",
+    "was be",
+    "being",
+    "be"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد insist that بمعنى المطالبة نستخدم be افتراضياً.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00127",
+   "levelId": "eng3",
+   "question": "If it ___ for your help, I would have failed.",
+   "options": [
+    "was not being yesterday",
+    "had not been",
+    "were not been",
+    "has not be"
+   ],
+   "answerIndex": 1,
+   "explanation": "تركيب If it had not been for يعني لولا مساعدتك في الماضي.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الثالث"
+  },
+  {
+   "id": "english_adults-00128",
+   "levelId": "eng3",
+   "question": "But for the rain, we ___ to the beach.",
+   "options": [
+    "would have gone",
+    "will go yesterday",
+    "go yesterday",
+    "would goes"
+   ],
+   "answerIndex": 0,
+   "explanation": "but for تعني لولا، والنتيجة ماضية غير حقيقية.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الثالث"
+  },
+  {
+   "id": "english_adults-00129",
+   "levelId": "eng3",
+   "question": "She acts as if she ___ everything.",
+   "options": [
+    "knows yesterday",
+    "know",
+    "will knew",
+    "knew"
+   ],
+   "answerIndex": 3,
+   "explanation": "as if + الماضي لافتراض غير حقيقي في الحاضر.",
+   "reference": "Grammar: Unreal Past",
+   "topic": "الماضي غير الحقيقي"
+  },
+  {
+   "id": "english_adults-00130",
+   "levelId": "eng3",
+   "question": "He talks as though he ___ the boss.",
+   "options": [
+    "is being yesterday",
+    "were",
+    "be",
+    "was being boss"
+   ],
+   "answerIndex": 1,
+   "explanation": "as though + were لافتراض مخالف للواقع.",
+   "reference": "Grammar: Unreal Past",
+   "topic": "الماضي غير الحقيقي"
+  },
+  {
+   "id": "english_adults-00131",
+   "levelId": "eng3",
+   "question": "I'd sooner you ___ smoke in here.",
+   "options": [
+    "didn't",
+    "don't yesterday",
+    "not smoke to",
+    "won't smoked"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد would sooner + فاعل نستخدم الماضي لطلب حاضر.",
+   "reference": "Grammar: Unreal Past",
+   "topic": "الماضي غير الحقيقي"
+  },
+  {
+   "id": "english_adults-00132",
+   "levelId": "eng3",
+   "question": "It's high time the government ___ action.",
+   "options": [
+    "takes yesterday",
+    "will took",
+    "took",
+    "taking"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد It's high time نستخدم الماضي البسيط.",
+   "reference": "Grammar: Unreal Past",
+   "topic": "الماضي غير الحقيقي"
+  },
+  {
+   "id": "english_adults-00133",
+   "levelId": "eng3",
+   "question": "The documents are said ___ in the fire.",
+   "options": [
+    "to destroying",
+    "to have been destroyed",
+    "have destroy",
+    "destroyed to"
+   ],
+   "answerIndex": 1,
+   "explanation": "مصدر تام مبني للمجهول to have been destroyed.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00134",
+   "levelId": "eng3",
+   "question": "She seems ___ the answer.",
+   "options": [
+    "knowing to",
+    "know to",
+    "known to",
+    "to know"
+   ],
+   "answerIndex": 3,
+   "explanation": "seem to + مصدر.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00135",
+   "levelId": "eng3",
+   "question": "He appears ___ hard recently.",
+   "options": [
+    "to working have",
+    "have work",
+    "to have been working",
+    "working to"
+   ],
+   "answerIndex": 2,
+   "explanation": "مصدر تام مستمر to have been working.",
+   "reference": "Grammar: Gerund and Infinitive",
+   "topic": "المصدر واسم الفعل"
+  },
+  {
+   "id": "english_adults-00136",
+   "levelId": "eng3",
+   "question": "Having ___ the work, she went home.",
+   "options": [
+    "finished",
+    "finish yesterday",
+    "finishing to",
+    "finishes"
+   ],
+   "answerIndex": 0,
+   "explanation": "Having + التصريف الثالث لحدث سابق مكتمل.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00137",
+   "levelId": "eng3",
+   "question": "___ by the noise, the baby woke up.",
+   "options": [
+    "Disturbing the baby by",
+    "Disturb",
+    "Disturbed",
+    "To disturbing"
+   ],
+   "answerIndex": 2,
+   "explanation": "اسم المفعول Disturbed يصف الطفل المتأثر بالضوضاء.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00138",
+   "levelId": "eng3",
+   "question": "Walking down the street, ___ .",
+   "options": [
+    "an old friend saw me walking street",
+    "the street was walked by me friend",
+    "I saw an old friend",
+    "my friend walking saw street"
+   ],
+   "answerIndex": 2,
+   "explanation": "فاعل جملة اسم الفاعل يجب أن يكون فاعل الجملة الرئيسة نفسه.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00139",
+   "levelId": "eng3",
+   "question": "The man ___ in the corner is my uncle.",
+   "options": [
+    "sitting",
+    "sat him",
+    "sits yesterday",
+    "to sitting"
+   ],
+   "answerIndex": 0,
+   "explanation": "جملة وصل مختصرة: sitting تعادل who is sitting.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00140",
+   "levelId": "eng3",
+   "question": "Books ___ in the library must not be removed.",
+   "options": [
+    "keeping people",
+    "kept",
+    "keep yesterday",
+    "to keeping"
+   ],
+   "answerIndex": 1,
+   "explanation": "kept تعادل which are kept في المبني للمجهول المختصر.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00141",
+   "levelId": "eng3",
+   "question": "Which word is closest in meaning to 'ambiguous'?",
+   "options": [
+    "very clear",
+    "extremely loud",
+    "open to more than one interpretation",
+    "completely false"
+   ],
+   "answerIndex": 2,
+   "explanation": "ambiguous تعني غامضاً يحتمل أكثر من تفسير.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00142",
+   "levelId": "eng3",
+   "question": "Which word is closest in meaning to 'coherent'?",
+   "options": [
+    "confused",
+    "brief",
+    "emotional",
+    "logical and consistent"
+   ],
+   "answerIndex": 3,
+   "explanation": "coherent تعني متماسكاً منطقياً متسقاً.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00143",
+   "levelId": "eng3",
+   "question": "Which word is closest in meaning to 'deteriorate'?",
+   "options": [
+    "improve gradually",
+    "remain stable",
+    "disappear suddenly",
+    "become worse"
+   ],
+   "answerIndex": 3,
+   "explanation": "deteriorate تعني يتدهور أو يسوء.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00144",
+   "levelId": "eng3",
+   "question": "Which word is closest in meaning to 'inevitably'?",
+   "options": [
+    "rarely",
+    "unavoidably",
+    "deliberately",
+    "temporarily"
+   ],
+   "answerIndex": 1,
+   "explanation": "inevitably تعني حتماً ولا مفر.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00145",
+   "levelId": "eng3",
+   "question": "Which word is the opposite of 'victory'?",
+   "options": [
+    "success",
+    "triumph",
+    "defeat",
+    "achievement"
+   ],
+   "answerIndex": 2,
+   "explanation": "defeat عكس victory.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00146",
+   "levelId": "eng3",
+   "question": "Which word is the opposite of 'flexible'?",
+   "options": [
+    "rigid",
+    "adaptable",
+    "elastic",
+    "soft"
+   ],
+   "answerIndex": 0,
+   "explanation": "rigid تعني صلباً غير مرن.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00147",
+   "levelId": "eng3",
+   "question": "'To spill the beans' means to ___.",
+   "options": [
+    "waste food",
+    "make a mess in cooking",
+    "lose money",
+    "reveal secret information"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني إفشاء معلومات سرية.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00148",
+   "levelId": "eng3",
+   "question": "'To be under the weather' means to feel ___.",
+   "options": [
+    "slightly ill",
+    "very happy",
+    "extremely cold",
+    "confused about weather"
+   ],
+   "answerIndex": 0,
+   "explanation": "يعني يشعر بتوعك بسيط.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00149",
+   "levelId": "eng3",
+   "question": "'To burn the midnight oil' means to ___.",
+   "options": [
+    "waste energy",
+    "sleep early",
+    "travel at night",
+    "work or study late at night"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني يسهر للعمل أو المذاكرة.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00150",
+   "levelId": "eng3",
+   "question": "'The ball is in your court' means ___.",
+   "options": [
+    "you have won the game",
+    "it is your turn to act",
+    "you must return the ball",
+    "you are in trouble"
+   ],
+   "answerIndex": 1,
+   "explanation": "يعني جاء دورك لاتخاذ إجراء.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00151",
+   "levelId": "eng3",
+   "question": "Choose the correct sentence about valuable guidance.",
+   "options": [
+    "She gave me some valuable advices.",
+    "She gave me an advice valuable.",
+    "She gave me valuable advices some.",
+    "She gave me some valuable advice."
+   ],
+   "answerIndex": 3,
+   "explanation": "advice لا تعد فلا تجمع ولا تسبق بـ an.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00152",
+   "levelId": "eng3",
+   "question": "Choose the correct sentence about living here for five years.",
+   "options": [
+    "I am living here since five years.",
+    "I live here since five years ago.",
+    "I have lived here for five years.",
+    "I have live here for five years."
+   ],
+   "answerIndex": 2,
+   "explanation": "المضارع التام مع for لمدة مستمرة حتى الآن.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00153",
+   "levelId": "eng3",
+   "question": "Choose the correct sentence about marriage to a teacher.",
+   "options": [
+    "He is married to a teacher.",
+    "He is married with a teacher.",
+    "He married with a teacher yesterday now.",
+    "He is marry to a teacher."
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب الصحيح married to.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00154",
+   "levelId": "eng3",
+   "question": "Choose the correct sentence using 'discuss'.",
+   "options": [
+    "Discuss about the problem with your manager.",
+    "Discuss on the problem to your manager.",
+    "Discussing the problem is manager.",
+    "Discuss the problem with your manager."
+   ],
+   "answerIndex": 3,
+   "explanation": "discuss فعل متعدٍ لا يحتاج about.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00155",
+   "levelId": "eng3",
+   "question": "Choose the correct sentence using 'explain'.",
+   "options": [
+    "She explained the rule to me.",
+    "She explained me the rule.",
+    "She explained to me rule the.",
+    "She explained me to the rule."
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب explain something to someone أي يشرح شيئاً لشخص.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00156",
+   "levelId": "eng3",
+   "question": "The ___ reason for his absence was illness.",
+   "options": [
+    "principal",
+    "principle",
+    "principally",
+    "principled"
+   ],
+   "answerIndex": 0,
+   "explanation": "principal صفة بمعنى الرئيس، وprinciple اسم بمعنى مبدأ.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00157",
+   "levelId": "eng3",
+   "question": "He acted according to his moral ___.",
+   "options": [
+    "principals",
+    "principalities",
+    "principles",
+    "principally"
+   ],
+   "answerIndex": 2,
+   "explanation": "principles تعني المبادئ الأخلاقية.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00158",
+   "levelId": "eng3",
+   "question": "The new law will ___ into effect next year.",
+   "options": [
+    "go come",
+    "make come",
+    "come",
+    "take come"
+   ],
+   "answerIndex": 2,
+   "explanation": "التركيب come into effect يدخل حيز التنفيذ.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00159",
+   "levelId": "eng3",
+   "question": "She has a wide ___ of experience.",
+   "options": [
+    "scope of wide",
+    "range",
+    "amounts",
+    "number of experience"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب a wide range of مجموعة واسعة من.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00160",
+   "levelId": "eng3",
+   "question": "He made a ___ effort to finish on time.",
+   "options": [
+    "biggest effort of",
+    "large of",
+    "greatly",
+    "considerable"
+   ],
+   "answerIndex": 3,
+   "explanation": "considerable effort جهد كبير ملحوظ.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00161",
+   "levelId": "eng3",
+   "question": "The report raises ___ about safety.",
+   "options": [
+    "worries raising",
+    "questions of concern raising",
+    "concerns",
+    "alarms of"
+   ],
+   "answerIndex": 2,
+   "explanation": "raise concerns يثير مخاوف، تركيب شائع رسمي.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00162",
+   "levelId": "eng3",
+   "question": "She is responsible ___ training new staff.",
+   "options": [
+    "of",
+    "for",
+    "to for",
+    "about for"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب responsible for.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00163",
+   "levelId": "eng3",
+   "question": "He is proud ___ his achievements.",
+   "options": [
+    "of",
+    "for of",
+    "about of",
+    "with of"
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب proud of.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00164",
+   "levelId": "eng3",
+   "question": "They are aware ___ the risks involved.",
+   "options": [
+    "about of",
+    "of",
+    "for of",
+    "to of"
+   ],
+   "answerIndex": 1,
+   "explanation": "التركيب aware of.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00165",
+   "levelId": "eng3",
+   "question": "The book consists ___ twelve chapters.",
+   "options": [
+    "of",
+    "in of",
+    "from of",
+    "with of"
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب consist of يتكون من.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00166",
+   "levelId": "eng3",
+   "question": "She succeeded in ___ everyone to agree.",
+   "options": [
+    "persuade yesterday",
+    "persuaded to",
+    "persuading",
+    "persuasion to"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد succeed in يأتي فعل ing.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00167",
+   "levelId": "eng3",
+   "question": "He prevented me ___ leaving early.",
+   "options": [
+    "from",
+    "to from",
+    "of from",
+    "against from"
+   ],
+   "answerIndex": 0,
+   "explanation": "التركيب prevent someone from doing something.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00168",
+   "levelId": "eng3",
+   "question": "The new manager will take ___ next month.",
+   "options": [
+    "up over",
+    "over",
+    "off over",
+    "out over"
+   ],
+   "answerIndex": 1,
+   "explanation": "take over تعني يتولى المسؤولية.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00169",
+   "levelId": "eng3",
+   "question": "We must cut ___ on expenses this year.",
+   "options": [
+    "down",
+    "off down",
+    "out down",
+    "up down"
+   ],
+   "answerIndex": 0,
+   "explanation": "cut down on تعني يقلل من.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00170",
+   "levelId": "eng3",
+   "question": "She came ___ an old photograph in the drawer.",
+   "options": [
+    "over across",
+    "across",
+    "up across",
+    "into across"
+   ],
+   "answerIndex": 1,
+   "explanation": "come across تعني يعثر على شيء مصادفة.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00171",
+   "levelId": "eng3",
+   "question": "The plane took ___ on time despite the fog.",
+   "options": [
+    "up off",
+    "off",
+    "out off",
+    "over off"
+   ],
+   "answerIndex": 1,
+   "explanation": "take off تعني تقلع الطائرة.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00172",
+   "levelId": "eng3",
+   "question": "He gave ___ smoking last year.",
+   "options": [
+    "off up",
+    "out up",
+    "up",
+    "over up"
+   ],
+   "answerIndex": 2,
+   "explanation": "give up تعني يقلع عن عادة.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00173",
+   "levelId": "eng3",
+   "question": "Read: 'The library extended its hours during exams. Students welcomed the change, saying the extra time helped them revise.' Why did students welcome the change?",
+   "options": [
+    "It reduced exam difficulty.",
+    "It closed the library earlier.",
+    "It gave them more time to revise.",
+    "It removed the need to study."
+   ],
+   "answerIndex": 2,
+   "explanation": "النص يقول إن الوقت الإضافي ساعدهم على المراجعة.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00174",
+   "levelId": "eng3",
+   "question": "Read: 'Although the hotel was expensive, its location near the station made it convenient for travellers with early trains.' What made the hotel convenient?",
+   "options": [
+    "Its location near the station.",
+    "Its low price.",
+    "Its large rooms.",
+    "Its late trains."
+   ],
+   "answerIndex": 0,
+   "explanation": "القرب من المحطة هو سبب الملاءمة رغم الغلاء.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00175",
+   "levelId": "eng3",
+   "question": "Read: 'Maria had practised daily for months. On the day of the concert, however, a broken string forced her to borrow another violin.' What problem did Maria face?",
+   "options": [
+    "She forgot the concert date.",
+    "A broken string on her violin.",
+    "She had not practised.",
+    "The hall was closed."
+   ],
+   "answerIndex": 1,
+   "explanation": "المشكلة انقطاع وتر كمانها.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00176",
+   "levelId": "eng3",
+   "question": "Read: 'The city planted trees along its streets. Within a few years, summer temperatures in those areas fell noticeably.' What happened after trees were planted?",
+   "options": [
+    "Streets became wider.",
+    "Rain stopped completely.",
+    "Summer temperatures fell in those areas.",
+    "Trees were removed."
+   ],
+   "answerIndex": 2,
+   "explanation": "النص يربط زراعة الأشجار بانخفاض حرارة الصيف.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00177",
+   "levelId": "eng3",
+   "question": "Which word is closest in meaning to 'vivid' in describing a memory?",
+   "options": [
+    "faint and vague",
+    "recent and brief",
+    "clear and powerful",
+    "pleasant and calm"
+   ],
+   "answerIndex": 2,
+   "explanation": "vivid تعني واضحاً حياً قوي الأثر في الذاكرة.",
+   "reference": "Vocabulary: Synonyms",
+   "topic": "المرادفات"
+  },
+  {
+   "id": "english_adults-00178",
+   "levelId": "eng3",
+   "question": "To 'face the music' means to ___.",
+   "options": [
+    "listen to a concert",
+    "avoid punishment",
+    "sing in public",
+    "accept the consequences of your actions"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني مواجهة عواقب أفعالك وتحملها.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00179",
+   "levelId": "eng3",
+   "question": "The committee reached a ___ after long discussion.",
+   "options": [
+    "consent of opinion",
+    "agreement of consensus",
+    "unanimous consensus vote",
+    "consensus"
+   ],
+   "answerIndex": 3,
+   "explanation": "reach a consensus يتوصل إلى إجماع.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00180",
+   "levelId": "eng3",
+   "question": "Read: 'The workshop was postponed because the trainer fell ill. Participants were offered a refund or a place on the next course.' Why was the workshop postponed?",
+   "options": [
+    "Participants demanded refunds.",
+    "The course was full.",
+    "The venue changed.",
+    "The trainer was ill."
+   ],
+   "answerIndex": 3,
+   "explanation": "سبب التأجيل مرض المدرب.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00181",
+   "levelId": "eng4",
+   "question": "So difficult ___ the exam that many students failed.",
+   "options": [
+    "it was so",
+    "did was",
+    "was",
+    "were"
+   ],
+   "answerIndex": 2,
+   "explanation": "بعد So + صفة في البداية يحدث قلب was the exam.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00182",
+   "levelId": "eng4",
+   "question": "Such ___ his anger that he left the room.",
+   "options": [
+    "was",
+    "were anger",
+    "did was",
+    "is being yesterday"
+   ],
+   "answerIndex": 0,
+   "explanation": "تركيب Such was his anger that للقلب مع such.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00183",
+   "levelId": "eng4",
+   "question": "Hardly had she arrived ___ the phone rang.",
+   "options": [
+    "than",
+    "then when",
+    "that when",
+    "when"
+   ],
+   "answerIndex": 3,
+   "explanation": "تركيب Hardly had ... when بمعنى ما إن حتى.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00184",
+   "levelId": "eng4",
+   "question": "No sooner had he left ___ it started raining.",
+   "options": [
+    "when",
+    "then than",
+    "that than",
+    "than"
+   ],
+   "answerIndex": 3,
+   "explanation": "تركيب No sooner had ... than يقابل hardly ... when.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00185",
+   "levelId": "eng4",
+   "question": "Not until midnight ___ the results.",
+   "options": [
+    "we received not",
+    "did we receive",
+    "received we did",
+    "we did receives"
+   ],
+   "answerIndex": 1,
+   "explanation": "بعد Not until يحدث قلب في الجملة الرئيسة.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00186",
+   "levelId": "eng4",
+   "question": "The proposal requires that every member ___ informed.",
+   "options": [
+    "is being yesterday",
+    "be",
+    "was be",
+    "being"
+   ],
+   "answerIndex": 1,
+   "explanation": "بعد require that نستخدم الافتراض be.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00187",
+   "levelId": "eng4",
+   "question": "God ___ the King!",
+   "options": [
+    "saves yesterday",
+    "saving",
+    "to saves",
+    "save"
+   ],
+   "answerIndex": 3,
+   "explanation": "صيغة افتراضية ثابتة save دون s.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00188",
+   "levelId": "eng4",
+   "question": "If I ___ rich, I would travel the world.",
+   "options": [
+    "were",
+    "am yesterday",
+    "be",
+    "was being rich"
+   ],
+   "answerIndex": 0,
+   "explanation": "were افتراضية للحاضر غير الحقيقي.",
+   "reference": "Grammar: Conditionals",
+   "topic": "الشرط الثاني"
+  },
+  {
+   "id": "english_adults-00189",
+   "levelId": "eng4",
+   "question": "She would rather ___ told the truth earlier.",
+   "options": [
+    "be told yesterday",
+    "been have",
+    "have been",
+    "have be told"
+   ],
+   "answerIndex": 2,
+   "explanation": "would rather have been told ندم على الماضي بالمبني للمجهول.",
+   "reference": "Grammar: Unreal Past",
+   "topic": "الماضي غير الحقيقي"
+  },
+  {
+   "id": "english_adults-00190",
+   "levelId": "eng4",
+   "question": "He needn't have bought tickets; entry was free. This means ___.",
+   "options": [
+    "he did not buy them",
+    "he must buy them",
+    "he bought them unnecessarily",
+    "he cannot buy them"
+   ],
+   "answerIndex": 2,
+   "explanation": "needn't have + التصريف الثالث فعل حدث بلا ضرورة.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00191",
+   "levelId": "eng4",
+   "question": "You needn't have worried; everything was fine. This means ___.",
+   "options": [
+    "you did not worry",
+    "you must worry",
+    "your worry was unnecessary",
+    "worry is forbidden"
+   ],
+   "answerIndex": 2,
+   "explanation": "القلق حدث لكنه لم يكن ضرورياً.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00192",
+   "levelId": "eng4",
+   "question": "He didn't need to buy tickets, so he ___.",
+   "options": [
+    "bought them unnecessarily",
+    "must buy them now",
+    "did not buy them",
+    "bought them twice"
+   ],
+   "answerIndex": 2,
+   "explanation": "didn't need to تعني لم تكن هناك ضرورة ولم يفعل غالباً.",
+   "reference": "Grammar: Modal Perfects",
+   "topic": "الأفعال الناقصة التامة"
+  },
+  {
+   "id": "english_adults-00193",
+   "levelId": "eng4",
+   "question": "The thief is thought ___ through the window.",
+   "options": [
+    "to entering",
+    "have enter",
+    "entered to",
+    "to have entered"
+   ],
+   "answerIndex": 3,
+   "explanation": "مصدر تام بعد is thought لحدث ماضٍ.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00194",
+   "levelId": "eng4",
+   "question": "It is reported that the minister ___ resigned.",
+   "options": [
+    "have yesterday",
+    "resigning",
+    "to has",
+    "has"
+   ],
+   "answerIndex": 3,
+   "explanation": "نقل رسمي بمضارع تام has resigned.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00195",
+   "levelId": "eng4",
+   "question": "___ the report, she realised her mistake.",
+   "options": [
+    "Read yesterday she",
+    "To reading",
+    "Having read",
+    "Reads"
+   ],
+   "answerIndex": 2,
+   "explanation": "Having read لحدث سابق على إدراك الخطأ.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00196",
+   "levelId": "eng4",
+   "question": "___ what to do, he asked for advice.",
+   "options": [
+    "Not know yesterday",
+    "No knowing to",
+    "Known not",
+    "Not knowing"
+   ],
+   "answerIndex": 3,
+   "explanation": "Not knowing جملة اسم فاعل منفية.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00197",
+   "levelId": "eng4",
+   "question": "The results, ___ yesterday, were encouraging.",
+   "options": [
+    "publishing people",
+    "publish yesterday",
+    "published",
+    "to publishing"
+   ],
+   "answerIndex": 2,
+   "explanation": "published تعادل which were published.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00198",
+   "levelId": "eng4",
+   "question": "Given the circumstances, she acted ___.",
+   "options": [
+    "wise yesterday",
+    "wisdom",
+    "more wise than",
+    "wisely"
+   ],
+   "answerIndex": 3,
+   "explanation": "Given تعني نظراً إلى، ويليها ظرف wisely لوصف الفعل.",
+   "reference": "Grammar: Participle Clauses",
+   "topic": "جمل اسم الفاعل"
+  },
+  {
+   "id": "english_adults-00199",
+   "levelId": "eng4",
+   "question": "Which word is closest in meaning to 'ephemeral'?",
+   "options": [
+    "eternal",
+    "mysterious",
+    "powerful",
+    "short-lived"
+   ],
+   "answerIndex": 3,
+   "explanation": "ephemeral تعني زائلاً قصير العمر.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00200",
+   "levelId": "eng4",
+   "question": "Which word is closest in meaning to 'pragmatic'?",
+   "options": [
+    "practical",
+    "idealistic",
+    "emotional",
+    "theoretical only"
+   ],
+   "answerIndex": 0,
+   "explanation": "pragmatic تعني عملياً واقعياً.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00201",
+   "levelId": "eng4",
+   "question": "Which word is closest in meaning to 'resilient'?",
+   "options": [
+    "easily broken",
+    "able to recover quickly",
+    "very quiet",
+    "slow to learn"
+   ],
+   "answerIndex": 1,
+   "explanation": "resilient تعني قادراً على التعافي والتكيف.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00202",
+   "levelId": "eng4",
+   "question": "Which word is closest in meaning to 'ambiguous' in a legal contract?",
+   "options": [
+    "legally binding",
+    "unclear and open to interpretation",
+    "very detailed",
+    "recently signed"
+   ],
+   "answerIndex": 1,
+   "explanation": "في العقود تعني غامضاً قابلاً لتفسيرات متعددة.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00203",
+   "levelId": "eng4",
+   "question": "Which word is closest in meaning to 'meticulous' in research?",
+   "options": [
+    "rapid and superficial",
+    "generously funded",
+    "widely published",
+    "extremely thorough"
+   ],
+   "answerIndex": 3,
+   "explanation": "تعني بالغ الدقة والشمول في البحث.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00204",
+   "levelId": "eng4",
+   "question": "Which word is the opposite of 'transparent' in describing government?",
+   "options": [
+    "accountable",
+    "secretive",
+    "efficient",
+    "popular"
+   ],
+   "answerIndex": 1,
+   "explanation": "في وصف الحكومات عكس الشفافة هو الكتومة غير الشفافة.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00205",
+   "levelId": "eng4",
+   "question": "Which word is the opposite of 'abundant'?",
+   "options": [
+    "plentiful",
+    "generous",
+    "scarce",
+    "fertile"
+   ],
+   "answerIndex": 2,
+   "explanation": "scarce عكس abundant الوفير.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00206",
+   "levelId": "eng4",
+   "question": "'To read between the lines' means to ___.",
+   "options": [
+    "read very slowly",
+    "memorise a text",
+    "skip difficult words",
+    "understand a hidden meaning"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني فهم المعنى الضمني غير المصرح به.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00207",
+   "levelId": "eng4",
+   "question": "'To be on cloud nine' means to be ___.",
+   "options": [
+    "very confused",
+    "high in the sky",
+    "extremely happy",
+    "extremely tired"
+   ],
+   "answerIndex": 2,
+   "explanation": "يعني في غاية السعادة.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00208",
+   "levelId": "eng4",
+   "question": "'To bite the bullet' means to ___.",
+   "options": [
+    "eat quickly",
+    "face something unpleasant bravely",
+    "avoid danger",
+    "make a mistake"
+   ],
+   "answerIndex": 1,
+   "explanation": "يعني تحمل أمر مزعج بشجاعة.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00209",
+   "levelId": "eng4",
+   "question": "'To throw in the towel' means to ___.",
+   "options": [
+    "start again",
+    "give up",
+    "win easily",
+    "clean something"
+   ],
+   "answerIndex": 1,
+   "explanation": "يعني الاستسلام والتوقف عن المحاولة.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00210",
+   "levelId": "eng4",
+   "question": "'To be a blessing in disguise' means ___.",
+   "options": [
+    "a hidden gift",
+    "something good that first seemed bad",
+    "a religious ceremony",
+    "a complete failure"
+   ],
+   "answerIndex": 1,
+   "explanation": "يعني خيراً جاء في صورة بدت سيئة أولاً.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00211",
+   "levelId": "eng4",
+   "question": "Choose the correct sentence with 'the number of students'.",
+   "options": [
+    "The number of students is increasing.",
+    "The number of students are increasing.",
+    "A number of students is increasing now all.",
+    "The number of students have increasing."
+   ],
+   "answerIndex": 0,
+   "explanation": "the number of مفرد، بينما a number of جمع.",
+   "reference": "Grammar: Subject-Verb Agreement",
+   "topic": "مطابقة الفاعل والفعل"
+  },
+  {
+   "id": "english_adults-00212",
+   "levelId": "eng4",
+   "question": "Choose the correct sentence with 'a number of students'.",
+   "options": [
+    "A number of students are absent today.",
+    "A number of students is absent today all.",
+    "The number of students are absent today each.",
+    "A number of student are absent."
+   ],
+   "answerIndex": 0,
+   "explanation": "a number of تعامل معاملة الجمع.",
+   "reference": "Grammar: Subject-Verb Agreement",
+   "topic": "مطابقة الفاعل والفعل"
+  },
+  {
+   "id": "english_adults-00213",
+   "levelId": "eng4",
+   "question": "Choose the correct sentence with 'neither...nor'.",
+   "options": [
+    "Neither the teacher nor the students was present all.",
+    "Neither the teacher nor the students were present.",
+    "Neither teacher nor students is present yesterday.",
+    "Neither the teacher or the students were present."
+   ],
+   "answerIndex": 1,
+   "explanation": "مع neither...nor يطابق الفعل أقرب فاعل وهو students الجمع.",
+   "reference": "Grammar: Subject-Verb Agreement",
+   "topic": "مطابقة الفاعل والفعل"
+  },
+  {
+   "id": "english_adults-00214",
+   "levelId": "eng4",
+   "question": "Choose the correct sentence in formal scientific style about data.",
+   "options": [
+    "The data suggest a clear trend.",
+    "The data suggests a clear trend in formal scientific style always.",
+    "Data is suggest a trend.",
+    "The datas suggest a trend."
+   ],
+   "answerIndex": 0,
+   "explanation": "في الأسلوب العلمي الرسمي تعامل data جمعاً غالباً، ويلاحظ اختلاف الاستعمال العام.",
+   "reference": "Grammar: Subject-Verb Agreement",
+   "topic": "مطابقة الفاعل والفعل"
+  },
+  {
+   "id": "english_adults-00215",
+   "levelId": "eng4",
+   "question": "She is ___ to criticism; she never takes it personally.",
+   "options": [
+    "immune",
+    "resistant to immune",
+    "free of immune",
+    "safe immune"
+   ],
+   "answerIndex": 0,
+   "explanation": "immune to تعني لا يتأثر بـ، وتستخدم مجازياً هنا.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00216",
+   "levelId": "eng4",
+   "question": "The evidence is ___ with his story.",
+   "options": [
+    "consisting",
+    "consistent",
+    "consistently of",
+    "consistency"
+   ],
+   "answerIndex": 1,
+   "explanation": "consistent with تعني متسقاً مع.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00217",
+   "levelId": "eng4",
+   "question": "He has a ___ for detail.",
+   "options": [
+    "look for detail",
+    "sight of detail",
+    "view detail",
+    "eye"
+   ],
+   "answerIndex": 3,
+   "explanation": "have an eye for detail تعني ينتبه للتفاصيل بدقة.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00218",
+   "levelId": "eng4",
+   "question": "The plan fell ___ because of lack of funding.",
+   "options": [
+    "through",
+    "down through",
+    "off through",
+    "out through"
+   ],
+   "answerIndex": 0,
+   "explanation": "fall through تعني يفشل أو لا يتحقق.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00219",
+   "levelId": "eng4",
+   "question": "She brought ___ an important point in the meeting.",
+   "options": [
+    "out up",
+    "over up",
+    "down up",
+    "up"
+   ],
+   "answerIndex": 3,
+   "explanation": "bring up تعني يطرح موضوعاً للنقاش.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00220",
+   "levelId": "eng4",
+   "question": "We must account ___ the missing funds.",
+   "options": [
+    "for",
+    "of account",
+    "about for account",
+    "to for"
+   ],
+   "answerIndex": 0,
+   "explanation": "account for تعني يفسر أو يبرر.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00221",
+   "levelId": "eng4",
+   "question": "He backed ___ of the agreement at the last minute.",
+   "options": [
+    "out",
+    "off out",
+    "up out",
+    "down out"
+   ],
+   "answerIndex": 0,
+   "explanation": "back out of تعني ينسحب من اتفاق.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00222",
+   "levelId": "eng4",
+   "question": "The company phased ___ the old system gradually.",
+   "options": [
+    "off out",
+    "up out",
+    "over out",
+    "out"
+   ],
+   "answerIndex": 3,
+   "explanation": "phase out تعني يلغي تدريجياً.",
+   "reference": "Vocabulary: Phrasal Verbs",
+   "topic": "الأفعال المركبة"
+  },
+  {
+   "id": "english_adults-00223",
+   "levelId": "eng4",
+   "question": "She is accustomed ___ working long hours.",
+   "options": [
+    "to",
+    "with to",
+    "for to",
+    "at to"
+   ],
+   "answerIndex": 0,
+   "explanation": "accustomed to + ing معتاد على.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00224",
+   "levelId": "eng4",
+   "question": "He is opposed ___ the new policy.",
+   "options": [
+    "against to",
+    "to",
+    "for to",
+    "with to"
+   ],
+   "answerIndex": 1,
+   "explanation": "opposed to معارض لـ.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00225",
+   "levelId": "eng4",
+   "question": "They are committed ___ improving education.",
+   "options": [
+    "for to",
+    "with to",
+    "to",
+    "in to"
+   ],
+   "answerIndex": 2,
+   "explanation": "committed to + ing ملتزم بـ.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00226",
+   "levelId": "eng4",
+   "question": "The success depends ___ careful planning.",
+   "options": [
+    "of",
+    "upon on only wrong",
+    "from on",
+    "on"
+   ],
+   "answerIndex": 3,
+   "explanation": "depend on يعتمد على، وupon صيغة رسمية بديلة أيضاً.",
+   "reference": "Grammar: Prepositions",
+   "topic": "حروف الجر"
+  },
+  {
+   "id": "english_adults-00227",
+   "levelId": "eng4",
+   "question": "Read: 'The new bridge reduced travel time by half. However, maintenance costs proved higher than engineers had predicted.' What was unexpected?",
+   "options": [
+    "The shorter travel time.",
+    "The high maintenance costs.",
+    "The building of the bridge.",
+    "The engineers' travel."
+   ],
+   "answerIndex": 1,
+   "explanation": "تكاليف الصيانة الأعلى من المتوقع هي المفاجأة.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00228",
+   "levelId": "eng4",
+   "question": "Read: 'Although she had little formal training, her paintings attracted critics for their bold use of colour.' Why did critics notice her paintings?",
+   "options": [
+    "Her formal training.",
+    "Their bold use of colour.",
+    "Her expensive materials.",
+    "Her quiet personality."
+   ],
+   "answerIndex": 1,
+   "explanation": "جرأة استخدام الألوان جذبت النقاد.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00229",
+   "levelId": "eng4",
+   "question": "Read: 'The museum will close for renovation in June. During this period, its most famous works will be displayed in a neighbouring gallery.' Where will famous works be during renovation?",
+   "options": [
+    "In storage forever.",
+    "In a neighbouring gallery.",
+    "In the closed museum.",
+    "In another country."
+   ],
+   "answerIndex": 1,
+   "explanation": "ستعرض في معرض مجاور أثناء التجديد.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00230",
+   "levelId": "eng4",
+   "question": "Read: 'He read the contract twice before signing. The second reading revealed a clause he had missed the first time.' Why was the second reading useful?",
+   "options": [
+    "It made signing faster.",
+    "It revealed a missed clause.",
+    "It changed the contract.",
+    "It removed a clause."
+   ],
+   "answerIndex": 1,
+   "explanation": "القراءة الثانية كشفت بنداً فاته أولاً.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00231",
+   "levelId": "eng4",
+   "question": "Read: 'Farmers welcomed the rain after months of drought, but warned that one downpour would not restore depleted reservoirs.' What did farmers warn?",
+   "options": [
+    "One downpour would not refill reservoirs.",
+    "Rain was unwelcome.",
+    "Drought had ended completely.",
+    "Reservoirs were full."
+   ],
+   "answerIndex": 0,
+   "explanation": "حذروا أن مطرة واحدة لا تعيد ملء الخزانات.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00232",
+   "levelId": "eng4",
+   "question": "Read: 'The novel opens in a small village, yet its themes of ambition and regret are universal.' What does 'universal' suggest about the themes?",
+   "options": [
+    "They apply to people everywhere.",
+    "They concern only villagers.",
+    "They are difficult to understand.",
+    "They belong to science fiction."
+   ],
+   "answerIndex": 0,
+   "explanation": "universal تعني صالحة للناس في كل مكان.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00233",
+   "levelId": "eng4",
+   "question": "Which sentence uses 'lie' correctly?",
+   "options": [
+    "He lies down every afternoon.",
+    "He lays down every afternoon without object.",
+    "He lied the book down yesterday.",
+    "He lays in bed now resting."
+   ],
+   "answerIndex": 0,
+   "explanation": "lie بمعنى يستلقي لا يحتاج مفعولاً، وlay يحتاج مفعولاً.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00234",
+   "levelId": "eng4",
+   "question": "Which sentence uses 'lay' correctly?",
+   "options": [
+    "She lay the keys on the table now.",
+    "She laid down for a nap without object yesterday standard.",
+    "She laid the keys on the table.",
+    "She lays in bed every night resting."
+   ],
+   "answerIndex": 2,
+   "explanation": "lay يضع شيئاً ويحتاج مفعولاً، وماضيه laid.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00235",
+   "levelId": "eng4",
+   "question": "Choose the correct word: The storm had a devastating ___ on the coast.",
+   "options": [
+    "effect",
+    "affect",
+    "affective",
+    "effecting"
+   ],
+   "answerIndex": 0,
+   "explanation": "effect اسم بمعنى الأثر المدمر.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00236",
+   "levelId": "eng4",
+   "question": "Choose the correct word: His health was ___ by stress.",
+   "options": [
+    "effected health by",
+    "affecting of",
+    "affected",
+    "effect"
+   ],
+   "answerIndex": 2,
+   "explanation": "affected بمعنى تأثرت صحته، وeffected تعني أُنجزت.",
+   "reference": "Vocabulary: Confusables",
+   "topic": "الفروق الدقيقة"
+  },
+  {
+   "id": "english_adults-00237",
+   "levelId": "eng4",
+   "question": "Which word is closest in meaning to 'plausible'?",
+   "options": [
+    "clearly impossible",
+    "widely celebrated",
+    "briefly stated",
+    "seemingly reasonable"
+   ],
+   "answerIndex": 3,
+   "explanation": "plausible تعني معقولاً يبدو مقبولاً ظاهرياً.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00238",
+   "levelId": "eng4",
+   "question": "'To be in hot water' means to be ___.",
+   "options": [
+    "very comfortable",
+    "extremely busy",
+    "in trouble",
+    "in warm weather"
+   ],
+   "answerIndex": 2,
+   "explanation": "يعني في ورطة أو مشكلة.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00239",
+   "levelId": "eng4",
+   "question": "The new evidence ___ light on the mystery.",
+   "options": [
+    "throws shed",
+    "casts shed",
+    "sheds",
+    "puts shed"
+   ],
+   "answerIndex": 2,
+   "explanation": "shed light on تعني يلقي الضوء على ويوضح.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00240",
+   "levelId": "eng4",
+   "question": "Read: 'Sales rose sharply in spring, though analysts warned that seasonal demand might not last into winter.' What did analysts warn?",
+   "options": [
+    "Sales had fallen.",
+    "Spring demand was weak.",
+    "Seasonal demand might not continue.",
+    "Winter sales were guaranteed."
+   ],
+   "answerIndex": 2,
+   "explanation": "حذر المحللون أن الطلب الموسمي قد لا يستمر.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00241",
+   "levelId": "eng5",
+   "question": "Were it not for her patience, the negotiations ___ long ago.",
+   "options": [
+    "will collapse yesterday",
+    "collapse yesterday",
+    "would have collapsed",
+    "would collapses"
+   ],
+   "answerIndex": 2,
+   "explanation": "Were it not for للحاضر الافتراضي مع نتيجة ماضية في شرط مختلط رسمي.",
+   "reference": "Grammar: Advanced Conditionals",
+   "topic": "الشرط المتقدم"
+  },
+  {
+   "id": "english_adults-00242",
+   "levelId": "eng5",
+   "question": "Had the warning been heeded, the disaster ___ avoided.",
+   "options": [
+    "can be yesterday",
+    "could be yesterday only",
+    "will have been yesterday",
+    "could have been"
+   ],
+   "answerIndex": 3,
+   "explanation": "could have been avoided إمكان ماضٍ مبني للمجهول.",
+   "reference": "Grammar: Advanced Conditionals",
+   "topic": "الشرط المتقدم"
+  },
+  {
+   "id": "english_adults-00243",
+   "levelId": "eng5",
+   "question": "Should the need arise, we ___ additional staff.",
+   "options": [
+    "would hired yesterday",
+    "will hire",
+    "hire yesterday",
+    "hiring"
+   ],
+   "answerIndex": 1,
+   "explanation": "Should the need arise صيغة رسمية لاحتمال مستقبلي.",
+   "reference": "Grammar: Advanced Conditionals",
+   "topic": "الشرط المتقدم"
+  },
+  {
+   "id": "english_adults-00244",
+   "levelId": "eng5",
+   "question": "Only by working together ___ the problem.",
+   "options": [
+    "we can solve only",
+    "solve we can",
+    "can solve we",
+    "can we solve"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد Only by يحدث قلب can we solve.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00245",
+   "levelId": "eng5",
+   "question": "In no way ___ responsible for the delay.",
+   "options": [
+    "I am in no way responsible is",
+    "do I am",
+    "I responsible am",
+    "am I"
+   ],
+   "answerIndex": 3,
+   "explanation": "بعد In no way يحدث قلب am I.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00246",
+   "levelId": "eng5",
+   "question": "Rarely ___ such dedication in a young researcher.",
+   "options": [
+    "do we see",
+    "we see rarely",
+    "see we do",
+    "does we sees"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد Rarely يحدث قلب do we see.",
+   "reference": "Grammar: Inversion",
+   "topic": "القلب"
+  },
+  {
+   "id": "english_adults-00247",
+   "levelId": "eng5",
+   "question": "The board recommended that the director ___ immediately.",
+   "options": [
+    "resign",
+    "resigns yesterday",
+    "resigning",
+    "to resigns"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد recommend that نستخدم الافتراض resign.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00248",
+   "levelId": "eng5",
+   "question": "It is imperative that the data ___ verified independently.",
+   "options": [
+    "be",
+    "is being yesterday",
+    "was be",
+    "being"
+   ],
+   "answerIndex": 0,
+   "explanation": "بعد imperative that نستخدم be في المبني للمجهول الافتراضي.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00249",
+   "levelId": "eng5",
+   "question": "Far be it from me to ___ your decision.",
+   "options": [
+    "question",
+    "questions yesterday",
+    "questioning to",
+    "questioned to"
+   ],
+   "answerIndex": 0,
+   "explanation": "تركيب ثابت Far be it from me to بمعنى حاشا لي أن.",
+   "reference": "Grammar: Subjunctive",
+   "topic": "صيغة الافتراض"
+  },
+  {
+   "id": "english_adults-00250",
+   "levelId": "eng5",
+   "question": "She might as well ___ home; the meeting is cancelled.",
+   "options": [
+    "go",
+    "to go yesterday",
+    "going to",
+    "gone"
+   ],
+   "answerIndex": 0,
+   "explanation": "might as well + مصدر دون to.",
+   "reference": "Grammar: Modals",
+   "topic": "الأفعال الناقصة"
+  },
+  {
+   "id": "english_adults-00251",
+   "levelId": "eng5",
+   "question": "He would sooner ___ than betray his principles.",
+   "options": [
+    "to die yesterday",
+    "die",
+    "dying to",
+    "died to"
+   ],
+   "answerIndex": 1,
+   "explanation": "would sooner + مصدر دون to لتفضيل قوي.",
+   "reference": "Grammar: Modals",
+   "topic": "الأفعال الناقصة"
+  },
+  {
+   "id": "english_adults-00252",
+   "levelId": "eng5",
+   "question": "The manuscript is believed ___ in the twelfth century.",
+   "options": [
+    "to writing have",
+    "have write",
+    "to have been written",
+    "written to"
+   ],
+   "answerIndex": 2,
+   "explanation": "مصدر تام مبني للمجهول لزمن ماضٍ منقول.",
+   "reference": "Grammar: Passive Voice",
+   "topic": "المبني للمجهول"
+  },
+  {
+   "id": "english_adults-00253",
+   "levelId": "eng5",
+   "question": "There ___ to be no simple solution to the crisis.",
+   "options": [
+    "appear there",
+    "appearing",
+    "appears",
+    "to appears"
+   ],
+   "answerIndex": 2,
+   "explanation": "There appears to be تركيب رسمي بمعنى يبدو أنه لا يوجد.",
+   "reference": "Grammar: Advanced Structures",
+   "topic": "تراكيب متقدمة"
+  },
+  {
+   "id": "english_adults-00254",
+   "levelId": "eng5",
+   "question": "What matters most ___ honesty.",
+   "options": [
+    "are matter",
+    "is",
+    "be yesterday",
+    "matters is"
+   ],
+   "answerIndex": 1,
+   "explanation": "جملة What matters فاعل مفرد فيتبعها is.",
+   "reference": "Grammar: Cleft Sentences",
+   "topic": "جمل التركيز"
+  },
+  {
+   "id": "english_adults-00255",
+   "levelId": "eng5",
+   "question": "It was her persistence ___ finally persuaded the committee.",
+   "options": [
+    "that",
+    "which persistence",
+    "what that",
+    "who that"
+   ],
+   "answerIndex": 0,
+   "explanation": "جملة تركيز It was ... that لإبراز المثابرة.",
+   "reference": "Grammar: Cleft Sentences",
+   "topic": "جمل التركيز"
+  },
+  {
+   "id": "english_adults-00256",
+   "levelId": "eng5",
+   "question": "The reason he left was ___ he felt undervalued.",
+   "options": [
+    "because that",
+    "that",
+    "why that",
+    "what"
+   ],
+   "answerIndex": 1,
+   "explanation": "بعد The reason ... was نستخدم that في الأسلوب الدقيق.",
+   "reference": "Grammar: Cleft Sentences",
+   "topic": "جمل التركيز"
+  },
+  {
+   "id": "english_adults-00257",
+   "levelId": "eng5",
+   "question": "___ he may be, he is not above the law.",
+   "options": [
+    "As rich he",
+    "Rich though he is being",
+    "Rich as",
+    "Though rich he"
+   ],
+   "answerIndex": 2,
+   "explanation": "تركيب Rich as he may be يعني مهما بلغ غناه.",
+   "reference": "Grammar: Concession",
+   "topic": "جمل التنازل"
+  },
+  {
+   "id": "english_adults-00258",
+   "levelId": "eng5",
+   "question": "Try as she might, she ___ open the door.",
+   "options": [
+    "can not yesterday",
+    "could not",
+    "could not to",
+    "cannot yesterday"
+   ],
+   "answerIndex": 1,
+   "explanation": "Try as she might تعني مهما حاولت.",
+   "reference": "Grammar: Concession",
+   "topic": "جمل التنازل"
+  },
+  {
+   "id": "english_adults-00259",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'ubiquitous'?",
+   "options": [
+    "present everywhere",
+    "extremely rare",
+    "highly secret",
+    "briefly visible"
+   ],
+   "answerIndex": 0,
+   "explanation": "ubiquitous تعني موجوداً في كل مكان.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00260",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'candid'?",
+   "options": [
+    "deceptive",
+    "frank and honest",
+    "timid",
+    "formal"
+   ],
+   "answerIndex": 1,
+   "explanation": "candid تعني صريحاً صادقاً.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00261",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'profound'?",
+   "options": [
+    "superficial",
+    "deep and intense",
+    "ordinary",
+    "brief"
+   ],
+   "answerIndex": 1,
+   "explanation": "profound تعني عميقاً شديد الأثر.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00262",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'scrutinise'?",
+   "options": [
+    "ignore deliberately",
+    "summarise briefly",
+    "publish widely",
+    "examine closely"
+   ],
+   "answerIndex": 3,
+   "explanation": "scrutinise تعني يفحص بدقة، وهي الإملاء البريطاني.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00263",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'alleviate'?",
+   "options": [
+    "make less severe",
+    "make worse",
+    "measure precisely",
+    "delay indefinitely"
+   ],
+   "answerIndex": 0,
+   "explanation": "alleviate تعني يخفف الألم أو المشكلة.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00264",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'tenacious'?",
+   "options": [
+    "easily discouraged",
+    "flexible in opinion",
+    "quietly modest",
+    "persistent and determined"
+   ],
+   "answerIndex": 3,
+   "explanation": "tenacious تعني مثابراً متمسكاً بهدفه.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00265",
+   "levelId": "eng5",
+   "question": "Which word is the opposite of 'transparent' in academic writing?",
+   "options": [
+    "obscure",
+    "lucid",
+    "explicit",
+    "coherent"
+   ],
+   "answerIndex": 0,
+   "explanation": "obscure عكس الواضح الشفاف في الكتابة.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00266",
+   "levelId": "eng5",
+   "question": "Which word is the opposite of 'generous' in describing a portion?",
+   "options": [
+    "abundant",
+    "meagre",
+    "lavish",
+    "substantial"
+   ],
+   "answerIndex": 1,
+   "explanation": "meagre تعني ضئيلاً هزيلاً عكس الوفير، وهي الإملاء البريطاني.",
+   "reference": "Vocabulary: Antonyms",
+   "topic": "الأضداد"
+  },
+  {
+   "id": "english_adults-00267",
+   "levelId": "eng5",
+   "question": "'To be in the same boat' means to ___.",
+   "options": [
+    "travel together",
+    "own a boat jointly",
+    "agree completely",
+    "share the same difficult situation"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني في الموقف الصعب نفسه.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00268",
+   "levelId": "eng5",
+   "question": "'To keep an eye on' means to ___.",
+   "options": [
+    "watch carefully",
+    "ignore deliberately",
+    "look away",
+    "admire from afar"
+   ],
+   "answerIndex": 0,
+   "explanation": "يعني يراقب بعناية.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00269",
+   "levelId": "eng5",
+   "question": "'To be over the moon' means to be ___.",
+   "options": [
+    "exhausted",
+    "confused",
+    "far away",
+    "delighted"
+   ],
+   "answerIndex": 3,
+   "explanation": "يعني في غاية السرور، وهو تعبير بريطاني شائع.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00270",
+   "levelId": "eng5",
+   "question": "'A storm in a teacup' means ___.",
+   "options": [
+    "a serious disaster",
+    "a fuss about something trivial",
+    "bad weather at sea",
+    "a heated debate about tea"
+   ],
+   "answerIndex": 1,
+   "explanation": "يعني ضجة حول أمر تافه، وهو تعبير بريطاني.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00271",
+   "levelId": "eng5",
+   "question": "'To pull someone's leg' means to ___.",
+   "options": [
+    "hurt someone",
+    "help someone walk",
+    "tease someone jokingly",
+    "deceive for profit"
+   ],
+   "answerIndex": 2,
+   "explanation": "يعني يمازح شخصاً على سبيل الدعابة.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00272",
+   "levelId": "eng5",
+   "question": "Who wrote the play 'Hamlet'?",
+   "options": [
+    "Charles Dickens",
+    "Jane Austen",
+    "William Shakespeare",
+    "Geoffrey Chaucer"
+   ],
+   "answerIndex": 2,
+   "explanation": "مسرحية هاملت لوليم شكسبير.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00273",
+   "levelId": "eng5",
+   "question": "'To be, or not to be' is a famous line from which play?",
+   "options": [
+    "Hamlet",
+    "Macbeth",
+    "Othello",
+    "King Lear"
+   ],
+   "answerIndex": 0,
+   "explanation": "العبارة الشهيرة من هاملت لشكسبير.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00274",
+   "levelId": "eng5",
+   "question": "Who wrote 'Pride and Prejudice'?",
+   "options": [
+    "Charlotte Bronte",
+    "Emily Dickinson",
+    "Jane Austen",
+    "Virginia Woolf"
+   ],
+   "answerIndex": 2,
+   "explanation": "رواية كبرياء وتحامل لجين أوستن.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00275",
+   "levelId": "eng5",
+   "question": "Who wrote 'Great Expectations'?",
+   "options": [
+    "Thomas Hardy",
+    "George Eliot",
+    "Charles Dickens",
+    "Oscar Wilde"
+   ],
+   "answerIndex": 2,
+   "explanation": "رواية آمال عظيمة لتشارلز ديكنز.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00276",
+   "levelId": "eng5",
+   "question": "'All the world's a stage' is a line by ___.",
+   "options": [
+    "John Milton",
+    "William Shakespeare",
+    "Alexander Pope",
+    "Samuel Johnson"
+   ],
+   "answerIndex": 1,
+   "explanation": "العبارة من مسرحية كما تشاء لشكسبير.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00277",
+   "levelId": "eng5",
+   "question": "Who is the author of 'Jane Eyre'?",
+   "options": [
+    "Jane Austen",
+    "Mary Shelley",
+    "George Eliot",
+    "Charlotte Bronte"
+   ],
+   "answerIndex": 3,
+   "explanation": "رواية جين إير لشارلوت برونتي.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00278",
+   "levelId": "eng5",
+   "question": "Who wrote the novel 'Frankenstein'?",
+   "options": [
+    "Bram Stoker",
+    "H. G. Wells",
+    "Robert Louis Stevenson",
+    "Mary Shelley"
+   ],
+   "answerIndex": 3,
+   "explanation": "رواية فرانكنشتاين لماري شيلي.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00279",
+   "levelId": "eng5",
+   "question": "In 'Macbeth', the title character is primarily driven by ___.",
+   "options": [
+    "ambition",
+    "generosity",
+    "humility",
+    "indifference"
+   ],
+   "answerIndex": 0,
+   "explanation": "طموح ماكبث هو محرك مأساته الرئيس.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00280",
+   "levelId": "eng5",
+   "question": "Which poet wrote 'Ode to a Nightingale'?",
+   "options": [
+    "Lord Byron",
+    "John Keats",
+    "Percy Bysshe Shelley",
+    "William Wordsworth"
+   ],
+   "answerIndex": 1,
+   "explanation": "قصيدة أغنية إلى عندليب لجون كيتس.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  },
+  {
+   "id": "english_adults-00281",
+   "levelId": "eng5",
+   "question": "Read: 'The archive's letters, though incomplete, reveal a network of merchants whose trade linked three continents. Historians caution, however, that surviving records favour wealthy families.' What caution do historians express?",
+   "options": [
+    "Letters are complete.",
+    "Trade linked one continent.",
+    "Surviving records favour wealthy families.",
+    "Merchants left no records."
+   ],
+   "answerIndex": 2,
+   "explanation": "التحذير أن السجلات الباقية تنحاز للأسر الثرية.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00282",
+   "levelId": "eng5",
+   "question": "Read: 'The vaccine proved effective in trials, yet distribution remained uneven, with rural clinics receiving supplies weeks after urban hospitals.' What problem remained despite effectiveness?",
+   "options": [
+    "Ineffective trials.",
+    "Uneven distribution.",
+    "Excess rural supplies.",
+    "Closed urban hospitals."
+   ],
+   "answerIndex": 1,
+   "explanation": "المشكلة تفاوت التوزيع بين الريف والمدن.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00283",
+   "levelId": "eng5",
+   "question": "Read: 'Her argument is persuasive not because it is novel, but because it synthesises evidence that earlier scholars treated in isolation.' Why is her argument persuasive?",
+   "options": [
+    "It is entirely novel.",
+    "It ignores earlier scholars.",
+    "It is brief.",
+    "It synthesises previously isolated evidence."
+   ],
+   "answerIndex": 3,
+   "explanation": "قوتها في تجميع أدلة عولجت منفصلة سابقاً.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00284",
+   "levelId": "eng5",
+   "question": "Read: 'The river's course shifted gradually, so maps drawn a century ago no longer match its banks.' Why are old maps inaccurate now?",
+   "options": [
+    "The river's course shifted.",
+    "Banks were renamed.",
+    "Maps were drawn recently.",
+    "The river disappeared."
+   ],
+   "answerIndex": 0,
+   "explanation": "تغير مجرى النهر تدريجياً جعل الخرائط القديمة غير مطابقة.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00285",
+   "levelId": "eng5",
+   "question": "Read: 'Although the reforms cut costs, they also lengthened waiting times, prompting a review of their unintended consequences.' What prompted the review?",
+   "options": [
+    "Lower costs alone.",
+    "Longer waiting times as an unintended consequence.",
+    "A new election.",
+    "Shorter waiting times."
+   ],
+   "answerIndex": 1,
+   "explanation": "طول الانتظار نتيجة غير مقصودة دفع للمراجعة.",
+   "reference": "Reading Comprehension",
+   "topic": "فهم مقروء"
+  },
+  {
+   "id": "english_adults-00286",
+   "levelId": "eng5",
+   "question": "Choose the correct sentence about a committee decision.",
+   "options": [
+    "The committee have reached its decision in all styles.",
+    "The committee has reached their decision yesterday formal only.",
+    "Committees has reached its decision.",
+    "The committee has reached its decision."
+   ],
+   "answerIndex": 3,
+   "explanation": "في الأسلوب الأمريكي الرسمي تعامل committee مفردة غالباً، والبريطانية قد تعاملها جمعاً.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00287",
+   "levelId": "eng5",
+   "question": "Choose the correct sentence about attendance in formal style.",
+   "options": [
+    "Less people attended than expected in formal style.",
+    "Fewer people attends than expected.",
+    "Less peoples attended than expected.",
+    "Fewer people attended than expected."
+   ],
+   "answerIndex": 3,
+   "explanation": "fewer للأسماء المعدودة مثل people في الأسلوب الرسمي.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00288",
+   "levelId": "eng5",
+   "question": "Choose the correct sentence about traffic.",
+   "options": [
+    "The number of traffic has increased.",
+    "The amount of cars have increased formal.",
+    "Traffic amount are increased.",
+    "The amount of traffic has increased."
+   ],
+   "answerIndex": 3,
+   "explanation": "amount مع غير المعدود traffic.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00289",
+   "levelId": "eng5",
+   "question": "Choose the correct sentence with 'each of the proposals'.",
+   "options": [
+    "Each of the proposals have merit.",
+    "Each proposals has merit.",
+    "Each of the proposals has merit.",
+    "Each of proposal have merits."
+   ],
+   "answerIndex": 2,
+   "explanation": "each مفرد فيتبعه has.",
+   "reference": "Common Errors",
+   "topic": "الأخطاء الشائعة"
+  },
+  {
+   "id": "english_adults-00290",
+   "levelId": "eng5",
+   "question": "She has a ___ grasp of the subject.",
+   "options": [
+    "strongly grasp",
+    "hard grasp of subject",
+    "tightly",
+    "firm"
+   ],
+   "answerIndex": 3,
+   "explanation": "firm grasp تعني إلماماً راسخاً بالموضوع.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00291",
+   "levelId": "eng5",
+   "question": "The findings ___ doubt on the earlier theory.",
+   "options": [
+    "throw cast",
+    "make cast",
+    "cast",
+    "put cast doubt"
+   ],
+   "answerIndex": 2,
+   "explanation": "cast doubt on تعني يلقي ظلال الشك على.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00292",
+   "levelId": "eng5",
+   "question": "He bore the ___ of responsibility alone.",
+   "options": [
+    "weight of burden",
+    "load burden",
+    "heavy burdening",
+    "burden"
+   ],
+   "answerIndex": 3,
+   "explanation": "bear the burden of يتحمل عبء المسؤولية.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00293",
+   "levelId": "eng5",
+   "question": "The negotiations reached a ___.",
+   "options": [
+    "deadlock",
+    "standstill deadlock",
+    "block dead",
+    "stop dead"
+   ],
+   "answerIndex": 0,
+   "explanation": "reach a deadlock يصل إلى طريق مسدود في التفاوض.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00294",
+   "levelId": "eng5",
+   "question": "She is well ___ in classical literature.",
+   "options": [
+    "versed",
+    "read versed",
+    "learned versed",
+    "studied versed"
+   ],
+   "answerIndex": 0,
+   "explanation": "well versed in تعني متمكنة من الأدب الكلاسيكي.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00295",
+   "levelId": "eng5",
+   "question": "The policy is ___ to abuse.",
+   "options": [
+    "opened to abuse",
+    "opening abuse",
+    "open",
+    "openly"
+   ],
+   "answerIndex": 2,
+   "explanation": "open to abuse تعني عرضة لسوء الاستخدام.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00296",
+   "levelId": "eng5",
+   "question": "He is ___ to flattery.",
+   "options": [
+    "susceptible of flattery only",
+    "sensitive susceptible",
+    "susceptible",
+    "prone susceptible to"
+   ],
+   "answerIndex": 2,
+   "explanation": "susceptible to تعني سريع التأثر بالإطراء.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00297",
+   "levelId": "eng5",
+   "question": "The two accounts are ___ odds with each other.",
+   "options": [
+    "in at odds",
+    "at",
+    "on at",
+    "with at odds"
+   ],
+   "answerIndex": 1,
+   "explanation": "at odds with تعني متعارضين مع بعضهما.",
+   "reference": "Vocabulary: Collocations",
+   "topic": "المتلازمات اللفظية"
+  },
+  {
+   "id": "english_adults-00298",
+   "levelId": "eng5",
+   "question": "Which word is closest in meaning to 'nuanced'?",
+   "options": [
+    "entirely obvious",
+    "showing subtle differences",
+    "strongly opposed",
+    "briefly expressed"
+   ],
+   "answerIndex": 1,
+   "explanation": "nuanced تعني دقيقاً يراعي الفروق الخفية.",
+   "reference": "Vocabulary: Advanced Synonyms",
+   "topic": "مفردات متقدمة"
+  },
+  {
+   "id": "english_adults-00299",
+   "levelId": "eng5",
+   "question": "'To be on the fence' means to ___.",
+   "options": [
+    "sit outdoors",
+    "support both teams",
+    "be undecided",
+    "avoid work"
+   ],
+   "answerIndex": 2,
+   "explanation": "يعني متردداً لم يحسم موقفه.",
+   "reference": "Idioms",
+   "topic": "التعبيرات الاصطلاحية"
+  },
+  {
+   "id": "english_adults-00300",
+   "levelId": "eng5",
+   "question": "Who wrote the play 'The Importance of Being Earnest'?",
+   "options": [
+    "George Bernard Shaw",
+    "Anton Chekhov",
+    "Oscar Wilde",
+    "Henrik Ibsen"
+   ],
+   "answerIndex": 2,
+   "explanation": "مسرحية أهمية أن تكون جاداً لأوسكار وايلد.",
+   "reference": "Literature",
+   "topic": "الأدب الإنجليزي"
+  }
+ ],
+ "sources": [
+  {
+   "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+   "url": ""
+  }
+ ],
+ "licenses": [],
+ "notice": "أسئلة لغة إنجليزية للكبار مؤلفة خصيصاً للمنصة: قواعد متقدمة ومفردات وتعبيرات اصطلاحية وفروق دقيقة وفهم مقروء، والشرح بالعربية."
+}

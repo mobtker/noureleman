@@ -5,7 +5,17 @@
   var app = document.getElementById('app');
   var nav = document.getElementById('mainNav');
   var catalog = null;
-  var CATEGORIES = ['الكل', 'قرآن وعلوم شرعية', 'لغة ومعرفة', 'ذكاء', 'أطفال'];
+  var CATEGORIES = ['الكل', 'قرآن وعلوم شرعية', 'لغات للكبار', 'لغة ومعرفة', 'تاريخ وجغرافيا', 'علوم وحياة', 'ذكاء', 'أطفال'];
+  /* لون سادة مميز لعنوان كل تصنيف في الواجهة الرئيسية */
+  var CATEGORY_COLORS = {
+    'قرآن وعلوم شرعية': '#0e5a3c',
+    'لغات للكبار': '#7a4a12',
+    'لغة ومعرفة': '#14665e',
+    'تاريخ وجغرافيا': '#6b4423',
+    'علوم وحياة': '#7c2d6e',
+    'ذكاء': '#5b3a8e',
+    'أطفال': '#b3541e'
+  };
   var CENTER = {
     name: 'مركز المبتكرون للإنترنت والخدمات العلمية',
     designer: 'صلاح إبراهيم غندور محمد',
@@ -58,8 +68,10 @@
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
     var html = '<section class="hero"><h2>نور الإيمان والمعرفة</h2>' +
-      '<p>ثماني عشرة مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
-      'الحديث والسيرة والفقه والتجويد، اللغة العربية والمعرفة العامة، تنمية الذكاء، ومسابقات الأطفال. ' +
+      '<p>خمس وعشرون مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
+      'الحديث والسيرة والفقه والتجويد، ولغات الكبار في روائع العربية والإنجليزية، ' +
+      'والتاريخ والحضارة الإسلامية وجغرافيا العالم، والعلوم والتقنية والذكاء الاصطناعي والصحة والغذاء، ' +
+      'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال. ' +
       'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز.</p>' +
       '<div class="stats-strip">' +
       '<div class="stat-chip"><b>' + num(visible.length) + '</b>مسابقة</div>' +
@@ -70,22 +82,52 @@
       '<div class="chips">' + CATEGORIES.map(function (c) {
         return '<button type="button" class="chip' + (homeState.cat === c ? ' active' : '') +
           '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-      }).join('') + '</div></div><div class="grid" id="compGrid"></div>';
+      }).join('') + '</div></div><div id="compGrid"></div>';
     app.innerHTML = html;
+    function compCard(c) {
+      return '<article class="card" style="--comp-color:' + esc(c.color) + '">' +
+        '<div class="card-band" aria-hidden="true"></div>' +
+        '<div class="icon" aria-hidden="true">' + esc(c.icon) + '</div>' +
+        '<h3>' + esc(c.name) + '</h3>' +
+        '<div class="meta"><span class="badge">' + esc(c.category) + '</span></div>' +
+        '<div class="meta">' + num(c.questions) + ' سؤال · ' + num(c.levelsCount) + ' مستوى</div>' +
+        '<div class="grow"></div>' +
+        '<a class="btn" href="#/comp/' + esc(c.slug) + '">ابدأ المسابقة</a></article>';
+    }
+    function countLabel(n) {
+      if (n === 1) return 'مسابقة واحدة';
+      if (n === 2) return 'مسابقتان';
+      if (n >= 3 && n <= 10) return num(n) + ' مسابقات';
+      return num(n) + ' مسابقة';
+    }
+    /* البطاقات مجمعة: كل تصنيف قسم متقارب تحت عنوانه، بترتيب التصنيفات
+       المعتمد، وداخل التصنيف بترتيب order. البحث والتصفية يُبقيان
+       الأقسام التي فيها نتائج فقط، بعناوينها. */
     function drawGrid() {
       var list = visible.filter(function (c) {
         return (homeState.cat === 'الكل' || c.category === homeState.cat) &&
           (!homeState.q || c.name.indexOf(homeState.q) !== -1);
       });
-      document.getElementById('compGrid').innerHTML = list.length ? list.map(function (c) {
-        return '<article class="card" style="--comp-color:' + esc(c.color) + '">' +
-          '<div class="icon" aria-hidden="true">' + esc(c.icon) + '</div>' +
-          '<h3>' + esc(c.name) + '</h3>' +
-          '<div class="meta"><span class="badge">' + esc(c.category) + '</span></div>' +
-          '<div class="meta">' + num(c.questions) + ' سؤال · ' + num(c.levelsCount) + ' مستوى</div>' +
-          '<div class="grow"></div>' +
-          '<a class="btn" href="#/comp/' + esc(c.slug) + '">ابدأ المسابقة</a></article>';
-      }).join('') : '<p class="empty">لا توجد مسابقات مطابقة للبحث. جرّب كلمة أخرى أو تصنيفاً مختلفاً.</p>';
+      if (!list.length) {
+        document.getElementById('compGrid').innerHTML =
+          '<p class="empty">لا توجد مسابقات مطابقة للبحث. جرّب كلمة أخرى أو تصنيفاً مختلفاً.</p>';
+        return;
+      }
+      var order = CATEGORIES.slice(1);
+      list.forEach(function (c) {
+        if (order.indexOf(c.category) === -1) order.push(c.category);
+      });
+      document.getElementById('compGrid').innerHTML = order.map(function (cat) {
+        var items = list.filter(function (c) { return c.category === cat; })
+          .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+        if (!items.length) return '';
+        return '<section class="cat-section" style="--cat-color:' +
+          esc(CATEGORY_COLORS[cat] || '#0e5a3c') + '">' +
+          '<header class="cat-head"><span class="cat-star" aria-hidden="true">۞</span>' +
+          '<h2>' + esc(cat) + '</h2>' +
+          '<span class="cat-count">' + countLabel(items.length) + '</span></header>' +
+          '<div class="grid">' + items.map(compCard).join('') + '</div></section>';
+      }).join('');
     }
     drawGrid();
     document.getElementById('searchBox').addEventListener('input', function (e) {

@@ -343,14 +343,226 @@
    "notice": "هذه المسابقة للتثقيف العام وليست فتوى. يتضمن البنك ١٧٥٩ سؤالاً مشتقاً من بيانات MAFQA لمنال علي القحطاني (2026)، المرخصة CC BY 4.0، مع إحالات إلى الفتاوى الأصلية حيث أمكن. الأسئلة تقيس قراءة السجل ولا تسدي حكماً لحالة المستخدم؛ تُراجع المسائل الواقعية مع عالم مؤهل. بعض الصياغات أُعدت بمساعدة آلية وتحتاج تحكيماً علمياً بشرياً قبل اعتمادها منهجاً تعليمياً."
   },
   {
+   "slug": "tajweed",
+   "name": "مسابقة أحكام التجويد",
+   "category": "قرآن وعلوم شرعية",
+   "icon": "◉",
+   "color": "#0e7c86",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 4,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/tajweed-questions.json",
+   "levels": [
+    {
+     "id": "tajweed_1",
+     "title": "الأساسيات · حروف الأحكام",
+     "subtitle": "تعرّف أحكام النون الساكنة والتنوين وحروفها · درجة الصعوبة: السهل",
+     "icon": "۞"
+    },
+    {
+     "id": "tajweed_2",
+     "title": "تطبيقات النون والتنوين",
+     "subtitle": "ميّز الإظهار والإدغام والإقلاب والإخفاء · درجة الصعوبة: السهل المتقدم",
+     "icon": "✦"
+    },
+    {
+     "id": "tajweed_3",
+     "title": "أحكام الميم الساكنة",
+     "subtitle": "الإخفاء الشفوي والإدغام الشفوي والإظهار الشفوي · درجة الصعوبة: المتوسط",
+     "icon": "❖"
+    },
+    {
+     "id": "tajweed_4",
+     "title": "المدود والقلقلة والغنة",
+     "subtitle": "تدرّب على مقادير المد وحروف القلقلة والغنة · درجة الصعوبة: الصعب",
+     "icon": "✧"
+    },
+    {
+     "id": "tajweed_5",
+     "title": "المراجعة المتقدمة",
+     "subtitle": "أسئلة متنوعة في قواعد التجويد الأساسية · درجة الصعوبة: الأصعب",
+     "icon": "★"
+    }
+   ],
+   "sources": [
+    {
+     "title": "القرآن الكريم — مرجع الآيات والأمثلة القرآنية",
+     "url": "https://quran.com/"
+    },
+    {
+     "title": "Tanzil — بيانات النص القرآني",
+     "url": "https://tanzil.net/docs/quran_metadata"
+    },
+    {
+     "title": "مصحف المدينة — المرجع المعتمد للمراجعة الصوتية والعملية",
+     "url": "https://qurancomplex.gov.sa/"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
+     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+    }
+   ],
+   "notice": "مسابقة تعليمية نظرية لضبط المفاهيم الأساسية في أحكام النون الساكنة والتنوين والميم الساكنة والمدود والقلقلة، على رواية حفص في الأسئلة ذات الصلة. الحكم على الأداء ومخارج الحروف يحتاج إلى تلاوة ومشافهة أمام معلّم مؤهل؛ لا تستبدل هذه الأسئلة التلقي العملي، وقد تختلف مقادير بعض المدود باختلاف طريق القراءة."
+  },
+  {
+   "slug": "quran_mutashabihat",
+   "name": "مسابقة متشابهات القرآن الكريم",
+   "category": "قرآن وعلوم شرعية",
+   "icon": "◎",
+   "color": "#2e6b30",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 5,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/quran_mutashabihat-questions.json",
+   "levels": [
+    {
+     "id": "mutashabihat_1",
+     "title": "المرحلة الأولى · روابط لفظية يسيرة",
+     "subtitle": "ابدأ بتمييز مواضع العبارات المتكررة الواضحة · درجة الصعوبة: السهل",
+     "icon": "۞"
+    },
+    {
+     "id": "mutashabihat_2",
+     "title": "المرحلة الثانية · مواضع متقاربة",
+     "subtitle": "قارن بين الآيات المتقاربة في ألفاظها · درجة الصعوبة: السهل المتقدم",
+     "icon": "✦"
+    },
+    {
+     "id": "mutashabihat_3",
+     "title": "المرحلة الثالثة · أوجه الاختلاف",
+     "subtitle": "ثبّت الفروق بين المقاطع المتشابهة · درجة الصعوبة: المتوسط",
+     "icon": "❖"
+    },
+    {
+     "id": "mutashabihat_4",
+     "title": "المرحلة الرابعة · تشابه مركّب",
+     "subtitle": "وسّع المراجعة إلى عبارات لها أكثر من نظير · درجة الصعوبة: الصعب",
+     "icon": "✧"
+    },
+    {
+     "id": "mutashabihat_5",
+     "title": "المرحلة الخامسة · الإتقان الشامل",
+     "subtitle": "تحدٍّ في تمييز مواضع الآيات المتشابهة · درجة الصعوبة: الأصعب",
+     "icon": "★"
+    }
+   ],
+   "sources": [
+    {
+     "title": "القرآن الكريم — النص والمواضع",
+     "url": "https://quran.com/"
+    },
+    {
+     "title": "Al Quran Cloud — بيانات الآيات والإحالات",
+     "url": "https://alquran.cloud/"
+    },
+    {
+     "title": "Tanzil — بيانات بنية المصحف",
+     "url": "https://tanzil.net/docs/quran_metadata"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
+     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+    }
+   ],
+   "notice": "تدريب للحفّاظ على الانتباه إلى فروق مواضع قرآنية متشابهة عبر اختيار السورة والآية، مع نص مقتطف وإحالة لكل سؤال. اختبر من مصحف موثوق؛ وقد تتطابق بعض المقاطع القصيرة في أكثر من موضع، لذا راجع نص السؤال وإحالته كاملة."
+  },
+  {
+   "slug": "quran_understanding",
+   "name": "مسابقة فهم القرآن والتدبر",
+   "category": "قرآن وعلوم شرعية",
+   "icon": "✿",
+   "color": "#38618c",
+   "questions": 270,
+   "levelsCount": 6,
+   "order": 6,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/quran_understanding-questions.json",
+   "levels": [
+    {
+     "id": "understanding_1",
+     "title": "المعنى والسياق القرآني",
+     "subtitle": "مفاهيم واضحة وفهم الآيات في سياقها · درجة الصعوبة: السهل",
+     "icon": "۞"
+    },
+    {
+     "id": "understanding_2",
+     "title": "ترتيب الأحداث وبناء الحجة",
+     "subtitle": "تتابع القصة والحجة القرآنية · درجة الصعوبة: السهل المتقدم",
+     "icon": "✦"
+    },
+    {
+     "id": "understanding_3",
+     "title": "الربط بين الآيات والقصص",
+     "subtitle": "قراءة الروابط والدلالات في السياق · درجة الصعوبة: المتوسط",
+     "icon": "❖"
+    },
+    {
+     "id": "understanding_4",
+     "title": "الوصايا والتوجيه الأخلاقي",
+     "subtitle": "فهم المبادئ الأخلاقية من النص · درجة الصعوبة: المتوسط",
+     "icon": "◈"
+    },
+    {
+     "id": "understanding_5",
+     "title": "التطبيق والاستنتاج المنضبط",
+     "subtitle": "تطبيق المعنى الواضح دون فتوى تفصيلية · درجة الصعوبة: الصعب",
+     "icon": "۞"
+    },
+    {
+     "id": "understanding_6",
+     "title": "التكامل والتدبر المتقدم",
+     "subtitle": "ربط المعاني واستخلاص العبر العامة · درجة الصعوبة: الأصعب",
+     "icon": "✦"
+    }
+   ],
+   "sources": [
+    {
+     "title": "تفسير السعدي — IslamEnc",
+     "url": "https://saadi.islamenc.com/ar/"
+    },
+    {
+     "title": "تفسير السعدي — al-tafsir.com",
+     "url": "https://www.al-tafsir.com/"
+    },
+    {
+     "title": "نص القرآن بالرسم العثماني — Al Quran Cloud",
+     "url": "https://alquran.cloud/api"
+    },
+    {
+     "title": "شروط استخدام نص Al Quran Cloud",
+     "url": "https://alquran.cloud/terms-and-conditions"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
+     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+    },
+    {
+     "name": "AlQuran Cloud — شروط إعادة استخدام نص القرآن",
+     "text": "تسمح شروط AlQuran Cloud باستخدام نص القرآن وتخزينه وعرضه. يشترط إبقاء النص مضبوطاً بالرسم والتهجئة كما ورد، وعدم دمجه بما يلتبس معه، وذكر المصدر عند إعادة النشر. المصدر: https://alquran.cloud/terms-and-conditions — واجهة النص: https://api.alquran.cloud/v1/quran/quran-uthmani. لا يقدم المصدر ضماناً بصحة الاستخدام؛ يُرجى المراجعة في المصحف."
+    }
+   ],
+   "notice": "مسابقة مستقلة عن مسارات حفظ القرآن الأربعين. تتدرج في فهم المعنى والسياق، وترتيب الحجج والأحداث، وربط الآيات، واستخلاص التوجيه الأخلاقي الواضح. نص الآيات المعروض من بيانات Al Quran Cloud بالرسم العثماني، وتفسير المعاني من تفسير السعدي مع رابط لكل سؤال. المسابقة تعليمية وليست فتوى؛ ولا تدعي قياس إخلاص القلوب أو الجزم بالغيبيات أو حسم المسائل الخلافية. يضم هذا الإصدار ٢٧٠ سؤالاً؛ روجعت الوحدات الثلاث الأولى (٤٥ سؤالاً) مراجعة مستقلة، وبقية الوحدات تحتاج إلى تحكيم علمي متخصص قبل اعتمادها منهجاً رسمياً."
+  },
+  {
    "slug": "arabic",
    "name": "مسابقة قواعد اللغة العربية",
-   "category": "لغة ومعرفة",
+   "category": "لغات للكبار",
    "icon": "ع",
    "color": "#8a4b1e",
    "questions": 3868,
    "levelsCount": 5,
-   "order": 4,
+   "order": 7,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/arabic-questions.json",
@@ -433,252 +645,110 @@
    "notice": "يعتمد بنك النحو على قاعدة QCRI Nahw-MCQ المرخّصة Apache-2.0. أُدرج ٣٧٧٧ سؤالاً بعد استبعاد السجلات الناقصة والأسئلة والخيارات المكررة، مع حفظ الشرح وبيانات الصف والصعوبة والإحالة إلى المصدر."
   },
   {
-   "slug": "iq_children",
-   "name": "مسابقة تنمية الذكاء للأطفال",
-   "category": "أطفال",
-   "icon": "●",
-   "color": "#e07a2f",
-   "questions": 1500,
-   "levelsCount": 5,
-   "order": 5,
-   "visible": true,
-   "type": "bank",
-   "bank": "data/banks/iq_children-questions.json",
-   "levels": [
-    {
-     "id": "level_1",
-     "title": "المرحلة 1 · التمهيدي",
-     "subtitle": "للأطفال ٧–١١ سنة · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
-     "icon": "✦"
-    },
-    {
-     "id": "level_2",
-     "title": "المرحلة 2 · النامي",
-     "subtitle": "للأطفال ٧–١١ سنة · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
-     "icon": "❖"
-    },
-    {
-     "id": "level_3",
-     "title": "المرحلة 3 · المتقدم",
-     "subtitle": "للأطفال ٧–١١ سنة · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
-     "icon": "۞"
-    },
-    {
-     "id": "level_4",
-     "title": "المرحلة 4 · المتمكن",
-     "subtitle": "للأطفال ٧–١١ سنة · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
-     "icon": "◆"
-    },
-    {
-     "id": "level_5",
-     "title": "المرحلة 5 · القمة",
-     "subtitle": "للأطفال ٧–١١ سنة · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
-     "icon": "✧"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
-     "url": "https://fonts.google.com/?subset=arabic"
-    },
-    {
-     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
-     "url": "https://openfontlicense.org/"
-    }
-   ],
-   "licenses": [
-    {
-     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
-     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
-    }
-   ],
-   "notice": "أنشطة تعليمية للأطفال من ٧ إلى ١١ سنة في الحساب والأنماط والملاحظة. ليست اختباراً نفسياً أو تشخيصاً للذكاء ولا تتنبأ بالمستقبل أو الغيب. المسائل أصلية مولدة بقواعد حسابية معلنة، مع شرح وإجابة محسوبة؛ يختار ولي الأمر ما يناسب الطفل."
-  },
-  {
-   "slug": "iq_youth",
-   "name": "مسابقة تنمية الذكاء للشباب",
-   "category": "ذكاء",
-   "icon": "▲",
-   "color": "#b3541e",
-   "questions": 1500,
-   "levelsCount": 5,
-   "order": 6,
-   "visible": true,
-   "type": "bank",
-   "bank": "data/banks/iq_youth-questions.json",
-   "levels": [
-    {
-     "id": "level_1",
-     "title": "المرحلة 1 · التمهيدي",
-     "subtitle": "للشباب ١٢–١٧ سنة · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
-     "icon": "✦"
-    },
-    {
-     "id": "level_2",
-     "title": "المرحلة 2 · النامي",
-     "subtitle": "للشباب ١٢–١٧ سنة · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
-     "icon": "❖"
-    },
-    {
-     "id": "level_3",
-     "title": "المرحلة 3 · المتقدم",
-     "subtitle": "للشباب ١٢–١٧ سنة · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
-     "icon": "۞"
-    },
-    {
-     "id": "level_4",
-     "title": "المرحلة 4 · المتمكن",
-     "subtitle": "للشباب ١٢–١٧ سنة · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
-     "icon": "◆"
-    },
-    {
-     "id": "level_5",
-     "title": "المرحلة 5 · القمة",
-     "subtitle": "للشباب ١٢–١٧ سنة · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
-     "icon": "✧"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
-     "url": "https://fonts.google.com/?subset=arabic"
-    },
-    {
-     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
-     "url": "https://openfontlicense.org/"
-    }
-   ],
-   "licenses": [
-    {
-     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
-     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
-    }
-   ],
-   "notice": "تدريبات للشباب من ١٢ إلى ١٧ سنة في الاستدلال والأنماط والتناسب. هي أنشطة تعليمية وليست اختباراً نفسياً أو مقياساً معيارياً للذكاء؛ لا تنجيم ولا ادعاء معرفة الغيب. الحلول مشتقة من معطيات السؤال ويمكن التحقق منها."
-  },
-  {
-   "slug": "iq_adults",
-   "name": "مسابقة تنمية الذكاء للكبار",
-   "category": "ذكاء",
-   "icon": "■",
-   "color": "#37474f",
-   "questions": 1500,
-   "levelsCount": 5,
-   "order": 7,
-   "visible": true,
-   "type": "bank",
-   "bank": "data/banks/iq_adults-questions.json",
-   "levels": [
-    {
-     "id": "level_1",
-     "title": "المرحلة 1 · التمهيدي",
-     "subtitle": "للكبار ١٨ سنة فأكثر · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
-     "icon": "✦"
-    },
-    {
-     "id": "level_2",
-     "title": "المرحلة 2 · النامي",
-     "subtitle": "للكبار ١٨ سنة فأكثر · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
-     "icon": "❖"
-    },
-    {
-     "id": "level_3",
-     "title": "المرحلة 3 · المتقدم",
-     "subtitle": "للكبار ١٨ سنة فأكثر · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
-     "icon": "۞"
-    },
-    {
-     "id": "level_4",
-     "title": "المرحلة 4 · المتمكن",
-     "subtitle": "للكبار ١٨ سنة فأكثر · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
-     "icon": "◆"
-    },
-    {
-     "id": "level_5",
-     "title": "المرحلة 5 · القمة",
-     "subtitle": "للكبار ١٨ سنة فأكثر · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
-     "icon": "✧"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
-     "url": "https://fonts.google.com/?subset=arabic"
-    },
-    {
-     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
-     "url": "https://openfontlicense.org/"
-    }
-   ],
-   "licenses": [
-    {
-     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
-     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
-    }
-   ],
-   "notice": "أسئلة للكبار ١٨ سنة فأكثر في الاستدلال والحساب والتفكير المنظم. ليست تشخيصاً نفسياً أو طبياً ولا مقياساً معيارياً للذكاء. كل مسألة أصلية، وحلها مشتق من المعطيات مع تفسير مختصر."
-  },
-  {
-   "slug": "mental_math",
-   "name": "مسابقة الرياضيات الذهنية",
-   "category": "ذكاء",
-   "icon": "∑",
-   "color": "#1565c0",
-   "questions": 1500,
+   "slug": "arabic_masterpieces",
+   "name": "مسابقة روائع اللغة العربية",
+   "category": "لغات للكبار",
+   "icon": "ض",
+   "color": "#8a3324",
+   "questions": 300,
    "levelsCount": 5,
    "order": 8,
    "visible": true,
    "type": "bank",
-   "bank": "data/banks/mental_math-questions.json",
+   "bank": "data/banks/arabic_masterpieces-questions.json",
    "levels": [
     {
-     "id": "level_1",
-     "title": "المرحلة 1 · التمهيدي",
-     "subtitle": "لجميع الأعمار · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
-     "icon": "✦"
+     "id": "rawai1",
+     "title": "روائع اللغة العربية ١ · الصعب",
+     "subtitle": "مفردات وبلاغة وأدب وأمثال وإعراب للكبار · درجة الصعوبة: الصعب",
+     "icon": "ر"
     },
     {
-     "id": "level_2",
-     "title": "المرحلة 2 · النامي",
-     "subtitle": "لجميع الأعمار · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
-     "icon": "❖"
+     "id": "rawai2",
+     "title": "روائع اللغة العربية ٢ · الأصعب",
+     "subtitle": "غريب اللغة والبيان والشعر والفروق الدقيقة · درجة الصعوبة: الأصعب",
+     "icon": "و"
     },
     {
-     "id": "level_3",
-     "title": "المرحلة 3 · المتقدم",
-     "subtitle": "لجميع الأعمار · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
-     "icon": "۞"
+     "id": "rawai3",
+     "title": "روائع اللغة العربية ٣ · الثقافة العميقة",
+     "subtitle": "أبيات وأمثال وصرف وعروض ومعاجم · درجة الصعوبة: العميق",
+     "icon": "ا"
     },
     {
-     "id": "level_4",
-     "title": "المرحلة 4 · المتمكن",
-     "subtitle": "لجميع الأعمار · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
-     "icon": "◆"
+     "id": "rawai4",
+     "title": "روائع اللغة العربية ٤ · أهل الاختصاص",
+     "subtitle": "بلاغة متقدمة وإعراب دقيق واشتقاق وقافية · درجة الصعوبة: الاختصاص",
+     "icon": "ئ"
     },
     {
-     "id": "level_5",
-     "title": "المرحلة 5 · القمة",
-     "subtitle": "لجميع الأعمار · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
-     "icon": "✧"
+     "id": "rawai5",
+     "title": "روائع اللغة العربية ٥ · روائع الروائع",
+     "subtitle": "أندر المفردات وأدق الفروق وأعمق البلاغة والنحو · درجة الصعوبة: الأقصى",
+     "icon": "ع"
     }
    ],
    "sources": [
     {
-     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
-     "url": "https://fonts.google.com/?subset=arabic"
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة صعبة للكبار في روائع اللغة العربية، مؤلفة خصيصاً للمنصة لقياس ثقافة المتسابق اللغوية والأدبية."
+  },
+  {
+   "slug": "english_adults",
+   "name": "مسابقة اللغة الإنجليزية للكبار",
+   "category": "لغات للكبار",
+   "icon": "E",
+   "color": "#1d4e89",
+   "questions": 300,
+   "levelsCount": 5,
+   "order": 9,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/english_adults-questions.json",
+   "levels": [
+    {
+     "id": "eng1",
+     "title": "المستوى الأول · أساسيات متقدمة",
+     "subtitle": "شرط ومبني للمجهول وكلام منقول ومفردات أساسية للكبار",
+     "icon": "A"
     },
     {
-     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
-     "url": "https://openfontlicense.org/"
-    }
-   ],
-   "licenses": [
+     "id": "eng2",
+     "title": "المستوى الثاني · قواعد ومفردات أوسع",
+     "subtitle": "قلب وافتراض وأفعال ناقصة تامة وتعبيرات اصطلاحية",
+     "icon": "B"
+    },
     {
-     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
-     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+     "id": "eng3",
+     "title": "المستوى الثالث · تراكيب دقيقة",
+     "subtitle": "جمل اسم الفاعل وفروق دقيقة وفهم مقروء قصير",
+     "icon": "C"
+    },
+    {
+     "id": "eng4",
+     "title": "المستوى الرابع · إنجليزية متقدمة",
+     "subtitle": "مفردات أكاديمية وتراكيب رسمية وفهم مقروء",
+     "icon": "D"
+    },
+    {
+     "id": "eng5",
+     "title": "المستوى الخامس · إتقان وأدب",
+     "subtitle": "تراكيب عليا ومتلازمات وأدب إنجليزي مشهور",
+     "icon": "E"
     }
    ],
-   "notice": "بنك تدريبي أصيل للحساب الذهني؛ الأجوبة مشتقة من المعطيات والقواعد الحسابية المعروضة ويمكن مراجعتها يدوياً. لا تُستخدم هذه المسابقة للتقييم النفسي أو التشخيص."
+   "sources": [
+    {
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة لغة إنجليزية للكبار مؤلفة خصيصاً للمنصة: قواعد متقدمة ومفردات وتعبيرات اصطلاحية وفروق دقيقة وفهم مقروء، والشرح بالعربية."
   },
   {
    "slug": "general_knowledge",
@@ -688,7 +758,7 @@
    "color": "#31572c",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 9,
+   "order": 10,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/general_knowledge-questions.json",
@@ -745,72 +815,6 @@
     }
    ],
    "notice": "بنك معلومات عام في العلوم والجغرافيا والتاريخ والثقافة. لكل سؤال مرجع خارجي؛ بعض الحقائق التمهيدية يعاد اختبارها بصيغ مهارية مختلفة لتوزيع الأسئلة على المراحل. راجع المصدر عند الاختلاف."
-  },
-  {
-   "slug": "what_would_you_do",
-   "name": "ماذا تفعل لو كنت مكاني؟",
-   "category": "لغة ومعرفة",
-   "icon": "؟",
-   "color": "#4a5d8a",
-   "questions": 1500,
-   "levelsCount": 5,
-   "order": 10,
-   "visible": true,
-   "type": "bank",
-   "bank": "data/banks/what_would_you_do-questions.json",
-   "levels": [
-    {
-     "id": "level_1",
-     "title": "المرحلة الأولى · السهل · مواقف يومية",
-     "subtitle": "درجة الصعوبة: السهل — التعامل اليومي والاحترام",
-     "icon": "⚖"
-    },
-    {
-     "id": "level_2",
-     "title": "المرحلة الثانية · السهل المتقدم · تعاون ومسؤولية",
-     "subtitle": "درجة الصعوبة: السهل المتقدم — التعاون والسلامة الرقمية",
-     "icon": "⚖"
-    },
-    {
-     "id": "level_3",
-     "title": "المرحلة الثالثة · المتوسط · تفكير وموازنة",
-     "subtitle": "درجة الصعوبة: المتوسط — الحوار والقرارات المتوازنة",
-     "icon": "⚖"
-    },
-    {
-     "id": "level_4",
-     "title": "المرحلة الرابعة · الصعب · مسؤولية مركبة",
-     "subtitle": "درجة الصعوبة: الصعب — الإنصاف والمسؤولية المركبة",
-     "icon": "⚖"
-    },
-    {
-     "id": "level_5",
-     "title": "المرحلة الخامسة · الأصعب · تحدي القرار",
-     "subtitle": "درجة الصعوبة: الأصعب — السلامة والقرارات الشاملة",
-     "icon": "⚖"
-    }
-   ],
-   "sources": [
-    {
-     "title": "UNICEF — حماية الأطفال والسلامة الرقمية",
-     "url": "https://www.unicef.org/end-violence/how-to-stop-cyberbullying"
-    },
-    {
-     "title": "منظمة الصحة العالمية — الإسعافات الأولية والمعلومات الصحية",
-     "url": "https://www.who.int/health-topics/first-aid"
-    },
-    {
-     "title": "UNESCO — التربية على المواطنة والقيم الإنسانية",
-     "url": "https://www.unesco.org/en/global-citizenship-peace-education"
-    }
-   ],
-   "licenses": [
-    {
-     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
-     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
-    }
-   ],
-   "notice": "المواقف والأجوبة إرشادات تربوية عامة وليست فتوى أو استشارة طبية أو قانونية. في الخطر المباشر أو الطوارئ اطلب المساعدة من شخص بالغ أو مسؤول أو مختص، ولا تنفذ إجراءً يتجاوز خبرتك."
   },
   {
    "slug": "proverbs",
@@ -875,61 +879,61 @@
    "notice": "الأمثال والحكم أمثال متداولة؛ لم تنسب إلى قائل بعينه. المعاني والتطبيقات في الأسئلة تحرير تعليمي، وقد تختلف ألفاظ بعض الأمثال ومعانيها بحسب السياق. نسخة مجمع الأمثال المشار إليها غير مكتملة."
   },
   {
-   "slug": "tajweed",
-   "name": "مسابقة أحكام التجويد",
-   "category": "قرآن وعلوم شرعية",
-   "icon": "◉",
-   "color": "#0e7c86",
+   "slug": "what_would_you_do",
+   "name": "ماذا تفعل لو كنت مكاني؟",
+   "category": "لغة ومعرفة",
+   "icon": "؟",
+   "color": "#4a5d8a",
    "questions": 1500,
    "levelsCount": 5,
    "order": 12,
    "visible": true,
    "type": "bank",
-   "bank": "data/banks/tajweed-questions.json",
+   "bank": "data/banks/what_would_you_do-questions.json",
    "levels": [
     {
-     "id": "tajweed_1",
-     "title": "الأساسيات · حروف الأحكام",
-     "subtitle": "تعرّف أحكام النون الساكنة والتنوين وحروفها · درجة الصعوبة: السهل",
-     "icon": "۞"
+     "id": "level_1",
+     "title": "المرحلة الأولى · السهل · مواقف يومية",
+     "subtitle": "درجة الصعوبة: السهل — التعامل اليومي والاحترام",
+     "icon": "⚖"
     },
     {
-     "id": "tajweed_2",
-     "title": "تطبيقات النون والتنوين",
-     "subtitle": "ميّز الإظهار والإدغام والإقلاب والإخفاء · درجة الصعوبة: السهل المتقدم",
-     "icon": "✦"
+     "id": "level_2",
+     "title": "المرحلة الثانية · السهل المتقدم · تعاون ومسؤولية",
+     "subtitle": "درجة الصعوبة: السهل المتقدم — التعاون والسلامة الرقمية",
+     "icon": "⚖"
     },
     {
-     "id": "tajweed_3",
-     "title": "أحكام الميم الساكنة",
-     "subtitle": "الإخفاء الشفوي والإدغام الشفوي والإظهار الشفوي · درجة الصعوبة: المتوسط",
-     "icon": "❖"
+     "id": "level_3",
+     "title": "المرحلة الثالثة · المتوسط · تفكير وموازنة",
+     "subtitle": "درجة الصعوبة: المتوسط — الحوار والقرارات المتوازنة",
+     "icon": "⚖"
     },
     {
-     "id": "tajweed_4",
-     "title": "المدود والقلقلة والغنة",
-     "subtitle": "تدرّب على مقادير المد وحروف القلقلة والغنة · درجة الصعوبة: الصعب",
-     "icon": "✧"
+     "id": "level_4",
+     "title": "المرحلة الرابعة · الصعب · مسؤولية مركبة",
+     "subtitle": "درجة الصعوبة: الصعب — الإنصاف والمسؤولية المركبة",
+     "icon": "⚖"
     },
     {
-     "id": "tajweed_5",
-     "title": "المراجعة المتقدمة",
-     "subtitle": "أسئلة متنوعة في قواعد التجويد الأساسية · درجة الصعوبة: الأصعب",
-     "icon": "★"
+     "id": "level_5",
+     "title": "المرحلة الخامسة · الأصعب · تحدي القرار",
+     "subtitle": "درجة الصعوبة: الأصعب — السلامة والقرارات الشاملة",
+     "icon": "⚖"
     }
    ],
    "sources": [
     {
-     "title": "القرآن الكريم — مرجع الآيات والأمثلة القرآنية",
-     "url": "https://quran.com/"
+     "title": "UNICEF — حماية الأطفال والسلامة الرقمية",
+     "url": "https://www.unicef.org/end-violence/how-to-stop-cyberbullying"
     },
     {
-     "title": "Tanzil — بيانات النص القرآني",
-     "url": "https://tanzil.net/docs/quran_metadata"
+     "title": "منظمة الصحة العالمية — الإسعافات الأولية والمعلومات الصحية",
+     "url": "https://www.who.int/health-topics/first-aid"
     },
     {
-     "title": "مصحف المدينة — المرجع المعتمد للمراجعة الصوتية والعملية",
-     "url": "https://qurancomplex.gov.sa/"
+     "title": "UNESCO — التربية على المواطنة والقيم الإنسانية",
+     "url": "https://www.unesco.org/en/global-citizenship-peace-education"
     }
    ],
    "licenses": [
@@ -938,64 +942,325 @@
      "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
     }
    ],
-   "notice": "مسابقة تعليمية نظرية لضبط المفاهيم الأساسية في أحكام النون الساكنة والتنوين والميم الساكنة والمدود والقلقلة، على رواية حفص في الأسئلة ذات الصلة. الحكم على الأداء ومخارج الحروف يحتاج إلى تلاوة ومشافهة أمام معلّم مؤهل؛ لا تستبدل هذه الأسئلة التلقي العملي، وقد تختلف مقادير بعض المدود باختلاف طريق القراءة."
+   "notice": "المواقف والأجوبة إرشادات تربوية عامة وليست فتوى أو استشارة طبية أو قانونية. في الخطر المباشر أو الطوارئ اطلب المساعدة من شخص بالغ أو مسؤول أو مختص، ولا تنفذ إجراءً يتجاوز خبرتك."
   },
   {
-   "slug": "quran_mutashabihat",
-   "name": "مسابقة متشابهات القرآن الكريم",
-   "category": "قرآن وعلوم شرعية",
-   "icon": "◎",
-   "color": "#2e6b30",
-   "questions": 1500,
+   "slug": "islamic_history",
+   "name": "مسابقة التاريخ والحضارة الإسلامية",
+   "category": "تاريخ وجغرافيا",
+   "icon": "♜",
+   "color": "#6b4423",
+   "questions": 300,
    "levelsCount": 5,
    "order": 13,
    "visible": true,
    "type": "bank",
-   "bank": "data/banks/quran_mutashabihat-questions.json",
+   "bank": "data/banks/islamic_history-questions.json",
    "levels": [
     {
-     "id": "mutashabihat_1",
-     "title": "المرحلة الأولى · روابط لفظية يسيرة",
-     "subtitle": "ابدأ بتمييز مواضع العبارات المتكررة الواضحة · درجة الصعوبة: السهل",
-     "icon": "۞"
+     "id": "hist1",
+     "title": "الأساسيات · السيرة والخلفاء والفتوحات الأولى",
+     "subtitle": "أشهر الأحداث والعواصم والعلماء · درجة الصعوبة: السهل",
+     "icon": "⚑"
     },
     {
-     "id": "mutashabihat_2",
-     "title": "المرحلة الثانية · مواضع متقاربة",
-     "subtitle": "قارن بين الآيات المتقاربة في ألفاظها · درجة الصعوبة: السهل المتقدم",
+     "id": "hist2",
+     "title": "الأمويون والعباسيون والأندلس",
+     "subtitle": "الدول الكبرى والحضارة والعمارة · درجة الصعوبة: السهل المتقدم",
      "icon": "✦"
     },
     {
-     "id": "mutashabihat_3",
-     "title": "المرحلة الثالثة · أوجه الاختلاف",
-     "subtitle": "ثبّت الفروق بين المقاطع المتشابهة · درجة الصعوبة: المتوسط",
+     "id": "hist3",
+     "title": "الفاطميون والأيوبيون والمماليك والعثمانيون",
+     "subtitle": "الحروب الصليبية والمدارس والفنون · درجة الصعوبة: المتوسط",
      "icon": "❖"
     },
     {
-     "id": "mutashabihat_4",
-     "title": "المرحلة الرابعة · تشابه مركّب",
-     "subtitle": "وسّع المراجعة إلى عبارات لها أكثر من نظير · درجة الصعوبة: الصعب",
-     "icon": "✧"
+     "id": "hist4",
+     "title": "الدول الإقليمية والإدارة والمكتبات",
+     "subtitle": "المغرب وفارس والهند والدواوين والترجمة · درجة الصعوبة: الصعب",
+     "icon": "★"
     },
     {
-     "id": "mutashabihat_5",
-     "title": "المرحلة الخامسة · الإتقان الشامل",
-     "subtitle": "تحدٍّ في تمييز مواضع الآيات المتشابهة · درجة الصعوبة: الأصعب",
-     "icon": "★"
+     "id": "hist5",
+     "title": "المستوى الأعلى · تواريخ دقيقة وعلوم الحضارة",
+     "subtitle": "الفلك والرياضيات والطب وأفريقيا الإسلامية · درجة الصعوبة: الأصعب",
+     "icon": "♜"
     }
    ],
    "sources": [
     {
-     "title": "القرآن الكريم — النص والمواضع",
-     "url": "https://quran.com/"
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة في التاريخ والحضارة الإسلامية مؤلفة خصيصاً للمنصة، تعليمية عامة."
+  },
+  {
+   "slug": "world_geography",
+   "name": "مسابقة جغرافيا العالم ومعالمه",
+   "category": "تاريخ وجغرافيا",
+   "icon": "◐",
+   "color": "#0f766e",
+   "questions": 500,
+   "levelsCount": 5,
+   "order": 14,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/world_geography-questions.json",
+   "levels": [
+    {
+     "id": "geo1",
+     "title": "المستوى الأول · أساسيات العالم",
+     "subtitle": "عواصم مشهورة وقارات ومحيطات ومعالم يعرفها الجميع",
+     "icon": "🌍"
     },
     {
-     "title": "Al Quran Cloud — بيانات الآيات والإحالات",
-     "url": "https://alquran.cloud/"
+     "id": "geo2",
+     "title": "المستوى الثاني · جغرافيا أوسع",
+     "subtitle": "أنهار وجبال وصحارٍ ومضائق ودول عربية وعملات",
+     "icon": "🧭"
     },
     {
-     "title": "Tanzil — بيانات بنية المصحف",
-     "url": "https://tanzil.net/docs/quran_metadata"
+     "id": "geo3",
+     "title": "المستوى الثالث · حول العالم",
+     "subtitle": "جزر وبحيرات وحدود ومناخ وإحداثيات بعمق أكبر",
+     "icon": "🗺️"
+    },
+    {
+     "id": "geo4",
+     "title": "المستوى الرابع · جغرافيا متقدمة",
+     "subtitle": "عواصم أقل شهرة وظواهر طبيعية ومعالم دقيقة",
+     "icon": "🏔️"
+    },
+    {
+     "id": "geo5",
+     "title": "المستوى الخامس · خبير الجغرافيا",
+     "subtitle": "تفاصيل دقيقة في الخرائط والمناخ والدول والجزر",
+     "icon": "🏆"
+    }
+   ],
+   "sources": [
+    {
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة في جغرافيا العالم ومعالمه مؤلفة خصيصاً للمنصة، تعليمية عامة."
+  },
+  {
+   "slug": "science",
+   "name": "مسابقة العلوم والاكتشافات",
+   "category": "علوم وحياة",
+   "icon": "⚛",
+   "color": "#7c2d6e",
+   "questions": 300,
+   "levelsCount": 5,
+   "order": 15,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/science-questions.json",
+   "levels": [
+    {
+     "id": "sci1",
+     "title": "أساسيات العلوم",
+     "subtitle": "مبادئ يومية في الفيزياء والكيمياء والأحياء والفلك",
+     "icon": "🔬"
+    },
+    {
+     "id": "sci2",
+     "title": "استكشاف العلوم",
+     "subtitle": "مفاهيم أعمق في الطاقة والمادة والجسم والكون",
+     "icon": "🧪"
+    },
+    {
+     "id": "sci3",
+     "title": "العلوم والاكتشافات",
+     "subtitle": "قوانين الطبيعة والعلماء والاختراعات عبر التاريخ",
+     "icon": "🔭"
+    },
+    {
+     "id": "sci4",
+     "title": "آفاق علمية",
+     "subtitle": "النسبية والكم والوراثة والبيئة وتقنيات العصر",
+     "icon": "🚀"
+    },
+    {
+     "id": "sci5",
+     "title": "قمة المعرفة العلمية",
+     "subtitle": "أسئلة متقدمة في الكون والمادة والحياة والتقنية",
+     "icon": "🌌"
+    }
+   ],
+   "sources": [
+    {
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة في العلوم والاكتشافات مؤلفة خصيصاً للمنصة، تعليمية عامة."
+  },
+  {
+   "slug": "technology_ai",
+   "name": "مسابقة التقنية والذكاء الاصطناعي",
+   "category": "علوم وحياة",
+   "icon": "⌘",
+   "color": "#1e40af",
+   "questions": 300,
+   "levelsCount": 5,
+   "order": 16,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/technology_ai-questions.json",
+   "levels": [
+    {
+     "id": "tech1",
+     "title": "المستوى الأول · أساسيات الحاسوب والإنترنت",
+     "subtitle": "مكونات الحاسوب والملفات والويب والبريد وأمن أساسي وبدايات الذكاء الاصطناعي",
+     "icon": "💻"
+    },
+    {
+     "id": "tech2",
+     "title": "المستوى الثاني · الشبكات والبرمجيات والبرمجة",
+     "subtitle": "شبكات وويب وأمن معلومات وبرمجة وبيانات وسحابة وتعلم آلي تمهيدي",
+     "icon": "🌐"
+    },
+    {
+     "id": "tech3",
+     "title": "المستوى الثالث · بيانات وذكاء اصطناعي تطبيقي",
+     "subtitle": "بروتوكولات وتشفير وقواعد بيانات وتعلم آلي وعميق ونماذج لغوية",
+     "icon": "🤖"
+    },
+    {
+     "id": "tech4",
+     "title": "المستوى الرابع · تعلم عميق ونماذج حديثة",
+     "subtitle": "محولات وتضمينات واسترجاع وتقييم نماذج وخوارزميات وأنظمة موزعة",
+     "icon": "🧠"
+    },
+    {
+     "id": "tech5",
+     "title": "المستوى الخامس · ذكاء اصطناعي متقدم وأخلاقيات",
+     "subtitle": "مواءمة وسلامة وخصوصية وحوسبة كمية وأنظمة موزعة وحوكمة التقنية",
+     "icon": "🚀"
+    }
+   ],
+   "sources": [
+    {
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة في التقنية والذكاء الاصطناعي مؤلفة خصيصاً للمنصة، تعليمية عامة."
+  },
+  {
+   "slug": "health_nutrition",
+   "name": "مسابقة الصحة والغذاء",
+   "category": "علوم وحياة",
+   "icon": "❤",
+   "color": "#b91c1c",
+   "questions": 307,
+   "levelsCount": 5,
+   "order": 17,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/health_nutrition-questions.json",
+   "levels": [
+    {
+     "id": "health1",
+     "title": "أساسيات الغذاء والجسم",
+     "subtitle": "عناصر الغذاء والأعضاء والعادات الأولى",
+     "icon": "🥗"
+    },
+    {
+     "id": "health2",
+     "title": "غذاء متوازن وعادات يومية",
+     "subtitle": "فيتامينات وأملاح وملصقات ونوم ونشاط",
+     "icon": "🍎"
+    },
+    {
+     "id": "health3",
+     "title": "أعضاء الجسم والوقاية",
+     "subtitle": "قلب وضغط وسكر ومناعة ولقاحات",
+     "icon": "🩺"
+    },
+    {
+     "id": "health4",
+     "title": "خرافات وسلامة وإسعافات",
+     "subtitle": "تصحيح الشائع وسلامة الغذاء والمنزل",
+     "icon": "❤️"
+    },
+    {
+     "id": "health5",
+     "title": "ثقافة صحية متقدمة",
+     "subtitle": "صحة نفسية وفحوص ووقاية عبر العمر",
+     "icon": "🧠"
+    }
+   ],
+   "sources": [
+    {
+     "title": "أسئلة مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "أسئلة في الصحة والغذاء مؤلفة خصيصاً للمنصة، تعليمية عامة لا تغني عن استشارة الطبيب."
+  },
+  {
+   "slug": "iq_adults",
+   "name": "مسابقة تنمية الذكاء للكبار",
+   "category": "ذكاء",
+   "icon": "■",
+   "color": "#37474f",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 18,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/iq_adults-questions.json",
+   "levels": [
+    {
+     "id": "level_1",
+     "title": "المرحلة 1 · التمهيدي",
+     "subtitle": "للكبار ١٨ سنة فأكثر · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
+     "icon": "✦"
+    },
+    {
+     "id": "level_2",
+     "title": "المرحلة 2 · النامي",
+     "subtitle": "للكبار ١٨ سنة فأكثر · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
+     "icon": "❖"
+    },
+    {
+     "id": "level_3",
+     "title": "المرحلة 3 · المتقدم",
+     "subtitle": "للكبار ١٨ سنة فأكثر · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
+     "icon": "۞"
+    },
+    {
+     "id": "level_4",
+     "title": "المرحلة 4 · المتمكن",
+     "subtitle": "للكبار ١٨ سنة فأكثر · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
+     "icon": "◆"
+    },
+    {
+     "id": "level_5",
+     "title": "المرحلة 5 · القمة",
+     "subtitle": "للكبار ١٨ سنة فأكثر · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
+     "icon": "✧"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
+     "url": "https://fonts.google.com/?subset=arabic"
+    },
+    {
+     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
+     "url": "https://openfontlicense.org/"
     }
    ],
    "licenses": [
@@ -1004,7 +1269,193 @@
      "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
     }
    ],
-   "notice": "تدريب للحفّاظ على الانتباه إلى فروق مواضع قرآنية متشابهة عبر اختيار السورة والآية، مع نص مقتطف وإحالة لكل سؤال. اختبر من مصحف موثوق؛ وقد تتطابق بعض المقاطع القصيرة في أكثر من موضع، لذا راجع نص السؤال وإحالته كاملة."
+   "notice": "أسئلة للكبار ١٨ سنة فأكثر في الاستدلال والحساب والتفكير المنظم. ليست تشخيصاً نفسياً أو طبياً ولا مقياساً معيارياً للذكاء. كل مسألة أصلية، وحلها مشتق من المعطيات مع تفسير مختصر."
+  },
+  {
+   "slug": "iq_youth",
+   "name": "مسابقة تنمية الذكاء للشباب",
+   "category": "ذكاء",
+   "icon": "▲",
+   "color": "#b3541e",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 19,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/iq_youth-questions.json",
+   "levels": [
+    {
+     "id": "level_1",
+     "title": "المرحلة 1 · التمهيدي",
+     "subtitle": "للشباب ١٢–١٧ سنة · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
+     "icon": "✦"
+    },
+    {
+     "id": "level_2",
+     "title": "المرحلة 2 · النامي",
+     "subtitle": "للشباب ١٢–١٧ سنة · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
+     "icon": "❖"
+    },
+    {
+     "id": "level_3",
+     "title": "المرحلة 3 · المتقدم",
+     "subtitle": "للشباب ١٢–١٧ سنة · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
+     "icon": "۞"
+    },
+    {
+     "id": "level_4",
+     "title": "المرحلة 4 · المتمكن",
+     "subtitle": "للشباب ١٢–١٧ سنة · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
+     "icon": "◆"
+    },
+    {
+     "id": "level_5",
+     "title": "المرحلة 5 · القمة",
+     "subtitle": "للشباب ١٢–١٧ سنة · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
+     "icon": "✧"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
+     "url": "https://fonts.google.com/?subset=arabic"
+    },
+    {
+     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
+     "url": "https://openfontlicense.org/"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
+     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+    }
+   ],
+   "notice": "تدريبات للشباب من ١٢ إلى ١٧ سنة في الاستدلال والأنماط والتناسب. هي أنشطة تعليمية وليست اختباراً نفسياً أو مقياساً معيارياً للذكاء؛ لا تنجيم ولا ادعاء معرفة الغيب. الحلول مشتقة من معطيات السؤال ويمكن التحقق منها."
+  },
+  {
+   "slug": "mental_math",
+   "name": "مسابقة الرياضيات الذهنية",
+   "category": "ذكاء",
+   "icon": "∑",
+   "color": "#1565c0",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 20,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/mental_math-questions.json",
+   "levels": [
+    {
+     "id": "level_1",
+     "title": "المرحلة 1 · التمهيدي",
+     "subtitle": "لجميع الأعمار · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
+     "icon": "✦"
+    },
+    {
+     "id": "level_2",
+     "title": "المرحلة 2 · النامي",
+     "subtitle": "لجميع الأعمار · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
+     "icon": "❖"
+    },
+    {
+     "id": "level_3",
+     "title": "المرحلة 3 · المتقدم",
+     "subtitle": "لجميع الأعمار · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
+     "icon": "۞"
+    },
+    {
+     "id": "level_4",
+     "title": "المرحلة 4 · المتمكن",
+     "subtitle": "لجميع الأعمار · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
+     "icon": "◆"
+    },
+    {
+     "id": "level_5",
+     "title": "المرحلة 5 · القمة",
+     "subtitle": "لجميع الأعمار · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
+     "icon": "✧"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
+     "url": "https://fonts.google.com/?subset=arabic"
+    },
+    {
+     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
+     "url": "https://openfontlicense.org/"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
+     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+    }
+   ],
+   "notice": "بنك تدريبي أصيل للحساب الذهني؛ الأجوبة مشتقة من المعطيات والقواعد الحسابية المعروضة ويمكن مراجعتها يدوياً. لا تُستخدم هذه المسابقة للتقييم النفسي أو التشخيص."
+  },
+  {
+   "slug": "iq_children",
+   "name": "مسابقة تنمية الذكاء للأطفال",
+   "category": "أطفال",
+   "icon": "●",
+   "color": "#e07a2f",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 21,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/iq_children-questions.json",
+   "levels": [
+    {
+     "id": "level_1",
+     "title": "المرحلة 1 · التمهيدي",
+     "subtitle": "للأطفال ٧–١١ سنة · أساسيات التفكير والملاحظة · درجة الصعوبة: السهل",
+     "icon": "✦"
+    },
+    {
+     "id": "level_2",
+     "title": "المرحلة 2 · النامي",
+     "subtitle": "للأطفال ٧–١١ سنة · أنماط وعلاقات متعددة الخطوات · درجة الصعوبة: السهل المتقدم",
+     "icon": "❖"
+    },
+    {
+     "id": "level_3",
+     "title": "المرحلة 3 · المتقدم",
+     "subtitle": "للأطفال ٧–١١ سنة · استدلال وحساب تطبيقي · درجة الصعوبة: المتوسط",
+     "icon": "۞"
+    },
+    {
+     "id": "level_4",
+     "title": "المرحلة 4 · المتمكن",
+     "subtitle": "للأطفال ٧–١١ سنة · مسائل مركبة وتحديات دقيقة · درجة الصعوبة: الصعب",
+     "icon": "◆"
+    },
+    {
+     "id": "level_5",
+     "title": "المرحلة 5 · القمة",
+     "subtitle": "للأطفال ٧–١١ سنة · تحديات شاملة متنوعة · درجة الصعوبة: الأصعب",
+     "icon": "✧"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Noto Naskh Arabic وNoto Kufi Arabic — الخطان العربيان المضمّنان",
+     "url": "https://fonts.google.com/?subset=arabic"
+    },
+    {
+     "title": "SIL Open Font License 1.1 — ترخيص الخطوط المضمّنة",
+     "url": "https://openfontlicense.org/"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
+     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
+    }
+   ],
+   "notice": "أنشطة تعليمية للأطفال من ٧ إلى ١١ سنة في الحساب والأنماط والملاحظة. ليست اختباراً نفسياً أو تشخيصاً للذكاء ولا تتنبأ بالمستقبل أو الغيب. المسائل أصلية مولدة بقواعد حسابية معلنة، مع شرح وإجابة محسوبة؛ يختار ولي الأمر ما يناسب الطفل."
   },
   {
    "slug": "kids_arabic",
@@ -1014,7 +1465,7 @@
    "color": "#2e9e6b",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 14,
+   "order": 22,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/kids_arabic-questions.json",
@@ -1069,64 +1520,6 @@
    "notice": "مسابقة تدريبية للأطفال، تتدرج من التعرف إلى الحروف والكلمات أو الأعداد إلى تطبيقات مبسطة. بنك الأسئلة المولّد آلياً يحتاج إلى مراجعة تربوية ولغوية من معلم قبل اعتماده منهجاً رسمياً؛ استخدم إشراف ولي الأمر بما يناسب عمر الطفل."
   },
   {
-   "slug": "kids_numbers",
-   "name": "مسابقة الأرقام للأطفال",
-   "category": "أطفال",
-   "icon": "١٢٣",
-   "color": "#7b5ea7",
-   "questions": 1500,
-   "levelsCount": 5,
-   "order": 15,
-   "visible": true,
-   "type": "bank",
-   "bank": "data/banks/kids_numbers-questions.json",
-   "levels": [
-    {
-     "id": "kids_num_1",
-     "title": "أقرأ العدد",
-     "subtitle": "قراءة الأعداد وكتابتها من ٠ إلى ٩٩ · درجة الصعوبة: السهل",
-     "icon": "۞"
-    },
-    {
-     "id": "kids_num_2",
-     "title": "أقارن وأرتّب",
-     "subtitle": "قبل وبعد، أكبر وأصغر، وترتيب الأعداد · درجة الصعوبة: السهل المتقدم",
-     "icon": "✦"
-    },
-    {
-     "id": "kids_num_3",
-     "title": "الجمع والطرح",
-     "subtitle": "عمليات قصيرة بخطوات واضحة · درجة الصعوبة: المتوسط",
-     "icon": "❖"
-    },
-    {
-     "id": "kids_num_4",
-     "title": "الضرب والقسمة",
-     "subtitle": "حقائق عددية مناسبة للتدرّب المدرسي · درجة الصعوبة: الصعب",
-     "icon": "✧"
-    },
-    {
-     "id": "kids_num_5",
-     "title": "مسائل من الحياة",
-     "subtitle": "تطبيق العمليات في مواقف يومية بسيطة · درجة الصعوبة: الأصعب",
-     "icon": "★"
-    }
-   ],
-   "sources": [
-    {
-     "title": "OpenStax — Prealgebra: whole numbers and arithmetic",
-     "url": "https://openstax.org/details/books/prealgebra-2e"
-    }
-   ],
-   "licenses": [
-    {
-     "name": "Noto Arabic fonts — SIL Open Font License 1.1",
-     "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
-    }
-   ],
-   "notice": "مسابقة تدريبية للأطفال، تتدرج من التعرف إلى الحروف والكلمات أو الأعداد إلى تطبيقات مبسطة. بنك الأسئلة المولّد آلياً يحتاج إلى مراجعة تربوية ولغوية من معلم قبل اعتماده منهجاً رسمياً؛ استخدم إشراف ولي الأمر بما يناسب عمر الطفل."
-  },
-  {
    "slug": "kids_english",
    "name": "مسابقة الإنجليزية للأطفال",
    "category": "أطفال",
@@ -1134,7 +1527,7 @@
    "color": "#c2185b",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 16,
+   "order": 23,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/kids_english-questions.json",
@@ -1185,85 +1578,63 @@
    "notice": "مسابقة تدريبية للأطفال، تتدرج من التعرف إلى الحروف والكلمات أو الأعداد إلى تطبيقات مبسطة. بنك الأسئلة المولّد آلياً يحتاج إلى مراجعة تربوية ولغوية من معلم قبل اعتماده منهجاً رسمياً؛ استخدم إشراف ولي الأمر بما يناسب عمر الطفل."
   },
   {
-   "slug": "quran_understanding",
-   "name": "مسابقة فهم القرآن والتدبر",
-   "category": "قرآن وعلوم شرعية",
-   "icon": "✿",
-   "color": "#38618c",
-   "questions": 270,
-   "levelsCount": 6,
-   "order": 17,
+   "slug": "kids_numbers",
+   "name": "مسابقة الأرقام للأطفال",
+   "category": "أطفال",
+   "icon": "١٢٣",
+   "color": "#7b5ea7",
+   "questions": 1500,
+   "levelsCount": 5,
+   "order": 24,
    "visible": true,
    "type": "bank",
-   "bank": "data/banks/quran_understanding-questions.json",
+   "bank": "data/banks/kids_numbers-questions.json",
    "levels": [
     {
-     "id": "understanding_1",
-     "title": "المعنى والسياق القرآني",
-     "subtitle": "مفاهيم واضحة وفهم الآيات في سياقها · درجة الصعوبة: السهل",
+     "id": "kids_num_1",
+     "title": "أقرأ العدد",
+     "subtitle": "قراءة الأعداد وكتابتها من ٠ إلى ٩٩ · درجة الصعوبة: السهل",
      "icon": "۞"
     },
     {
-     "id": "understanding_2",
-     "title": "ترتيب الأحداث وبناء الحجة",
-     "subtitle": "تتابع القصة والحجة القرآنية · درجة الصعوبة: السهل المتقدم",
+     "id": "kids_num_2",
+     "title": "أقارن وأرتّب",
+     "subtitle": "قبل وبعد، أكبر وأصغر، وترتيب الأعداد · درجة الصعوبة: السهل المتقدم",
      "icon": "✦"
     },
     {
-     "id": "understanding_3",
-     "title": "الربط بين الآيات والقصص",
-     "subtitle": "قراءة الروابط والدلالات في السياق · درجة الصعوبة: المتوسط",
+     "id": "kids_num_3",
+     "title": "الجمع والطرح",
+     "subtitle": "عمليات قصيرة بخطوات واضحة · درجة الصعوبة: المتوسط",
      "icon": "❖"
     },
     {
-     "id": "understanding_4",
-     "title": "الوصايا والتوجيه الأخلاقي",
-     "subtitle": "فهم المبادئ الأخلاقية من النص · درجة الصعوبة: المتوسط",
-     "icon": "◈"
+     "id": "kids_num_4",
+     "title": "الضرب والقسمة",
+     "subtitle": "حقائق عددية مناسبة للتدرّب المدرسي · درجة الصعوبة: الصعب",
+     "icon": "✧"
     },
     {
-     "id": "understanding_5",
-     "title": "التطبيق والاستنتاج المنضبط",
-     "subtitle": "تطبيق المعنى الواضح دون فتوى تفصيلية · درجة الصعوبة: الصعب",
-     "icon": "۞"
-    },
-    {
-     "id": "understanding_6",
-     "title": "التكامل والتدبر المتقدم",
-     "subtitle": "ربط المعاني واستخلاص العبر العامة · درجة الصعوبة: الأصعب",
-     "icon": "✦"
+     "id": "kids_num_5",
+     "title": "مسائل من الحياة",
+     "subtitle": "تطبيق العمليات في مواقف يومية بسيطة · درجة الصعوبة: الأصعب",
+     "icon": "★"
     }
    ],
    "sources": [
     {
-     "title": "تفسير السعدي — IslamEnc",
-     "url": "https://saadi.islamenc.com/ar/"
-    },
-    {
-     "title": "تفسير السعدي — al-tafsir.com",
-     "url": "https://www.al-tafsir.com/"
-    },
-    {
-     "title": "نص القرآن بالرسم العثماني — Al Quran Cloud",
-     "url": "https://alquran.cloud/api"
-    },
-    {
-     "title": "شروط استخدام نص Al Quran Cloud",
-     "url": "https://alquran.cloud/terms-and-conditions"
+     "title": "OpenStax — Prealgebra: whole numbers and arithmetic",
+     "url": "https://openstax.org/details/books/prealgebra-2e"
     }
    ],
    "licenses": [
     {
      "name": "Noto Arabic fonts — SIL Open Font License 1.1",
      "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Noto\nUpstream-Contact: https://github.com/googlei18n/noto-fonts/issues\n http://groups.google.com/group/noto-font\nSource: https://github.com/googlei18n/noto-fonts\n\nFiles: *\nCopyright:\n  2010,2012-2020, Google Inc.\n  2015-2020, Google LLC.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nFiles:\n debian/*\nCopyright:\n  2013-2020, Jonas Smedegaard <dr@jones.dk>\n  2020, Purism, SPC\n  2013, Vasudev Kamath <kamathvasudev@gmail.com>\nLicense-Grant:\n This program is free software;\n you can redistribute it and/or modify it\n under the terms of the GNU General Public License\n as published by the Free Software Foundation;\n either version 3, or (at your option) any later version.\nLicense: GPL-3+\n\nFiles:\n debian/NotoMono/NotoMono-Regular.ttf\nCopyright:\n  2007, Google Inc.\nLicense-Grant:\n This Font Software is licensed under the SIL Open Font License,\n Version 1.1.\nLicense: OFL-1.1\n\nLicense: OFL-1.1\n PREAMBLE\n .\n The goals of the Open Font License (OFL) are to stimulate\n worldwide development of collaborative font projects,\n to support the font creation efforts\n of academic and linguistic communities,\n and to provide a free and open framework\n in which fonts may be shared and improved\n in partnership with others.\n .\n The OFL allows the licensed fonts to be used, studied,\n modified and redistributed freely\n as long as they are not sold by themselves.\n The fonts, including any derivative works,\n can be bundled, embedded,\n redistributed and/or sold with any software\n provided that any reserved names are not used\n by derivative works.\n The fonts and derivatives, however,\n cannot be released under any other type of license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the fonts or their derivatives.\n .\n DEFINITIONS\n .\n \"Font Software\" refers to the set of files\n released by the Copyright Holder(s) under this license\n and clearly marked as such.\n This may include source files, build scripts and documentation.\n .\n \"Reserved Font Name\" refers to any names specified as such\n after the copyright statement(s).\n .\n \"Original Version\" refers to the collection\n of Font Software components\n as distributed by the Copyright Holder(s).\n .\n \"Modified Version\" refers to any derivative\n made by adding to, deleting, or substituting --\n in part or in whole --\n any of the components of the Original Version,\n by changing formats\n or by porting the Font Software to a new environment.\n .\n \"Author\" refers to any designer, engineer, programmer,\n technical writer or other person\n who contributed to the Font Software.\n .\n PERMISSION & CONDITIONS\n .\n Permission is hereby granted, free of charge,\n to any person obtaining a copy of the Font Software,\n to use, study, copy, merge, embed, modify, redistribute,\n and sell modified and unmodified copies of the Font Software,\n subject to the following conditions:\n .\n 1) Neither the Font Software nor any of its individual components,\n in Original or Modified Versions,\n may be sold by itself.\n .\n 2) Original or Modified Versions of the Font Software\n may be bundled, redistributed and/or sold with any software,\n provided that each copy contains the above copyright notice\n and this license.\n These can be included either as stand-alone text files,\n human-readable headers or in the appropriate\n machine-readable metadata fields within text or binary files\n as long as those fields can be easily viewed by the user.\n .\n 3) No Modified Version of the Font Software may use\n the Reserved Font Name(s)\n unless explicit written permission is granted\n by the corresponding Copyright Holder.\n This restriction only applies to the primary font name\n as presented to the users.\n .\n 4) The name(s) of the Copyright Holder(s)\n or the Author(s) of the Font Software\n shall not be used to promote,\n endorse or advertise any Modified Version,\n except to acknowledge the contribution(s)\n of the Copyright Holder(s) and the Author(s)\n or with their explicit written permission.\n .\n 5) The Font Software,\n modified or unmodified, in part or in whole,\n must be distributed entirely under this license,\n and must not be distributed under any other license.\n The requirement for fonts to remain under this license\n does not apply to any document\n created using the Font Software.\n .\n TERMINATION\n .\n This license becomes null and void\n if any of the above conditions are not met.\n .\n DISCLAIMER\n .\n THE FONT SOFTWARE IS PROVIDED \"AS IS\",\n WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\n INCLUDING BUT NOT LIMITED TO\n ANY WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.\n IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE\n FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n INCLUDING ANY GENERAL, SPECIAL, INDIRECT,\n INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\n WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n ARISING FROM, OUT OF THE USE OR INABILITY TO USE\n THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nLicense: GPL-3+\nLicense-Reference: /usr/share/common-licenses/GPL-3\n"
-    },
-    {
-     "name": "AlQuran Cloud — شروط إعادة استخدام نص القرآن",
-     "text": "تسمح شروط AlQuran Cloud باستخدام نص القرآن وتخزينه وعرضه. يشترط إبقاء النص مضبوطاً بالرسم والتهجئة كما ورد، وعدم دمجه بما يلتبس معه، وذكر المصدر عند إعادة النشر. المصدر: https://alquran.cloud/terms-and-conditions — واجهة النص: https://api.alquran.cloud/v1/quran/quran-uthmani. لا يقدم المصدر ضماناً بصحة الاستخدام؛ يُرجى المراجعة في المصحف."
     }
    ],
-   "notice": "مسابقة مستقلة عن مسارات حفظ القرآن الأربعين. تتدرج في فهم المعنى والسياق، وترتيب الحجج والأحداث، وربط الآيات، واستخلاص التوجيه الأخلاقي الواضح. نص الآيات المعروض من بيانات Al Quran Cloud بالرسم العثماني، وتفسير المعاني من تفسير السعدي مع رابط لكل سؤال. المسابقة تعليمية وليست فتوى؛ ولا تدعي قياس إخلاص القلوب أو الجزم بالغيبيات أو حسم المسائل الخلافية. يضم هذا الإصدار ٢٧٠ سؤالاً؛ روجعت الوحدات الثلاث الأولى (٤٥ سؤالاً) مراجعة مستقلة، وبقية الوحدات تحتاج إلى تحكيم علمي متخصص قبل اعتمادها منهجاً رسمياً."
+   "notice": "مسابقة تدريبية للأطفال، تتدرج من التعرف إلى الحروف والكلمات أو الأعداد إلى تطبيقات مبسطة. بنك الأسئلة المولّد آلياً يحتاج إلى مراجعة تربوية ولغوية من معلم قبل اعتماده منهجاً رسمياً؛ استخدم إشراف ولي الأمر بما يناسب عمر الطفل."
   }
  ],
- "totalQuestions": 55721
+ "totalQuestions": 58028
 }
