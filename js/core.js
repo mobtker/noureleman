@@ -103,10 +103,175 @@
     return 'NUR-' + out.slice(0, 5) + '-' + out.slice(5);
   }
 
+
+  /* ---------- font-size toolbar (pure) ---------- */
+  var FONT_SCALE_MIN = 0.85, FONT_SCALE_MAX = 1.6, FONT_SCALE_STEP = 0.1;
+  function clampFontScale(v) {
+    if (v === null || v === undefined || v === '') return 1;
+    var n = Number(v);
+    if (!isFinite(n)) return 1;
+    n = Math.round(n * 100) / 100;
+    return Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, n));
+  }
+  function stepFontScale(current, dir) {
+    return clampFontScale(clampFontScale(current) + (dir > 0 ? FONT_SCALE_STEP : -FONT_SCALE_STEP));
+  }
+
+  /* ---------- news ticker items from catalog (pure) ---------- */
+  function tickerItems(catalog) {
+    var comps = ((catalog && catalog.competitions) || []).filter(function (c) { return c.visible !== false; })
+      .slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    var totalLevels = comps.reduce(function (a, c) { return a + (c.levelsCount || 0); }, 0);
+    var items = [{
+      name: 'منصة اختبر معلوماتك — نور الإيمان والمعرفة',
+      info: comps.length + ' مسابقة · ' + Number(catalog.totalQuestions || 0).toLocaleString('en-US') +
+        ' سؤال · ' + totalLevels + ' مستوى ومحطة · اجتز كل مستوى بنسبة 70٪ فأكثر ليُفتح التالي وتحصل على شهادة إنجاز'
+    }];
+    comps.forEach(function (c) {
+      var info = Number(c.questions || 0).toLocaleString('en-US') + ' سؤال · ' +
+        (c.levelsCount || 0) + ' مستوى · تصنيف: ' + (c.category || '');
+      if (c.hasLessons) info += ' · شرح مبسط وأمثلة قبل أسئلة كل مستوى (' + (c.lessonsCount || 0) + ' درساً)';
+      items.push({ name: c.name, info: info, slug: c.slug });
+    });
+    items.push({ name: 'أدوات مفيدة', info: 'حاسبة نسبة النجاح والتقدير، مؤقّت مذاكرة، خطة مراجعة، حاسبة زكاة، تحويل هجري وميلادي، عدّاد تسبيح، ومواقيت صلاة حسابية — من قائمة التنقل' });
+    return items;
+  }
+
+  /* ---------- lessons (pure) ---------- */
+  function lessonsForLevel(bank, levelId) {
+    if (!bank || !Array.isArray(bank.lessons)) return [];
+    return bank.lessons.filter(function (l) { return l && l.levelId === levelId; });
+  }
+  function isLatinText(s) { return /[A-Za-z]/.test(String(s || '')) && !/[؀-ۿ]/.test(String(s || '')); }
+
+  /* ---------- useful tools (pure) ---------- */
+  function scorePercent(correct, total) {
+    correct = Number(correct); total = Number(total);
+    if (!isFinite(correct) || !isFinite(total) || total <= 0 || correct < 0 || correct > total) return null;
+    return Math.round(correct / total * 1000) / 10;
+  }
+  function neededForPass(total, passMark) {
+    total = Number(total); passMark = Number(passMark == null ? 70 : passMark);
+    if (!isFinite(total) || total <= 0) return null;
+    return Math.ceil(total * passMark / 100);
+  }
+  /* Zakat on money: 2.5% when amount reaches nisab (85g gold by default price input). */
+  function zakat(amount, goldPricePerGram, nisabGrams) {
+    amount = Number(amount); goldPricePerGram = Number(goldPricePerGram);
+    nisabGrams = Number(nisabGrams == null ? 85 : nisabGrams);
+    if (!isFinite(amount) || amount < 0) return null;
+    var nisab = (isFinite(goldPricePerGram) && goldPricePerGram > 0) ? goldPricePerGram * nisabGrams : null;
+    var due = (nisab === null || amount >= nisab) ? amount * 0.025 : 0;
+    return { amount: amount, nisab: nisab, reached: nisab === null ? null : amount >= nisab,
+             due: Math.round(due * 100) / 100 };
+  }
+  /* Tabular (arithmetic) Islamic calendar — approximate, may differ ±1-2 days
+     from sighting / Umm al-Qura calendars. JD-based conversions. */
+  function gregorianToJd(y, m, d) {
+    var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+    return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) -
+      Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+  }
+  function jdToGregorian(jd) {
+    var a = jd + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4);
+    var d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4);
+    var m = Math.floor((5 * e + 2) / 153);
+    return { day: e - Math.floor((153 * m + 2) / 5) + 1,
+             month: m + 3 - 12 * Math.floor(m / 10),
+             year: 100 * b + d - 4800 + Math.floor(m / 10) };
+  }
+  var ISLAMIC_EPOCH = 1948440; /* JD of 1 Muharram 1 AH (tabular) */
+  function islamicToJd(y, m, d) {
+    return d + Math.ceil(29.5 * (m - 1)) + (y - 1) * 354 +
+      Math.floor((3 + 11 * y) / 30) + ISLAMIC_EPOCH - 1;
+  }
+  function jdToIslamic(jd) {
+    var y = Math.floor(30 * (jd - ISLAMIC_EPOCH) / 10631) + 1;
+    while (islamicToJd(y + 1, 1, 1) <= jd) y++;
+    while (islamicToJd(y, 1, 1) > jd) y--;
+    var m = Math.min(12, Math.ceil((jd - islamicToJd(y, 1, 1) + 1) / 29.5));
+    while (m < 12 && islamicToJd(y, m + 1, 1) <= jd) m++;
+    while (m > 1 && islamicToJd(y, m, 1) > jd) m--;
+    return { year: y, month: m, day: jd - islamicToJd(y, m, 1) + 1 };
+  }
+  function gregorianToHijri(y, m, d) { return jdToIslamic(gregorianToJd(y, m, d)); }
+  function hijriToGregorian(y, m, d) { return jdToGregorian(islamicToJd(y, m, d)); }
+
+  /* Review plan: spread topics over days with a weekly review day. */
+  function reviewPlan(topics, days, minutesPerDay) {
+    topics = (topics || []).map(function (t) { return String(t).trim(); }).filter(Boolean);
+    days = Math.floor(Number(days)); minutesPerDay = Math.floor(Number(minutesPerDay));
+    if (!topics.length || !isFinite(days) || days < 1 || days > 365 ||
+        !isFinite(minutesPerDay) || minutesPerDay < 5) return null;
+    var plan = [], ti = 0;
+    for (var day = 1; day <= days; day++) {
+      if (day % 7 === 0) {
+        plan.push({ day: day, topic: 'مراجعة شاملة لما سبق + حل أسئلة', minutes: minutesPerDay, review: true });
+      } else {
+        plan.push({ day: day, topic: topics[ti % topics.length], minutes: minutesPerDay, review: false });
+        ti++;
+      }
+    }
+    return plan;
+  }
+
+  /* Prayer times — solar calculation (NOAA-style), no external API.
+     Egyptian General Authority angles by default: Fajr 19.5°, Isha 17.5°, Asr factor 1.
+     Returns minutes-from-midnight local times, or null for polar edge cases. */
+  function prayerTimes(date, lat, lng, tzOffsetHours, fajrAngle, ishaAngle, asrFactor) {
+    lat = Number(lat); lng = Number(lng); tzOffsetHours = Number(tzOffsetHours);
+    fajrAngle = Number(fajrAngle == null ? 19.5 : fajrAngle);
+    ishaAngle = Number(ishaAngle == null ? 17.5 : ishaAngle);
+    asrFactor = Number(asrFactor == null ? 1 : asrFactor);
+    if (!isFinite(lat) || !isFinite(lng) || !isFinite(tzOffsetHours) ||
+        Math.abs(lat) > 66 || Math.abs(lng) > 180) return null;
+    var rad = Math.PI / 180;
+    var start = Date.UTC(date.getFullYear(), 0, 0);
+    var doy = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000);
+    /* NOAA fractional-year series for declination and equation of time */
+    var gamma = 2 * Math.PI / 365 * (doy - 1);
+    var eot = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) -
+      0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+    var decl = (0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) -
+      0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma) -
+      0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma)) / rad;
+    var noon = 720 - 4 * lng - eot + tzOffsetHours * 60; /* solar noon, local minutes */
+    function hourAngleMinutes(altitudeDeg) {
+      var cosH = (Math.sin(altitudeDeg * rad) - Math.sin(lat * rad) * Math.sin(decl * rad)) /
+        (Math.cos(lat * rad) * Math.cos(decl * rad));
+      if (cosH < -1 || cosH > 1) return null;
+      return Math.acos(cosH) / rad * 4; /* degrees -> minutes of time */
+    }
+    var sunriseHA = hourAngleMinutes(-0.833);
+    var fajrHA = hourAngleMinutes(-fajrAngle);
+    var ishaHA = hourAngleMinutes(-ishaAngle);
+    var asrAlt = Math.atan(1 / (asrFactor + Math.tan(Math.abs(lat - decl) * rad))) / rad;
+    var asrHA = hourAngleMinutes(asrAlt);
+    if (sunriseHA === null || fajrHA === null || ishaHA === null || asrHA === null) return null;
+    function norm(m) { return ((Math.round(m) % 1440) + 1440) % 1440; }
+    return {
+      fajr: norm(noon - fajrHA), sunrise: norm(noon - sunriseHA), dhuhr: norm(noon),
+      asr: norm(noon + asrHA), maghrib: norm(noon + sunriseHA), isha: norm(noon + ishaHA)
+    };
+  }
+  function formatMinutes(m) {
+    m = ((Math.round(m) % 1440) + 1440) % 1440;
+    var h24 = Math.floor(m / 60), min = m % 60;
+    var suffix = h24 < 12 ? 'ص' : 'م';
+    var h12 = h24 % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + ('0' + min).slice(-2) + ' ' + suffix;
+  }
+
   var api = {
     shuffle: shuffle, pickRound: pickRound, prepareQuestion: prepareQuestion,
     gradeFor: gradeFor, percentOf: percentOf, isUnlocked: isUnlocked,
-    makeSalt: makeSalt, hashPassword: hashPassword, makeVerifyCode: makeVerifyCode
+    makeSalt: makeSalt, hashPassword: hashPassword, makeVerifyCode: makeVerifyCode,
+    FONT_SCALE_MIN: FONT_SCALE_MIN, FONT_SCALE_MAX: FONT_SCALE_MAX,
+    clampFontScale: clampFontScale, stepFontScale: stepFontScale,
+    tickerItems: tickerItems, lessonsForLevel: lessonsForLevel, isLatinText: isLatinText,
+    scorePercent: scorePercent, neededForPass: neededForPass, zakat: zakat,
+    gregorianToHijri: gregorianToHijri, hijriToGregorian: hijriToGregorian,
+    reviewPlan: reviewPlan, prayerTimes: prayerTimes, formatMinutes: formatMinutes
   };
   root.QuizCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

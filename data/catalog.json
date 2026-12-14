@@ -984,6 +984,116 @@
    "notice": "أسئلة لغة إنجليزية للكبار مؤلفة خصيصاً للمنصة: قواعد متقدمة ومفردات وتعبيرات اصطلاحية وفروق دقيقة وفهم مقروء، والشرح بالعربية."
   },
   {
+   "slug": "english_grammar",
+   "name": "قواعد اللغة الإنجليزية للكبار",
+   "category": "لغات للكبار",
+   "icon": "Gr",
+   "color": "#4338ca",
+   "questions": 3000,
+   "levelsCount": 5,
+   "order": 14,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/english_grammar-questions.json",
+   "hasLessons": true,
+   "lessonsCount": 30,
+   "levels": [
+    {
+     "id": "engr1",
+     "title": "المستوى الأول · أساسيات الجملة والأزمنة البسيطة",
+     "subtitle": "شرح مبسط قبل التدريب: تركيب الجملة والمضارع والماضي البسيط والأسئلة والنفي",
+     "icon": "A"
+    },
+    {
+     "id": "engr2",
+     "title": "المستوى الثاني · الأزمنة المستمرة والتامة",
+     "subtitle": "شرح مبسط قبل التدريب: الاستمرار والتمام والمقارنة بين الأزمنة وحروف الجر",
+     "icon": "B"
+    },
+    {
+     "id": "engr3",
+     "title": "المستوى الثالث · المبني للمجهول والشرط والكلام المنقول",
+     "subtitle": "شرح مبسط قبل التدريب: تحويل الجمل وجمل الشرط ونقل الكلام",
+     "icon": "C"
+    },
+    {
+     "id": "engr4",
+     "title": "المستوى الرابع · تراكيب متقدمة",
+     "subtitle": "شرح مبسط قبل التدريب: الأفعال الناقصة والقلب والروابط وأشباه الجمل",
+     "icon": "D"
+    },
+    {
+     "id": "engr5",
+     "title": "المستوى الخامس · إتقان القواعد",
+     "subtitle": "شرح مبسط قبل التدريب: فروق دقيقة وتراكيب رسمية وتطبيقات شاملة",
+     "icon": "E"
+    }
+   ],
+   "sources": [
+    {
+     "title": "دروس وأسئلة قواعد إنجليزية مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة، والشرح والأمثلة بالعربية",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "مسابقة شرح وتدريب: يقرأ المتسابق دروس القاعدة وأمثلتها المترجمة أولاً ثم يجيب عن أسئلتها. الدروس والأسئلة مؤلفة خصيصاً للمنصة."
+  },
+  {
+   "slug": "arabic_grammar",
+   "name": "قواعد اللغة العربية شرحاً وتدريباً",
+   "category": "لغات للكبار",
+   "icon": "ن",
+   "color": "#b45309",
+   "questions": 2000,
+   "levelsCount": 5,
+   "order": 15,
+   "visible": true,
+   "type": "bank",
+   "bank": "data/banks/arabic_grammar-questions.json",
+   "hasLessons": true,
+   "lessonsCount": 25,
+   "levels": [
+    {
+     "id": "argr1",
+     "title": "المستوى الأول · أقسام الكلمة والجملة",
+     "subtitle": "شرح مبسط قبل التدريب: الاسم والفعل والحرف والمبتدأ والخبر والفاعل",
+     "icon": "أ"
+    },
+    {
+     "id": "argr2",
+     "title": "المستوى الثاني · النواسخ والمنصوبات",
+     "subtitle": "شرح مبسط قبل التدريب: كان وإنّ والمفعول به والحال والتمييز",
+     "icon": "ب"
+    },
+    {
+     "id": "argr3",
+     "title": "المستوى الثالث · التوابع والمجرورات",
+     "subtitle": "شرح مبسط قبل التدريب: النعت والعطف والتوكيد والبدل وحروف الجر والإضافة",
+     "icon": "ج"
+    },
+    {
+     "id": "argr4",
+     "title": "المستوى الرابع · الأفعال وإعرابها",
+     "subtitle": "شرح مبسط قبل التدريب: رفع المضارع ونصبه وجزمه والأفعال الخمسة والمعتل",
+     "icon": "د"
+    },
+    {
+     "id": "argr5",
+     "title": "المستوى الخامس · تطبيقات وإعراب شامل",
+     "subtitle": "شرح مبسط قبل التدريب: العدد والممنوع من الصرف وأساليب وتطبيقات تركيبية",
+     "icon": "هـ"
+    }
+   ],
+   "sources": [
+    {
+     "title": "دروس وأسئلة قواعد عربية مؤلفة خصيصاً لمنصة اختبر معلوماتك — نور الإيمان والمعرفة، بأمثلة موضحة ومعربة",
+     "url": ""
+    }
+   ],
+   "licenses": [],
+   "notice": "مسابقة شرح وتدريب: يقرأ المتسابق دروس القاعدة وأمثلتها الموضحة أولاً ثم يجيب عن أسئلتها. الدروس والأسئلة مؤلفة خصيصاً للمنصة."
+  },
+  {
    "slug": "general_knowledge",
    "name": "مسابقة المعلومات العامة",
    "category": "لغة ومعرفة",
@@ -991,7 +1101,7 @@
    "color": "#31572c",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 14,
+   "order": 16,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/general_knowledge-questions.json",
@@ -1057,7 +1167,7 @@
    "color": "#6d3b47",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 15,
+   "order": 17,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/proverbs-questions.json",
@@ -1119,7 +1229,7 @@
    "color": "#4a5d8a",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 16,
+   "order": 18,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/what_would_you_do-questions.json",
@@ -1185,7 +1295,7 @@
    "color": "#6b4423",
    "questions": 600,
    "levelsCount": 5,
-   "order": 17,
+   "order": 19,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/islamic_history-questions.json",
@@ -1238,7 +1348,7 @@
    "color": "#0f766e",
    "questions": 700,
    "levelsCount": 5,
-   "order": 18,
+   "order": 20,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/world_geography-questions.json",
@@ -1291,7 +1401,7 @@
    "color": "#7c2d6e",
    "questions": 600,
    "levelsCount": 5,
-   "order": 19,
+   "order": 21,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/science-questions.json",
@@ -1344,7 +1454,7 @@
    "color": "#1e40af",
    "questions": 600,
    "levelsCount": 5,
-   "order": 20,
+   "order": 22,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/technology_ai-questions.json",
@@ -1397,7 +1507,7 @@
    "color": "#b91c1c",
    "questions": 579,
    "levelsCount": 5,
-   "order": 21,
+   "order": 23,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/health_nutrition-questions.json",
@@ -1450,7 +1560,7 @@
    "color": "#37474f",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 22,
+   "order": 24,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/iq_adults-questions.json",
@@ -1512,7 +1622,7 @@
    "color": "#b3541e",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 23,
+   "order": 25,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/iq_youth-questions.json",
@@ -1574,7 +1684,7 @@
    "color": "#1565c0",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 24,
+   "order": 26,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/mental_math-questions.json",
@@ -1636,7 +1746,7 @@
    "color": "#e07a2f",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 25,
+   "order": 27,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/iq_children-questions.json",
@@ -1698,7 +1808,7 @@
    "color": "#2e9e6b",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 26,
+   "order": 28,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/kids_arabic-questions.json",
@@ -1760,7 +1870,7 @@
    "color": "#c2185b",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 27,
+   "order": 29,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/kids_english-questions.json",
@@ -1818,7 +1928,7 @@
    "color": "#7b5ea7",
    "questions": 1500,
    "levelsCount": 5,
-   "order": 28,
+   "order": 30,
    "visible": true,
    "type": "bank",
    "bank": "data/banks/kids_numbers-questions.json",
@@ -1869,5 +1979,5 @@
    "notice": "مسابقة تدريبية للأطفال، تتدرج من التعرف إلى الحروف والكلمات أو الأعداد إلى تطبيقات مبسطة. بنك الأسئلة المولّد آلياً يحتاج إلى مراجعة تربوية ولغوية من معلم قبل اعتماده منهجاً رسمياً؛ استخدم إشراف ولي الأمر بما يناسب عمر الطفل."
   }
  ],
- "totalQuestions": 70000
+ "totalQuestions": 75000
 }

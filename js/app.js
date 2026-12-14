@@ -46,7 +46,7 @@
     var links = '<a href="#/">المسابقات</a>';
     if (u) links += '<a href="#/dashboard">لوحتي</a>';
     if (s.leaderboardVisible) links += '<a href="#/leaderboard">لوحة الصدارة</a>';
-    links += '<a href="#/sources">المصادر</a><a href="#/verify">التحقق من شهادة</a><a href="#/about">عن المنصة</a>';
+    links += '<a href="#/tools">أدوات مفيدة</a><a href="#/sources">المصادر</a><a href="#/verify">التحقق من شهادة</a><a href="#/about">عن المنصة</a>';
     links += '<span class="spacer"></span>';
     if (u) {
       links += '<span>أهلاً، ' + esc(u) + '</span>' +
@@ -68,11 +68,13 @@
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
     var html = '<section class="hero"><h2>نور الإيمان والمعرفة</h2>' +
-      '<p>خمس وعشرون مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
+      '<p>إحدى وثلاثون مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
       'الحديث والسيرة والفقه والتجويد، ولغات الكبار في روائع العربية والإنجليزية، ' +
+      'وقواعد اللغة الإنجليزية وقواعد اللغة العربية شرحاً مبسطاً وأمثلة قبل التدريب، ' +
       'والتاريخ والحضارة الإسلامية وجغرافيا العالم، والعلوم والتقنية والذكاء الاصطناعي والصحة والغذاء، ' +
       'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال. ' +
-      'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز.</p>' +
+      'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز. ' +
+      'وفي <a href="#/tools">الأدوات المفيدة</a> حاسبة نجاح ومؤقّت مذاكرة وخطة مراجعة وزكاة وتحويل تاريخ وتسبيح ومواقيت صلاة.</p>' +
       '<div class="stats-strip">' +
       '<div class="stat-chip"><b>' + num(visible.length) + '</b>مسابقة</div>' +
       '<div class="stat-chip"><b>' + num(catalog.totalQuestions) + '</b>سؤال</div>' +
@@ -89,7 +91,8 @@
         '<div class="card-band" aria-hidden="true"></div>' +
         '<div class="icon" aria-hidden="true">' + esc(c.icon) + '</div>' +
         '<h3>' + esc(c.name) + '</h3>' +
-        '<div class="meta"><span class="badge">' + esc(c.category) + '</span></div>' +
+        '<div class="meta"><span class="badge">' + esc(c.category) + '</span>' +
+        (c.hasLessons ? ' <span class="badge badge-lessons">شرح + تدريب · ' + num(c.lessonsCount || 0) + ' درساً</span>' : '') + '</div>' +
         '<div class="meta">' + num(c.questions) + ' سؤال · ' + num(c.levelsCount) + ' مستوى</div>' +
         '<div class="grow"></div>' +
         '<a class="btn" href="#/comp/' + esc(c.slug) + '">ابدأ المسابقة</a></article>';
@@ -154,7 +157,9 @@
       '</div>';
     if (unlocked) {
       html += '<a class="btn" href="#/play/' + esc(comp.slug) + '/' + encodeURIComponent(level.id) + '">' +
-        (typeof b === 'number' ? 'العب من جديد' : 'ابدأ الجولة') + '</a>';
+        (comp.hasLessons
+          ? (typeof b === 'number' ? 'الشرح واللعب من جديد' : 'الشرح ثم الجولة')
+          : (typeof b === 'number' ? 'العب من جديد' : 'ابدأ الجولة')) + '</a>';
     } else {
       html += '<span class="muted">اجتز المستوى السابق بنسبة ' + num(pass) + '٪ ليُفتح</span>';
     }
@@ -167,6 +172,9 @@
     var user = Store.currentUser();
     var best = user ? Store.bestByLevel(user, slug) : {};
     var head = '<h2>' + esc(comp.icon) + ' ' + esc(comp.name) + '</h2>' +
+      (comp.hasLessons
+        ? '<p class="panel center">مسابقة شرح وتدريب: عند دخول كل مستوى تقرأ دروس القاعدة وأمثلتها أولاً، ' +
+          'ثم تبدأ الأسئلة، ويمكنك مراجعة الشرح أثناء الجولة دون فقدانها.</p>' : '') +
       '<p class="muted">' + num(comp.questions) + ' سؤال · ' + num(comp.levelsCount) + ' مستوى · ' +
       'حد النجاح ' + num(settings().passMark) + '٪ · الجولة ' + num(settings().roundSize) + ' أسئلة</p>' +
       (user ? '' : '<p class="panel">لعبك كضيف لا يحفظ التقدم ولا يفتح المستويات التالية. ' +
@@ -215,21 +223,31 @@
           var level = (bank.levels || []).filter(function (l) { return l.id === levelId; })[0];
           return {
             levelTitle: level ? level.title : levelId,
-            questions: bank.questions.filter(function (q) { return q.levelId === levelId; })
+            questions: bank.questions.filter(function (q) { return q.levelId === levelId; }),
+            lessons: Core.lessonsForLevel(bank, levelId)
           };
         });
     load.then(function (data) {
       if (!data.questions.length) throw new Error('لا توجد أسئلة في هذا المستوى.');
-      var user = Store.currentUser();
-      var seen = user ? Store.getSeen(user, slug, levelId) : [];
-      var picked = Core.pickRound(data.questions, Math.min(settings().roundSize, data.questions.length), seen);
-      round = {
-        comp: comp, levelId: levelId, levelTitle: data.levelTitle, user: user,
-        questions: picked.map(function (q) { return Core.prepareQuestion(q); }),
-        index: 0, correct: 0, answered: false, revealed: comp.type !== 'quran',
-        timerId: null, timeLeft: 0, startedAt: Date.now()
-      };
-      drawQuestion();
+      function beginRound() {
+        var user = Store.currentUser();
+        var seen = user ? Store.getSeen(user, slug, levelId) : [];
+        var picked = Core.pickRound(data.questions, Math.min(settings().roundSize, data.questions.length), seen);
+        round = {
+          comp: comp, levelId: levelId, levelTitle: data.levelTitle, user: user,
+          lessons: data.lessons || [],
+          questions: picked.map(function (q) { return Core.prepareQuestion(q); }),
+          index: 0, correct: 0, answered: false, revealed: comp.type !== 'quran',
+          timerId: null, timeLeft: 0, timerPaused: false, startedAt: Date.now()
+        };
+        drawQuestion();
+      }
+      /* بنك فيه دروس لهذا المستوى: الشرح والأمثلة أولاً، ثم زر بدء الأسئلة */
+      if (data.lessons && data.lessons.length) {
+        viewLessons(comp, levelId, data.levelTitle, data.lessons, data.questions.length, beginRound);
+      } else {
+        beginRound();
+      }
     }).catch(showError);
   }
 
@@ -248,20 +266,32 @@
       '<div class="q-meta"><span>السؤال ' + num(round.index + 1) + ' من ' + num(round.questions.length) + '</span>' +
       '<span>الإجابات الصحيحة: ' + num(round.correct) + '</span>' +
       (s.timerSeconds > 0 ? '<span class="timer" id="timerBox"></span>' : '') + '</div>' +
+      (round.lessons && round.lessons.length
+        ? '<p class="row lessons-review-row"><button type="button" class="btn small" id="lessonsBtn">' +
+          'راجع شرح القاعدة</button><span class="muted">لن تفقد جولتك، ويتوقف المؤقّت أثناء القراءة.</span></p>'
+        : '') +
       '<div class="q-text">' + esc(q.question) + '</div><div id="optionsArea"></div>' +
       '<div id="feedbackArea"></div></div>';
     app.innerHTML = html;
     drawOptions();
+    var lessonsBtn = document.getElementById('lessonsBtn');
+    if (lessonsBtn) lessonsBtn.addEventListener('click', openLessonsOverlay);
     if (s.timerSeconds > 0) {
       round.timeLeft = s.timerSeconds;
-      var box = document.getElementById('timerBox');
-      box.textContent = 'الوقت: ' + num(round.timeLeft) + ' ث';
-      round.timerId = setInterval(function () {
-        round.timeLeft--;
-        if (box) box.textContent = 'الوقت: ' + num(Math.max(round.timeLeft, 0)) + ' ث';
-        if (round.timeLeft <= 0) { stopTimer(); if (!round.answered) answer(-1); }
-      }, 1000);
+      startQuestionTimer();
     }
+  }
+
+  function startQuestionTimer() {
+    stopTimer();
+    var box = document.getElementById('timerBox');
+    if (!box || !round) return;
+    box.textContent = 'الوقت: ' + num(Math.max(round.timeLeft, 0)) + ' ث';
+    round.timerId = setInterval(function () {
+      round.timeLeft--;
+      box.textContent = 'الوقت: ' + num(Math.max(round.timeLeft, 0)) + ' ث';
+      if (round.timeLeft <= 0) { stopTimer(); if (!round.answered) answer(-1); }
+    }, 1000);
   }
 
   function drawOptions() {
@@ -540,9 +570,477 @@
       '<p><a class="btn" href="#/">العودة للمسابقات</a></p></div>';
   }
 
+  /* ---------------- lessons (شرح القاعدة قبل التدريب) ---------------- */
+  function lessonsHTML(lessons) {
+    return '<div class="lessons-list">' + lessons.map(function (lesson, i) {
+      var paras = String(lesson.explanation || '').split(/\n+/).filter(Boolean).map(function (p) {
+        return '<p>' + esc(p) + '</p>';
+      }).join('');
+      var examples = (lesson.examples || []).map(function (ex) {
+        var main = ex.en || '', note = ex.ar || '';
+        var latin = Core.isLatinText(main);
+        return '<div class="lesson-example">' +
+          '<p class="ex-main"' + (latin ? ' dir="ltr" lang="en"' : '') + '>' + esc(main) + '</p>' +
+          (note ? '<p class="ex-note">' + esc(note) + '</p>' : '') + '</div>';
+      }).join('');
+      return '<article class="lesson-card">' +
+        '<header class="lesson-head"><span class="lesson-num" aria-hidden="true">' + num(i + 1) + '</span>' +
+        '<h3>' + esc(lesson.title || ('درس ' + (i + 1))) + '</h3></header>' +
+        '<div class="lesson-body">' + paras +
+        (examples ? '<h4>أمثلة</h4><div class="lesson-examples">' + examples + '</div>' : '') +
+        '</div></article>';
+    }).join('') + '</div>';
+  }
+
+  function viewLessons(comp, levelId, levelTitle, lessons, questionCount, startRound) {
+    app.innerHTML = '<h2>' + esc(comp.icon) + ' ' + esc(comp.name) + '</h2>' +
+      '<p class="muted center">' + esc(levelTitle) + ' · ' + num(questionCount) + ' سؤال في هذا المستوى · ' +
+      num(lessons.length) + ' دروس شرح قبل التدريب</p>' +
+      '<p class="panel center">اقرأ شرح القاعدة وأمثلتها أولاً على مهل، ثم ابدأ الأسئلة. ' +
+      'ويمكنك إعادة قراءة الشرح أثناء الجولة من زر «راجع شرح القاعدة» دون أن تفقد جولتك، ' +
+      'واجتز المستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي.</p>' +
+      lessonsHTML(lessons) +
+      '<p class="row lessons-actions">' +
+      '<button type="button" class="btn primary" id="startRoundBtn">ابدأ أسئلة القاعدة / المستوى</button>' +
+      '<a class="btn" href="#/comp/' + esc(comp.slug) + '">عودة إلى المستويات</a></p>';
+    document.getElementById('startRoundBtn').addEventListener('click', startRound);
+    window.scrollTo(0, 0);
+  }
+
+  /* شرح أثناء الجولة: طبقة فوق السؤال، والمؤقّت يتوقف حتى الإغلاق */
+  function openLessonsOverlay() {
+    if (!round || !round.lessons || !round.lessons.length) return;
+    if (document.getElementById('lessonsOverlay')) return;
+    round.timerPaused = !round.answered && settings().timerSeconds > 0;
+    stopTimer();
+    var overlay = document.createElement('div');
+    overlay.id = 'lessonsOverlay';
+    overlay.className = 'lessons-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'شرح القاعدة');
+    overlay.innerHTML = '<div class="lessons-dialog">' +
+      '<div class="lessons-dialog-head"><h2>شرح القاعدة — ' + esc(round.levelTitle) + '</h2>' +
+      '<button type="button" class="btn small" id="closeLessonsBtn">إغلاق والعودة للسؤال ×</button></div>' +
+      '<p class="muted">جولتك محفوظة كما هي، والمؤقّت متوقف حتى تغلق الشرح.</p>' +
+      lessonsHTML(round.lessons) +
+      '<p class="row lessons-actions"><button type="button" class="btn primary" id="closeLessonsBtn2">' +
+      'إغلاق والعودة للسؤال</button></p></div>';
+    document.body.appendChild(overlay);
+    document.body.classList.add('overlay-open');
+    function close() {
+      overlay.remove();
+      document.body.classList.remove('overlay-open');
+      if (round && round.timerPaused && !round.answered) startQuestionTimer();
+      if (round) round.timerPaused = false;
+    }
+    document.getElementById('closeLessonsBtn').addEventListener('click', close);
+    document.getElementById('closeLessonsBtn2').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.getElementById('closeLessonsBtn').focus();
+  }
+
+  /* ---------------- news ticker (الشريط الإخباري) ---------------- */
+  function buildTicker() {
+    var host = document.getElementById('newsTicker');
+    if (!host || !catalog) return;
+    var closed = false;
+    try { closed = sessionStorage.getItem('nurquiz:tickerClosed') === '1'; } catch (e) { /* ignore */ }
+    if (closed) { host.hidden = true; return; }
+    var items = Core.tickerItems(catalog);
+    var strip = items.map(function (it) {
+      return '<span class="tick-item"><b class="tick-name">' + esc(it.name) + '</b> ' +
+        '<span class="tick-info">' + esc(it.info) + '</span></span>' +
+        '<span class="tick-sep" aria-hidden="true">◆</span>';
+    }).join('');
+    host.hidden = false;
+    host.innerHTML =
+      '<span class="tick-label">أخبار المسابقات</span>' +
+      '<div class="tick-viewport" tabindex="0" aria-label="شريط معلومات المسابقات، مرّر أو المس لإيقاف الحركة">' +
+        '<div class="tick-track" style="animation-duration:' + Math.max(60, items.length * 7) + 's">' +
+          '<div class="tick-half">' + strip + '</div>' +
+          '<div class="tick-half" aria-hidden="true">' + strip + '</div>' +
+        '</div></div>' +
+      '<button type="button" class="tick-close" id="tickerClose" aria-label="إغلاق الشريط الإخباري" title="إغلاق">×</button>';
+    document.getElementById('tickerClose').addEventListener('click', function () {
+      host.hidden = true;
+      try { sessionStorage.setItem('nurquiz:tickerClosed', '1'); } catch (e) { /* ignore */ }
+    });
+    var viewport = host.querySelector('.tick-viewport');
+    var resumeId = null;
+    viewport.addEventListener('touchstart', function () {
+      host.classList.add('tick-paused');
+      if (resumeId) clearTimeout(resumeId);
+    }, { passive: true });
+    viewport.addEventListener('touchend', function () {
+      resumeId = setTimeout(function () { host.classList.remove('tick-paused'); }, 3000);
+    }, { passive: true });
+  }
+
+  /* ---------------- useful tools (أدوات مفيدة) ---------------- */
+  var toolTimerId = null;
+  function stopToolTimer() { if (toolTimerId) { clearInterval(toolTimerId); toolTimerId = null; } }
+  var HIJRI_MONTHS = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
+    'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+  var GREG_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس',
+    'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var PRAYER_CITIES = [
+    { name: 'القاهرة', lat: 30.0444, lng: 31.2357, tz: 2 },
+    { name: 'الإسكندرية', lat: 31.2001, lng: 29.9187, tz: 2 },
+    { name: 'المنصورة', lat: 31.0409, lng: 31.3785, tz: 2 },
+    { name: 'أسيوط', lat: 27.1809, lng: 31.1837, tz: 2 },
+    { name: 'أسوان', lat: 24.0889, lng: 32.8998, tz: 2 },
+    { name: 'مكة المكرمة', lat: 21.4225, lng: 39.8262, tz: 3 },
+    { name: 'المدينة المنورة', lat: 24.4672, lng: 39.6111, tz: 3 },
+    { name: 'الرياض', lat: 24.7136, lng: 46.6753, tz: 3 },
+    { name: 'القدس', lat: 31.7683, lng: 35.2137, tz: 2 },
+    { name: 'عمّان', lat: 31.9454, lng: 35.9284, tz: 3 },
+    { name: 'بغداد', lat: 33.3152, lng: 44.3661, tz: 3 },
+    { name: 'الجزائر', lat: 36.7538, lng: 3.0588, tz: 1 },
+    { name: 'الدار البيضاء', lat: 33.5731, lng: -7.5898, tz: 1 }
+  ];
+
+  function viewTools() {
+    stopToolTimer();
+    var today = new Date();
+    var todayISO = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) +
+      '-' + ('0' + today.getDate()).slice(-2);
+    var pass = settings().passMark;
+    app.innerHTML = '<h2>أدوات مفيدة</h2>' +
+      '<p class="muted center">سبع أدوات تعمل مباشرة في متصفحك بلا خادم وبلا حساب: للدراسة والمراجعة والعبادة والحساب اليومي.</p>' +
+      '<div class="tools-grid">' +
+
+      /* 1 — نسبة النجاح والتقدير */
+      '<section class="tool-card"><h3>۞ حاسبة نسبة النجاح والتقدير</h3>' +
+      '<p class="muted">احسب نسبتك وتقديرك، وكم إجابة صحيحة تحتاج لاجتياز حد النجاح.</p>' +
+      '<div class="field"><label for="toolCorrect">الإجابات الصحيحة</label>' +
+      '<input id="toolCorrect" type="number" min="0" inputmode="numeric" value="17"></div>' +
+      '<div class="field"><label for="toolTotal">مجموع الأسئلة</label>' +
+      '<input id="toolTotal" type="number" min="1" inputmode="numeric" value="20"></div>' +
+      '<div class="field"><label for="toolPass">حد النجاح ٪</label>' +
+      '<input id="toolPass" type="number" min="1" max="100" inputmode="numeric" value="' + pass + '"></div>' +
+      '<button type="button" class="btn primary" id="toolScoreBtn">احسب النسبة والتقدير</button>' +
+      '<div class="tool-out" id="toolScoreOut" aria-live="polite"></div></section>' +
+
+      /* 2 — مؤقّت مذاكرة */
+      '<section class="tool-card"><h3>۞ مؤقّت المذاكرة والتركيز</h3>' +
+      '<p class="muted">جلسة تركيز واحدة بهدوء، مع تنبيه صوتي خفيف عند الانتهاء.</p>' +
+      '<div class="chips tool-presets">' +
+      [15, 25, 50].map(function (m) {
+        return '<button type="button" class="chip focus-preset" data-min="' + m + '">' + num(m) + ' دقيقة</button>';
+      }).join('') + '</div>' +
+      '<div class="field"><label for="focusMinutes">المدة بالدقائق</label>' +
+      '<input id="focusMinutes" type="number" min="1" max="240" inputmode="numeric" value="25"></div>' +
+      '<div class="focus-display" id="focusDisplay" aria-live="polite">٢٥:٠٠</div>' +
+      '<div class="progress-bar"><div id="focusBar" style="width:0%"></div></div>' +
+      '<p class="row"><button type="button" class="btn primary" id="focusStart">ابدأ</button>' +
+      '<button type="button" class="btn" id="focusPause">إيقاف مؤقت</button>' +
+      '<button type="button" class="btn" id="focusReset">تصفير</button></p>' +
+      '<div class="tool-out" id="focusOut" aria-live="polite"></div></section>' +
+
+      /* 3 — خطة مراجعة */
+      '<section class="tool-card tool-wide"><h3>۞ مولّد خطة المراجعة</h3>' +
+      '<p class="muted">اكتب موضوعاتك (كل موضوع في سطر) وعدد الأيام ودقائق كل يوم، وتُبنى لك خطة بيوم مراجعة شاملة كل أسبوع.</p>' +
+      '<div class="field"><label for="planTopics">الموضوعات</label>' +
+      '<textarea id="planTopics" rows="4">قواعد اللغة العربية\nقواعد اللغة الإنجليزية\nالحديث النبوي\nالتاريخ والحضارة الإسلامية</textarea></div>' +
+      '<div class="field"><label for="planDays">عدد الأيام</label>' +
+      '<input id="planDays" type="number" min="1" max="365" inputmode="numeric" value="14"></div>' +
+      '<div class="field"><label for="planMinutes">دقائق كل يوم</label>' +
+      '<input id="planMinutes" type="number" min="5" max="600" inputmode="numeric" value="45"></div>' +
+      '<p class="row"><button type="button" class="btn primary" id="planBtn">ابنِ الخطة</button>' +
+      '<button type="button" class="btn" id="planCopy" hidden>نسخ الخطة</button></p>' +
+      '<div class="tool-out" id="planOut" aria-live="polite"></div></section>' +
+
+      /* 4 — زكاة */
+      '<section class="tool-card"><h3>۞ حاسبة زكاة المال</h3>' +
+      '<p class="muted">الزكاة ربع العشر (٢٫٥٪) إذا بلغ المال النصاب وحال عليه الحول. أدخل سعر جرام الذهب اليوم لحساب النصاب (٨٥ جراماً).</p>' +
+      '<div class="field"><label for="zakatAmount">المال الخاضع للزكاة</label>' +
+      '<input id="zakatAmount" type="number" min="0" inputmode="decimal" placeholder="مثال: 200000"></div>' +
+      '<div class="field"><label for="zakatGold">سعر جرام الذهب اليوم (اختياري)</label>' +
+      '<input id="zakatGold" type="number" min="0" inputmode="decimal" placeholder="مثال: 4000"></div>' +
+      '<button type="button" class="btn primary" id="zakatBtn">احسب الزكاة</button>' +
+      '<div class="tool-out" id="zakatOut" aria-live="polite"></div>' +
+      '<p class="muted">حساب تقريبي للاسترشاد، ولا يغني عن سؤال أهل العلم في الحالات الخاصة.</p></section>' +
+
+      /* 5 — هجري / ميلادي */
+      '<section class="tool-card"><h3>۞ تحويل التاريخ الهجري والميلادي</h3>' +
+      '<p class="muted">تحويل حسابي تقريبي بالتقويم الهجري الحسابي، وقد يختلف عن رؤية الهلال أو تقويم أم القرى بيوم أو يومين.</p>' +
+      '<div class="field"><label for="gregDate">من الميلادي إلى الهجري</label>' +
+      '<input id="gregDate" type="date" value="' + todayISO + '"></div>' +
+      '<button type="button" class="btn" id="gregBtn">حوّل إلى هجري</button>' +
+      '<div class="tool-out" id="gregOut" aria-live="polite"></div>' +
+      '<div class="field"><label for="hijriY">من الهجري إلى الميلادي (اليوم / الشهر / السنة)</label>' +
+      '<div class="row tool-inline">' +
+      '<input id="hijriD" type="number" min="1" max="30" inputmode="numeric" value="1" aria-label="اليوم الهجري">' +
+      '<input id="hijriM" type="number" min="1" max="12" inputmode="numeric" value="9" aria-label="الشهر الهجري">' +
+      '<input id="hijriY" type="number" min="1" inputmode="numeric" value="1448" aria-label="السنة الهجرية"></div></div>' +
+      '<button type="button" class="btn" id="hijriBtn">حوّل إلى ميلادي</button>' +
+      '<div class="tool-out" id="hijriOut" aria-live="polite"></div></section>' +
+
+      /* 6 — عدّاد تسبيح */
+      '<section class="tool-card"><h3>۞ عدّاد التسبيح</h3>' +
+      '<p class="muted">اضغط الزر الكبير مع كل تسبيحة، ويُحفظ عدّك على جهازك.</p>' +
+      '<div class="field"><label for="tasbihPhrase">الذكر</label><select id="tasbihPhrase">' +
+      ['سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'أستغفر الله',
+       'سبحان الله وبحمده', 'لا حول ولا قوة إلا بالله', 'اللهم صلِّ على محمد']
+        .map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label for="tasbihTarget">الهدف</label><select id="tasbihTarget">' +
+      [33, 99, 100, 500, 1000].map(function (t) {
+        return '<option value="' + t + '">' + num(t) + '</option>';
+      }).join('') + '</select></div>' +
+      '<button type="button" class="tasbih-btn" id="tasbihBtn" aria-label="عدّ تسبيحة">' +
+      '<span id="tasbihCount">٠</span><small id="tasbihOf">من ٣٣</small></button>' +
+      '<p class="row" style="justify-content:center"><button type="button" class="btn" id="tasbihReset">تصفير العدّاد</button></p>' +
+      '<div class="tool-out" id="tasbihOut" aria-live="polite"></div></section>' +
+
+      /* 7 — مواقيت الصلاة */
+      '<section class="tool-card tool-wide"><h3>۞ مواقيت الصلاة الحسابية</h3>' +
+      '<p class="muted">حساب فلكي داخل متصفحك بلا أي خدمة خارجية، بزوايا الهيئة المصرية العامة للمساحة افتراضياً. ' +
+      'المواقيت تقريبية في حدود دقائق، فراجع تقويم مدينتك المحلي للاعتماد، وعدّل فرق التوقيت عند التوقيت الصيفي.</p>' +
+      '<div class="field"><label for="prayerCity">المدينة</label><select id="prayerCity">' +
+      PRAYER_CITIES.map(function (c, i) { return '<option value="' + i + '">' + esc(c.name) + '</option>'; }).join('') +
+      '<option value="custom">مدينة أخرى (إدخال يدوي)</option></select></div>' +
+      '<div class="row tool-inline">' +
+      '<div class="field"><label for="prayerLat">خط العرض</label><input id="prayerLat" type="number" step="0.0001" inputmode="decimal"></div>' +
+      '<div class="field"><label for="prayerLng">خط الطول</label><input id="prayerLng" type="number" step="0.0001" inputmode="decimal"></div>' +
+      '<div class="field"><label for="prayerTz">فرق التوقيت عن جرينتش (ساعات)</label><input id="prayerTz" type="number" step="0.5" inputmode="decimal"></div>' +
+      '<div class="field"><label for="prayerDate">التاريخ</label><input id="prayerDate" type="date" value="' + todayISO + '"></div></div>' +
+      '<div class="row tool-inline">' +
+      '<div class="field"><label for="prayerMethod">طريقة الحساب</label><select id="prayerMethod">' +
+      '<option value="19.5,17.5">الهيئة المصرية العامة للمساحة</option>' +
+      '<option value="18,17">رابطة العالم الإسلامي</option>' +
+      '<option value="18,18">كراتشي</option>' +
+      '<option value="15,15">أمريكا الشمالية ISNA</option></select></div>' +
+      '<div class="field"><label for="prayerAsr">مذهب العصر</label><select id="prayerAsr">' +
+      '<option value="1">الجمهور (الشافعي والمالكي والحنبلي)</option>' +
+      '<option value="2">الحنفي</option></select></div></div>' +
+      '<button type="button" class="btn primary" id="prayerBtn">احسب المواقيت</button>' +
+      '<div class="tool-out" id="prayerOut" aria-live="polite"></div></section>' +
+
+      '</div>';
+    wireTools();
+  }
+
+  function toolNum(id) { return Number(document.getElementById(id).value); }
+  function money(n) { return Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 2 }); }
+
+  function wireTools() {
+    /* نسبة النجاح */
+    document.getElementById('toolScoreBtn').addEventListener('click', function () {
+      var correct = toolNum('toolCorrect'), total = toolNum('toolTotal'), pass = toolNum('toolPass');
+      var out = document.getElementById('toolScoreOut');
+      var pct = Core.scorePercent(correct, total);
+      if (pct === null || !(pass > 0 && pass <= 100)) {
+        out.innerHTML = '<p class="error">أدخل أرقاماً صحيحة: الصحيحة لا تتجاوز المجموع، والمجموع أكبر من صفر.</p>';
+        return;
+      }
+      var need = Core.neededForPass(total, pass);
+      out.innerHTML = '<p class="tool-big">' + num(pct) + '٪ — ' + esc(Core.gradeFor(Math.round(pct))) + '</p>' +
+        '<p>' + (pct >= pass
+          ? 'مبارك، بلغت حد النجاح (' + num(pass) + '٪).'
+          : 'لم تبلغ حد النجاح (' + num(pass) + '٪) بعد؛ تحتاج ' + num(need) +
+            ' إجابة صحيحة من ' + num(total) + '، أي ' + num(need - correct) + ' إجابة إضافية.') + '</p>';
+    });
+
+    /* مؤقّت التركيز */
+    var focusTotal = 25 * 60, focusLeft = focusTotal;
+    var display = document.getElementById('focusDisplay');
+    var bar = document.getElementById('focusBar');
+    function drawFocus() {
+      var m = Math.floor(focusLeft / 60), s = focusLeft % 60;
+      display.textContent = num(m) + ':' + ('0' + s).slice(-2).replace(/\d/g, function (d) {
+        return '٠١٢٣٤٥٦٧٨٩'[d];
+      });
+      bar.style.width = (focusTotal ? (focusTotal - focusLeft) / focusTotal * 100 : 0) + '%';
+    }
+    function setFocus(minutes) {
+      stopToolTimer();
+      focusTotal = Math.max(60, Math.min(240 * 60, Math.round(minutes) * 60));
+      focusLeft = focusTotal;
+      document.getElementById('focusOut').innerHTML = '';
+      drawFocus();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.focus-preset'), function (b) {
+      b.addEventListener('click', function () {
+        document.getElementById('focusMinutes').value = b.getAttribute('data-min');
+        setFocus(Number(b.getAttribute('data-min')));
+      });
+    });
+    document.getElementById('focusMinutes').addEventListener('change', function () {
+      setFocus(toolNum('focusMinutes') || 25);
+    });
+    document.getElementById('focusStart').addEventListener('click', function () {
+      if (toolTimerId) return;
+      if (focusLeft <= 0) setFocus(toolNum('focusMinutes') || 25);
+      toolTimerId = setInterval(function () {
+        focusLeft--;
+        drawFocus();
+        if (focusLeft <= 0) {
+          stopToolTimer();
+          document.getElementById('focusOut').innerHTML =
+            '<p class="ok">انتهت جلسة التركيز، أحسنت. خذ استراحة قصيرة ثم تابع.</p>';
+          try {
+            var ctx = new (window.AudioContext || window.webkitAudioContext)();
+            var osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.frequency.value = 880; gain.gain.value = 0.08;
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.6);
+          } catch (e) { /* الصوت اختياري */ }
+          if (navigator.vibrate) navigator.vibrate(200);
+        }
+      }, 1000);
+    });
+    document.getElementById('focusPause').addEventListener('click', stopToolTimer);
+    document.getElementById('focusReset').addEventListener('click', function () {
+      setFocus(toolNum('focusMinutes') || 25);
+    });
+    drawFocus();
+
+    /* خطة المراجعة */
+    var planText = '';
+    document.getElementById('planBtn').addEventListener('click', function () {
+      var topics = document.getElementById('planTopics').value.split('\n');
+      var plan = Core.reviewPlan(topics, toolNum('planDays'), toolNum('planMinutes'));
+      var out = document.getElementById('planOut');
+      if (!plan) {
+        out.innerHTML = '<p class="error">اكتب موضوعاً واحداً على الأقل، وأياماً من ١ إلى ٣٦٥، ودقائق لا تقل عن ٥.</p>';
+        return;
+      }
+      var totalMin = plan.reduce(function (a, p) { return a + p.minutes; }, 0);
+      planText = plan.map(function (p) {
+        return 'اليوم ' + p.day + ': ' + p.topic + ' (' + p.minutes + ' دقيقة)';
+      }).join('\n');
+      out.innerHTML = '<p>خطة من ' + num(plan.length) + ' يوماً بمجموع ' + num(totalMin) +
+        ' دقيقة (' + num(Math.round(totalMin / 60 * 10) / 10) + ' ساعة تقريباً).</p>' +
+        '<table><thead><tr><th>اليوم</th><th>الموضوع</th><th>الدقائق</th></tr></thead><tbody>' +
+        plan.map(function (p) {
+          return '<tr' + (p.review ? ' class="plan-review"' : '') + '><td>' + num(p.day) + '</td><td>' +
+            esc(p.topic) + '</td><td>' + num(p.minutes) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      document.getElementById('planCopy').hidden = false;
+    });
+    document.getElementById('planCopy').addEventListener('click', function () {
+      var done = function () {
+        document.getElementById('planOut').insertAdjacentHTML('beforeend',
+          '<p class="ok">نُسخت الخطة، الصقها أين تشاء.</p>');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(planText).then(done).catch(function () { /* ignore */ });
+      }
+    });
+
+    /* الزكاة */
+    document.getElementById('zakatBtn').addEventListener('click', function () {
+      var out = document.getElementById('zakatOut');
+      var r = Core.zakat(toolNum('zakatAmount'), toolNum('zakatGold'), 85);
+      if (!r || !(r.amount > 0)) {
+        out.innerHTML = '<p class="error">أدخل مبلغ المال أولاً.</p>'; return;
+      }
+      out.innerHTML =
+        (r.nisab !== null
+          ? '<p>النصاب بسعر الذهب المدخل: ' + money(r.nisab) + ' — مالك ' +
+            (r.reached ? 'بلغ النصاب.' : 'لم يبلغ النصاب، فلا زكاة فيه بهذا الحساب.') + '</p>'
+          : '<p>لم تدخل سعر الذهب، فالحساب على افتراض بلوغ النصاب وحولان الحول.</p>') +
+        '<p class="tool-big">الزكاة المستحقة: ' + money(r.due) + '</p>';
+    });
+
+    /* التاريخ */
+    document.getElementById('gregBtn').addEventListener('click', function () {
+      var v = document.getElementById('gregDate').value.split('-').map(Number);
+      var out = document.getElementById('gregOut');
+      if (v.length !== 3 || !v[0]) { out.innerHTML = '<p class="error">اختر تاريخاً ميلادياً.</p>'; return; }
+      var h = Core.gregorianToHijri(v[0], v[1], v[2]);
+      out.innerHTML = '<p class="tool-big">' + num(h.day) + ' ' + HIJRI_MONTHS[h.month - 1] +
+        ' ' + num(h.year) + 'هـ</p><p class="muted">تقريبي بالتقويم الحسابي، وقد يختلف بيوم أو يومين عن الرؤية.</p>';
+    });
+    document.getElementById('hijriBtn').addEventListener('click', function () {
+      var d = toolNum('hijriD'), m = toolNum('hijriM'), y = toolNum('hijriY');
+      var out = document.getElementById('hijriOut');
+      if (!(d >= 1 && d <= 30 && m >= 1 && m <= 12 && y >= 1)) {
+        out.innerHTML = '<p class="error">أدخل يوماً هجرياً صحيحاً (١–٣٠) وشهراً (١–١٢) وسنة.</p>'; return;
+      }
+      var g = Core.hijriToGregorian(y, m, d);
+      out.innerHTML = '<p class="tool-big">' + num(g.day) + ' ' + GREG_MONTHS[g.month - 1] +
+        ' ' + num(g.year) + 'م</p><p class="muted">تقريبي بالتقويم الحسابي، وقد يختلف بيوم أو يومين عن الرؤية.</p>';
+    });
+
+    /* التسبيح */
+    var tasbih = { count: 0, total: 0, phrase: 0, target: 33 };
+    try {
+      var saved = JSON.parse(localStorage.getItem('nurquiz:tasbih') || 'null');
+      if (saved) tasbih = saved;
+    } catch (e) { /* ignore */ }
+    var phraseSel = document.getElementById('tasbihPhrase');
+    var targetSel = document.getElementById('tasbihTarget');
+    phraseSel.selectedIndex = Math.min(tasbih.phrase || 0, phraseSel.options.length - 1);
+    targetSel.value = String(tasbih.target || 33);
+    function drawTasbih() {
+      document.getElementById('tasbihCount').textContent = num(tasbih.count);
+      document.getElementById('tasbihOf').textContent = 'من ' + num(tasbih.target) +
+        ' · المجموع ' + num(tasbih.total);
+      try { localStorage.setItem('nurquiz:tasbih', JSON.stringify(tasbih)); } catch (e) { /* ignore */ }
+    }
+    document.getElementById('tasbihBtn').addEventListener('click', function () {
+      tasbih.count++; tasbih.total++;
+      if (tasbih.count >= tasbih.target) {
+        document.getElementById('tasbihOut').innerHTML =
+          '<p class="ok">أتممت ' + num(tasbih.target) + ' من «' + esc(phraseSel.value) +
+          '»، تقبل الله. يبدأ العدّ من جديد.</p>';
+        tasbih.count = 0;
+        if (navigator.vibrate) navigator.vibrate(120);
+      }
+      drawTasbih();
+    });
+    phraseSel.addEventListener('change', function () {
+      tasbih.phrase = phraseSel.selectedIndex; tasbih.count = 0;
+      document.getElementById('tasbihOut').innerHTML = ''; drawTasbih();
+    });
+    targetSel.addEventListener('change', function () {
+      tasbih.target = Number(targetSel.value); tasbih.count = 0; drawTasbih();
+    });
+    document.getElementById('tasbihReset').addEventListener('click', function () {
+      tasbih.count = 0; tasbih.total = 0;
+      document.getElementById('tasbihOut').innerHTML = ''; drawTasbih();
+    });
+    drawTasbih();
+
+    /* مواقيت الصلاة */
+    var citySel = document.getElementById('prayerCity');
+    function fillCity() {
+      if (citySel.value === 'custom') return;
+      var c = PRAYER_CITIES[Number(citySel.value)];
+      document.getElementById('prayerLat').value = c.lat;
+      document.getElementById('prayerLng').value = c.lng;
+      document.getElementById('prayerTz').value = c.tz;
+    }
+    citySel.addEventListener('change', fillCity);
+    fillCity();
+    document.getElementById('prayerBtn').addEventListener('click', function () {
+      var out = document.getElementById('prayerOut');
+      var dv = document.getElementById('prayerDate').value.split('-').map(Number);
+      var angles = document.getElementById('prayerMethod').value.split(',').map(Number);
+      if (dv.length !== 3 || !dv[0]) { out.innerHTML = '<p class="error">اختر التاريخ.</p>'; return; }
+      var times = Core.prayerTimes(new Date(dv[0], dv[1] - 1, dv[2]),
+        toolNum('prayerLat'), toolNum('prayerLng'), toolNum('prayerTz'),
+        angles[0], angles[1], Number(document.getElementById('prayerAsr').value));
+      if (!times) {
+        out.innerHTML = '<p class="error">تعذّر الحساب بهذه الإحداثيات (خط عرض شديد الارتفاع أو قيم ناقصة).</p>';
+        return;
+      }
+      var names = [['fajr', 'الفجر'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'],
+        ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
+      out.innerHTML = '<div class="prayer-grid">' + names.map(function (n) {
+        return '<div class="prayer-cell"><b>' + n[1] + '</b><span>' +
+          esc(Core.formatMinutes(times[n[0]])) + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="muted">مواقيت حسابية تقريبية؛ اعتمد تقويم مدينتك المحلي عند الاختلاف.</p>';
+    });
+  }
+
   /* ---------------- router ---------------- */
   function route() {
     stopTimer();
+    stopToolTimer();
     var hash = location.hash || '#/';
     var parts = hash.replace(/^#\//, '').split('/').map(decodeURIComponent);
     window.scrollTo(0, 0);
@@ -553,6 +1051,7 @@
     else if (parts[0] === 'login') viewLogin();
     else if (parts[0] === 'dashboard') viewDashboard();
     else if (parts[0] === 'leaderboard') viewLeaderboard();
+    else if (parts[0] === 'tools') viewTools();
     else if (parts[0] === 'sources') viewSources();
     else if (parts[0] === 'about') viewAbout();
     else if (parts[0] === 'cert') viewCert(parts[1]);
@@ -562,6 +1061,7 @@
 
   Store.loadCatalog().then(function (data) {
     catalog = data;
+    buildTicker();
     renderNav();
     route();
     window.addEventListener('hashchange', function () { renderNav(); route(); });
