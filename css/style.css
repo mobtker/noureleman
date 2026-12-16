@@ -1111,3 +1111,82 @@ tr.plan-review td { background: #dff3e4 !important; font-weight: bold; }
 @media print {
   .news-ticker, .font-toolbar, .lessons-overlay { display: none !important; }
 }
+
+/* ============================================================
+   قاعدة صلاح (2026-12-16): محاذاة بحسب اللغة + تباين أوضح + عدّاد الزوار
+   عربي يمين justified، إنجليزي/فرنسي يسار justified (js/lang-align.js
+   يضبط dir والفئات lang-rtl/lang-ltr/lang-justify/lang-mixed).
+   ألوان سادة هادئة وإطارات إسلامية كما هي، مع إصلاح النص الباهت.
+   ============================================================ */
+:root {
+  --gold-text: #7c5806;   /* ذهبي غامق للنصوص الصغيرة على الفاتح: تباين ≥ 5.5:1 */
+}
+
+/* فقرات وبطاقات وأسئلة وشروح: جهة المحاذاة بحسب الغالب */
+.lang-rtl { direction: rtl; text-align: right; }
+.lang-ltr { direction: ltr; text-align: left; }
+.lang-mixed { unicode-bidi: plaintext; }
+.lang-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+/* زخرفة السؤال تبقى في المنتصف فوق نصه المحاذى لجهته */
+.q-text::before { text-align: center; }
+li.lang-ltr, td.lang-ltr { text-align: left; }
+th.lang-ltr { text-align: left; }
+th.lang-rtl { text-align: right; }
+
+/* زر خيار لاتيني: يساراً مع مرآة المعيّن والحافة، وبلا justify */
+.option.lang-ltr {
+  text-align: left;
+  padding: 12px 18px 12px 26px;
+  border-radius: 18px 999px 999px 18px;
+}
+.option.lang-ltr::before { right: auto; left: 10px; }
+.option.lang-ltr:hover:not(:disabled) { transform: translateX(3px); }
+@media (hover: none) {
+  .option.lang-ltr:hover:not(:disabled) { transform: none; }
+}
+@media (max-width: 640px) {
+  .option.lang-ltr { padding: 11px 14px 11px 24px; border-radius: 16px 999px 999px 16px; }
+}
+@media (max-width: 380px) {
+  .option.lang-ltr { padding-inline-start: 24px; padding-inline-end: 12px; }
+}
+
+/* إصلاح النص الباهت/ضعيف التباين (كان الذهبي #b8860b على الفاتح ≈ 3.2:1) */
+.timer { color: var(--gold-text); }
+.q-text::before, .empty::before, .certificate h2::before,
+.result-score::before, .card h3::after, .best::before,
+.lesson-body h4::before, .field label::before,
+.option::before, .btn::before, .btn::after, .tick-sep {
+  color: var(--gold-text);
+}
+/* المستوى المقفل يبقى مميزاً بالقفل والتشبع الأقل، دون إبهات نصه */
+.level.locked { opacity: .86; filter: saturate(.7); }
+.btn:disabled { opacity: .72; }
+.font-toolbar button:disabled { opacity: .6; }
+
+/* عدّاد الزوار في التذييل: شارة هادئة، عربي يمين، بلا تداخل على الهاتف */
+.visitor-counter {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 4px 8px;
+  direction: rtl; text-align: right;
+  max-width: 100%; margin: 14px auto 6px; padding: 6px 20px;
+  background: #0a4d33;              /* زمردي سادة أفتح قليلاً من التذييل */
+  color: #fff8e1;                   /* تباين 9.3:1 على خلفيته */
+  border: 1.5px solid rgba(212, 175, 55, .85);
+  border-radius: 999px 999px 14px 14px;
+  box-shadow: inset 0 0 0 2px rgba(8, 61, 40, .55), 0 3px 10px rgba(0, 0, 0, .25);
+  font-size: 16.5px; line-height: 1.7;
+}
+.visitor-counter b { color: #fff; font-size: 18px; }
+@media (max-width: 640px) {
+  .visitor-counter { font-size: 15.5px; padding-inline: 14px; margin-top: 12px; }
+  .visitor-counter b { font-size: 17px; }
+}
+@media print {
+  .visitor-counter { display: none !important; }
+}
