@@ -1190,3 +1190,38 @@ th.lang-rtl { text-align: right; }
 @media print {
   .visitor-counter { display: none !important; }
 }
+
+/* ============================================================
+   عداد الزوار دائماً في الأعلى + تقرير الزوار (طلب صلاح 2026-12-17)
+   شريط صغير ثابت أعلى الصفحة لا يحجب المحتوى، زمردي وذهبي
+   بهوية المنصة وإطاراتها الإسلامية.
+   ============================================================ */
+.visitor-topbar {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 2px 8px;
+  direction: rtl; text-align: center;
+  padding: 3px 14px; min-height: 34px;
+  background: #083d28;
+  color: #fff8e1;
+  border-bottom: 2px solid rgba(212, 175, 55, .9);
+  box-shadow: inset 0 0 0 1.5px rgba(212, 175, 55, .35), 0 3px 10px rgba(8, 61, 40, .35);
+  font-size: 15.5px; line-height: 1.6;
+}
+.visitor-topbar b { color: #fff; font-size: 17px; }
+@media (max-width: 640px) {
+  .visitor-topbar { font-size: 14.5px; padding-inline: 10px; min-height: 32px; }
+  .visitor-topbar b { font-size: 16px; }
+}
+@media print {
+  .visitor-topbar { display: none !important; }
+}
+
+/* تقرير الزوار في لوحة الإدارة */
+.visitor-report .vr-grid {
+  display: grid; gap: 16px; margin-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.visitor-report h4 { margin: .2em 0 .4em; color: var(--emerald-deep); }
+.visitor-report table { width: 100%; }
+.visitor-report .vr-scroll { overflow-x: auto; }
