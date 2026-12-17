@@ -415,7 +415,11 @@
       var name = document.getElementById('nameInput').value;
       var pass = document.getElementById('passInput').value;
       var job = mode === 'register' ? Store.register(name, pass) : Store.login(name, pass);
-      job.then(function () { renderNav(); location.hash = '#/dashboard'; })
+      job.then(function () {
+          /* اسم سجّله المستخدم فعلاً: يُرفق بسجل زياراته للإدارة */
+          if (window.VisitorLog) window.VisitorLog.rememberName(name);
+          renderNav(); location.hash = '#/dashboard';
+        })
         .catch(function (err) {
           var box = document.getElementById('loginError');
           box.hidden = false; box.textContent = err.message;
