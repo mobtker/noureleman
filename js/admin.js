@@ -78,6 +78,70 @@
     return report;
   }
 
+  /* ---------- تقرير الزوار: دول ومناطق وأسماء مسجلة فعلاً ---------- */
+  function vrTable(title, rows, headLabel) {
+    if (!rows.length) return '<div><h4>' + esc(title) + '</h4><p class="muted">لا بيانات بعد.</p></div>';
+    return '<div><h4>' + esc(title) + '</h4><table><thead><tr><th>' + esc(headLabel) +
+      '</th><th>زيارات</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td>' + esc(r.label) + '</td><td>' + num(r.count) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function loadVisitorReport() {
+    var box = document.getElementById('visitorReportBody');
+    if (!box || !window.VisitorLog) return;
+    Promise.all([
+      window.VisitorLog.fetchReport(fetch),
+      window.VisitorLog.fetchTotal(fetch)
+    ]).then(function (res) {
+      var rep = res[0], total = res[1];
+      var fmt = function (ts) {
+        return ts ? new Date(ts).toLocaleString('ar-EG') : '—';
+      };
+      var html = '<div class="stats-strip">' +
+        '<div class="stat-chip"><b>' + (total === null ? '—' : num(total)) + '</b>إجمالي العداد</div>' +
+        '<div class="stat-chip"><b>' + num(rep.total) + '</b>زيارة مفصلة مسجلة</div>' +
+        '<div class="stat-chip"><b>' + num(rep.byCountry.length) + '</b>دولة</div>' +
+        '<div class="stat-chip"><b>' + num(rep.names.length) + '</b>اسم مسجل</div></div>' +
+        '<p class="muted">التسجيل المفصل بالدول والمناطق بدأ ' +
+        (rep.firstTs ? 'في ' + esc(fmt(rep.firstTs)) : 'مع تفعيل هذه الميزة') +
+        '، فأعداده من ذلك التاريخ، وإجمالي العداد أعلاه هو الرقم الكلي منذ بدء العد. ' +
+        'الأسماء تظهر فقط لمن سجّل اسمه فعلاً في المنصة (ملف متسابق أو شهادة)؛ ' +
+        'الزائر المجهول لا يُعرف اسمه. لا يُحفظ عنوان IP أي زائر.</p>';
+      if (!rep.total) {
+        html += '<p>لا زيارات مفصلة مسجلة بعد؛ ستظهر هنا الدول والمناطق والمدن والأسماء المسجلة من أول زيارة بعد النشر.</p>';
+      } else {
+        html += '<div class="vr-grid">' +
+          vrTable('حسب الدولة', rep.byCountry, 'الدولة') +
+          vrTable('حسب المنطقة / المحافظة', rep.byRegion, 'المنطقة') +
+          vrTable('حسب المدينة', rep.byCity, 'المدينة') +
+          '</div>';
+        html += '<h4>أسماء سجّلت فعلاً في المنصة (' + num(rep.names.length) + ')</h4>' +
+          (rep.names.length
+            ? '<div class="vr-scroll"><table><thead><tr><th>الاسم</th><th>زيارات</th><th>الدولة</th><th>المنطقة</th><th>المدينة</th><th>آخر زيارة</th></tr></thead><tbody>' +
+              rep.names.map(function (n) {
+                return '<tr><td>' + esc(n.name) + '</td><td>' + num(n.visits) + '</td><td>' +
+                  esc(n.country) + '</td><td>' + esc(n.region) + '</td><td>' + esc(n.city) +
+                  '</td><td>' + esc(fmt(n.lastTs)) + '</td></tr>';
+              }).join('') + '</tbody></table></div>'
+            : '<p class="muted">لا أسماء مسجلة بعد في سجل الزيارات.</p>');
+        html += '<h4>أحدث الزيارات</h4><div class="vr-scroll"><table><thead><tr>' +
+          '<th>الوقت</th><th>الاسم</th><th>الدولة</th><th>المنطقة</th><th>المدينة</th><th>الجهاز</th></tr></thead><tbody>' +
+          rep.recent.map(function (r) {
+            return '<tr><td>' + esc(fmt(r.ts)) + '</td><td>' + esc(r.name || 'زائر مجهول') +
+              '</td><td>' + esc(r.country) + '</td><td>' + esc(r.region) + '</td><td>' +
+              esc(r.city) + '</td><td>' + esc(r.device || '—') + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      html += '<p class="muted">تنبيه تخزين مؤقت: سجل الزيارات المفصل محفوظ حالياً في عقدة مستقلة ' +
+        '(nourelemanVisitorLog) داخل قاعدة Firebase منصة مدينة نصر، لأن Firebase هذه المنصة ' +
+        'لم يُربط بعد على realmobtker@gmail.com؛ يُنقل السجل إليه عند الربط.</p>';
+      box.innerHTML = html;
+    }).catch(function () {
+      box.innerHTML = '<p class="error">تعذّر تحميل تقرير الزوار الآن؛ تحقق من الاتصال وحدّث الصفحة.</p>';
+    });
+  }
+
   /* ---------- admin main ---------- */
   function viewAdmin() {
     var s = Store.getSettings();
@@ -93,6 +157,9 @@
       '<div class="stat-chip"><b>' + num(catalog.totalQuestions) + '</b>سؤال</div>' +
       '<div class="stat-chip"><b>' + num(board.length) + '</b>ملف متسابق محلي</div>' +
       '<div class="stat-chip"><b>' + num(totalRounds) + '</b>جولة محلية</div></div>' +
+
+      '<div class="panel visitor-report"><h3>تقرير الزوار</h3>' +
+      '<div id="visitorReportBody"><p class="muted">جارٍ تحميل تقرير الزوار…</p></div></div>' +
 
       '<div class="panel"><h3>إعدادات المسابقات</h3><form id="settingsForm">' +
       '<div class="field"><label>حد النجاح لاجتياز المستوى (٪)</label>' +
@@ -150,6 +217,7 @@
         : '<p class="muted">لا توجد ملفات متسابقين على هذا الجهاز بعد.</p>') +
       '</div>';
     app.innerHTML = html;
+    loadVisitorReport();
 
     document.getElementById('settingsForm').addEventListener('submit', function (e) {
       e.preventDefault();
