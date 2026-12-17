@@ -73,8 +73,10 @@
   /* ---------- تشغيل المتصفح ---------- */
   if (typeof document === 'undefined' || !document.getElementById) return;
   function init() {
-    var el = document.getElementById('visitorCount');
-    if (!el || typeof fetch === 'undefined') return;
+    /* الشارة العلوية الثابتة وشارة التذييل معاً (طلب صلاح 2026-12-17:
+       العداد دائماً في الأعلى) */
+    var els = document.querySelectorAll('.visitor-count-value');
+    if (!els.length || typeof fetch === 'undefined') return;
     var storage;
     try { storage = root.sessionStorage; } catch (e) { storage = null; }
     if (!storage) {
@@ -94,7 +96,8 @@
       storage: storage,
       hostname: root.location ? root.location.hostname : '',
       display: function (v) {
-        el.textContent = (v === null) ? '—' : Number(v).toLocaleString('ar-EG');
+        var text = (v === null) ? '—' : Number(v).toLocaleString('ar-EG');
+        Array.prototype.forEach.call(els, function (el) { el.textContent = text; });
       }
     }).run();
   }
