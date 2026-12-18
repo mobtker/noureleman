@@ -1490,3 +1490,8 @@ nav.main a.qa-nav-link:hover { background: linear-gradient(180deg, #fff8e1, #e8c
 .lt-calc-key { min-height: 52px; font-size: 1.1rem; border-radius: 12px; border: 2px solid var(--gold-pale, #e8d9ae); background: #fff; cursor: pointer; }
 .lt-calc-key:hover { background: var(--gold-pale, #f7ecd2); }
 .lt-note { color: var(--muted, #5a6b60); line-height: 1.85; text-align: justify; }
+.lt-topic-nav { text-align: center; margin: 14px 0; padding: 12px; border: 2px solid var(--gold-pale, #e8d9ae); border-radius: 14px; background: #fffdf4; }
+.lt-topic-label { display: block; text-align: center; font-weight: 700; color: var(--emerald-deep, #083d28); margin-bottom: 10px; }
+.lt-topic-select { display: block; width: 100%; max-width: 520px; margin: 8px auto 0; min-height: 48px; padding: 8px 12px; font: inherit; text-align: center; border: 2px solid var(--gold-bright, #c9a227); border-radius: 12px; background: #fff; color: inherit; }
+.lt-topic-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 0; }
+.lt-topic-btns .btn { min-height: 48px; }

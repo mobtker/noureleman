@@ -730,7 +730,27 @@
       }
       return html;
     }).join('');
-    return '<article class="panel lt-article" dir="rtl">' +
+    var idx = ARTICLES.indexOf(a);
+    var prev = ARTICLES[(idx - 1 + ARTICLES.length) % ARTICLES.length];
+    var next = ARTICLES[(idx + 1) % ARTICLES.length];
+    var navHTML =
+      '<div class="lt-topic-nav">' +
+      '<label class="lt-topic-label">انتقل إلى موضوع: ' +
+      '<select class="lt-topic-select" data-lt-topic-select ' +
+      'aria-label="اختر موضوع الشرح" style="min-height:48px">' +
+      ARTICLES.map(function (x) {
+        return '<option value="' + esc(x.id) + '"' +
+          (x.id === a.id ? ' selected' : '') + '>' + esc(x.title) + '</option>';
+      }).join('') + '</select></label>' +
+      '<p class="row lt-topic-btns" style="justify-content:center">' +
+      '<button type="button" class="btn" data-lt-open="' + esc(prev.id) +
+      '" style="min-height:48px">الموضوع السابق: ' + esc(prev.title) + '</button>' +
+      '<button type="button" class="btn" data-lt-open="' + esc(next.id) +
+      '" style="min-height:48px">الموضوع التالي: ' + esc(next.title) + '</button>' +
+      '<button type="button" class="btn" data-lt-back style="min-height:48px">' +
+      'عودة إلى كل الشروح</button></p></div>';
+    return '<article class="panel lt-article" dir="rtl" data-lt-current="' + esc(a.id) + '">' +
+      navHTML +
       '<h2>' + esc(a.title) + '</h2>' +
       '<p class="center"><span class="badge">' + esc(a.category) + '</span> ' +
       '<span class="badge">نحو ' + num(a.minutes) + ' دقائق قراءة</span></p>' +
@@ -743,62 +763,143 @@
         return '<a class="btn small" href="' + esc(l.href) +
           '" style="min-height:44px">' + esc(l.label) + '</a>';
       }).join('') + '</p>' +
-      '<p class="row" style="justify-content:center">' +
-      '<button type="button" class="btn" data-lt-back style="min-height:48px">' +
-      'عودة إلى كل الشروح</button></p></article>';
+      navHTML + '</article>';
   }
 
   function wireArticles(rootEl) {
     if (!rootEl || !rootEl.querySelector) return;
-    var search = rootEl.querySelector('[data-lt-search]');
-    var list = rootEl.querySelector('[data-lt-list]');
-    var count = rootEl.querySelector('[data-lt-count]');
-    var holder = rootEl.querySelector('[data-lt-article]');
-    if (!list) return;
-    var activeCat = 'الكل';
+    /* ربط مفوّض واحد على الجذر: يبقى عاملاً بعد كل إعادة رسم للقائمة أو المقال،
+       ويعمل أيضاً عند فتح رابط مقال مباشر #/learn/<id> حيث لا توجد قائمة. */
+    var alreadyWired = rootEl.getAttribute && rootEl.getAttribute('data-lt-wired');
+    if (rootEl.setAttribute) rootEl.setAttribute('data-lt-wired', '1');
+    if (rootEl.setAttribute) rootEl.setAttribute('data-lt-active-cat', 'الكل');
 
+    function els() {
+      return {
+        search: rootEl.querySelector('[data-lt-search]'),
+        list: rootEl.querySelector('[data-lt-list]'),
+        count: rootEl.querySelector('[data-lt-count]'),
+        holder: rootEl.querySelector('[data-lt-article]')
+      };
+    }
+    function setHash(h) {
+      try {
+        if (root.history && root.history.replaceState) {
+          root.history.replaceState(null, '', h);
+        }
+      } catch (e) { /* الرابط المباشر تحسين لا شرط لعمل التنقل */ }
+    }
+    function scrollToEl(el) {
+      if (!el) return;
+      try {
+        var y = el.getBoundingClientRect().top +
+          (root.pageYOffset || root.scrollY || 0) - 90;
+        root.scrollTo(0, Math.max(0, y));
+      } catch (e) {
+        if (el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+      }
+    }
     function renderList() {
-      var q = search ? search.value : '';
+      var e = els();
+      if (!e.list) return;
+      var q = e.search ? e.search.value : '';
       var items = searchArticles(q).filter(function (a) {
-        return activeCat === 'الكل' || a.category === activeCat;
+        var ac = rootEl.getAttribute('data-lt-active-cat') || 'الكل';
+        return ac === 'الكل' || a.category === ac;
       });
-      if (count) {
-        count.textContent = items.length
+      if (e.count) {
+        e.count.textContent = items.length
           ? 'عدد الشروح المعروضة: ' + num(items.length) + ' من ' + num(ARTICLES.length)
           : '';
       }
-      list.innerHTML = items.length
+      e.list.innerHTML = items.length
         ? '<div class="grid">' + items.map(articleCardHTML).join('') + '</div>'
         : '<p class="empty">لا توجد شروح مطابقة لبحثك. جرّب كلمة أخرى أو اختر «الكل».</p>';
-      Array.prototype.forEach.call(list.querySelectorAll('[data-lt-open]'), function (btn) {
-        btn.addEventListener('click', function () { openArticle(btn.getAttribute('data-lt-open')); });
-      });
+    }
+    function closeArticle() {
+      var e = els();
+      if (!e.list) { /* مقال مستقل برابط مباشر: العودة عبر المسار */
+        if (root.location) root.location.hash = '#/learn';
+        return;
+      }
+      if (e.holder) { e.holder.hidden = true; e.holder.innerHTML = ''; }
+      e.list.hidden = false;
+      if (e.count) e.count.hidden = false;
+      setHash('#/learn');
+      renderList();
+      scrollToEl(e.list);
     }
     function openArticle(id) {
-      if (!holder) return;
-      holder.innerHTML = articleHTML(id);
-      holder.hidden = false;
-      list.hidden = true;
-      if (count) count.hidden = true;
-      var back = holder.querySelector('[data-lt-back]');
-      if (back) back.addEventListener('click', function () {
-        holder.hidden = true;
-        holder.innerHTML = '';
-        list.hidden = false;
-        if (count) count.hidden = false;
-        renderList();
-      });
-      if (holder.scrollIntoView) holder.scrollIntoView({ block: 'start' });
+      var e = els();
+      if (!getArticle(id)) return;
+      if (!e.holder) {
+        /* مقال مستقل: استبدل محتوى الجذر بالمقال الجديد مباشرة */
+        rootEl.innerHTML = articleHTML(id);
+        setHash('#/learn/' + id);
+        scrollToEl(rootEl);
+        return;
+      }
+      e.holder.innerHTML = articleHTML(id);
+      e.holder.hidden = false;
+      if (e.list) e.list.hidden = true;
+      if (e.count) e.count.hidden = true;
+      setHash('#/learn/' + id);
+      scrollToEl(e.holder);
     }
-    if (search) search.addEventListener('input', renderList);
-    Array.prototype.forEach.call(rootEl.querySelectorAll('[data-lt-cat]'), function (chip) {
-      chip.addEventListener('click', function () {
-        activeCat = chip.getAttribute('data-lt-cat');
+
+    if (!alreadyWired) rootEl.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var open = t.closest('[data-lt-open]');
+      if (open && rootEl.contains(open)) {
+        ev.preventDefault();
+        openArticle(open.getAttribute('data-lt-open'));
+        return;
+      }
+      var back = t.closest('[data-lt-back]');
+      if (back && rootEl.contains(back)) {
+        ev.preventDefault();
+        closeArticle();
+        return;
+      }
+      var chip = t.closest('[data-lt-cat]');
+      if (chip && rootEl.contains(chip)) {
+        ev.preventDefault();
+        rootEl.setAttribute('data-lt-active-cat', chip.getAttribute('data-lt-cat'));
         Array.prototype.forEach.call(rootEl.querySelectorAll('[data-lt-cat]'), function (c) {
           c.classList.toggle('active', c === chip);
         });
+        /* إن كان مقال مفتوحاً أغلقه أولاً حتى يظهر أثر التصنيف فوراً */
+        var e = els();
+        if (e.holder && !e.holder.hidden) {
+          e.holder.hidden = true; e.holder.innerHTML = '';
+          if (e.list) e.list.hidden = false;
+          if (e.count) e.count.hidden = false;
+          setHash('#/learn');
+        }
         renderList();
-      });
+      }
+    });
+    if (!alreadyWired) rootEl.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-lt-topic-select') !== null &&
+          rootEl.contains(t)) {
+        openArticle(t.value);
+      }
+    });
+    if (!alreadyWired) rootEl.addEventListener('input', function (ev) {
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-lt-search') !== null &&
+          rootEl.contains(t)) {
+        var e = els();
+        if (e.holder && !e.holder.hidden) {
+          e.holder.hidden = true; e.holder.innerHTML = '';
+          if (e.list) e.list.hidden = false;
+          if (e.count) e.count.hidden = false;
+          setHash('#/learn');
+        }
+        renderList();
+      }
     });
     renderList();
   }
