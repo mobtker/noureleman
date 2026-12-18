@@ -61,7 +61,8 @@
     var links = '<a href="#/">المسابقات</a>' +
       '<a class="qa-nav-link" href="#/radio">۞ إذاعة القرآن الكريم المصرية</a>' +
       '<a class="qa-nav-link" href="#/mushaf">۞ المصحف المعلم</a>' +
-      '<a href="#/learn">شروح تعليمية</a>';
+      '<a href="#/learn">شروح تعليمية</a>' +
+      '<a class="qa-nav-link" href="#/library">۞ المكتبة الإسلامية</a>';
     if (u) links += '<a href="#/dashboard">ملفي' + localBadge() + '</a>';
     if (s.leaderboardVisible) links += '<a href="#/leaderboard">لوحة الصدارة' + localBadge() + '</a>';
     links += '<a href="#/tools">أدوات مفيدة</a><a href="#/sources">المصادر</a>' +
@@ -245,6 +246,11 @@
       '<section class="learn-entry"><h3>۞ شروح تعليمية</h3>' +
       '<p>مقالات قصيرة موثوقة بمصادرها: فضل القرآن وآداب التلاوة، وطريقة عملية لحفظ القرآن، وأركان الإسلام والإيمان، وفضل الذكر، وآداب طلب العلم، وسيرة مختصرة للنبي ﷺ، مع بحث فوري وروابط للمسابقات والإذاعة والمصحف المعلم.</p>' +
       '<a class="btn primary" href="#/learn">اقرأ الشروح التعليمية</a></section>' +
+      '<section class="lib-entry panel"><h3>۞ المكتبة الإسلامية الشاملة</h3>' +
+      '<p>فهرس منظم لأمهات كتب التراث في كل فروع المعرفة، والكتب الدينية مقسمة بموضوعها: ' +
+      'قرآن وتفسير وتجويد وحديث وسيرة وفقه وعقيدة وتزكية وأذكار، إلى جانب التاريخ واللغة والأدب والعلوم والطب والفلك. ' +
+      'ابحث وصفِّ بالتصنيف والقرن والمستوى، واقرأ أو حمّل من مصادر مشروعة.</p>' +
+      '<a class="btn primary" href="#/library">تصفح المكتبة الإسلامية</a></section>' +
       '<section class="panel home-intro"><h3>عن مسابقات المنصة</h3>' +
       '<p>' + cnt(visible.length, 'competition') + ' تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
       'الحديث والسيرة والفقه والتجويد، ولغات الكبار في روائع العربية والإنجليزية، ' +
@@ -1258,6 +1264,9 @@
       '<section class="tool-card"><h3>۞ المصحف المعلم</h3>' +
       '<p class="muted">خمسون خيار تلاوة في قائمة واحدة، اختيار السورة والآيات والتكرار والتسميع، ومصدران لصوت كل آية.</p>' +
       '<a class="btn primary" href="#/mushaf">▶ ابدأ التلاوة والتكرار</a></section>' +
+      '<section class="tool-card"><h3>۞ المكتبة الإسلامية الشاملة</h3>' +
+      '<p class="muted">أمهات كتب التراث مرتبة بموضوعها، بحث وتصفية وقراءة من مصادر مشروعة.</p>' +
+      '<a class="btn primary" href="#/library">تصفح المكتبة</a></section>' +
       '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
       (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
 
@@ -1623,6 +1632,10 @@
         if (window.NourLearn.wireArticles) window.NourLearn.wireArticles(app);
       } else if (window.NourLearn && window.NourLearn.renderLearn) window.NourLearn.renderLearn(app);
       else app.innerHTML = '<p class="error">الشروح التعليمية غير متاحة حالياً.</p>';
+    }
+    else if (parts[0] === 'library') {
+      if (window.NourLibrary) window.NourLibrary.render(app);
+      else app.innerHTML = '<p class="error">المكتبة غير متاحة حالياً.</p>';
     }
     else if (parts[0] === 'radio') window.QuranAudio.viewRadio(app);
     else if (parts[0] === 'mushaf') window.QuranAudio.viewMushaf(app);
