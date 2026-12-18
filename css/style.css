@@ -2540,6 +2540,22 @@ nav.main button[data-noor-open]:hover { background: #fff8e1; }
 /* الدليل: فيديو ظاهر + خطوات مرقمة قصيرة */
 .guide { max-width: 880px; margin-inline: auto; }
 .guide h2 { text-align: center; }
+.guide-welcome {
+  position: relative; margin: 16px auto; padding: 18px 22px; text-align: center;
+  background: linear-gradient(180deg, #fffdf4, #f4f1e7);
+  border: 2px solid var(--gold-frame, #c9a227); border-radius: 18px;
+  outline: 1.5px solid rgba(138,90,23,.4); outline-offset: -7px;
+  box-shadow: 0 8px 22px rgba(11,67,53,.14);
+}
+.guide-welcome-star { display: block; color: #8a5a17; font-size: 28px; line-height: 1.2; }
+.guide-welcome p {
+  margin: 4px auto 12px; max-width: 680px; color: #0b4335;
+  font-size: 19px; font-weight: 700; line-height: 1.9; text-align: center;
+}
+.guide-whatsapp {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
+  max-width: 100%; text-align: center;
+}
 .guide-video-wrap { position: relative; margin: 14px auto 18px; max-width: 760px; }
 .guide-video {
   display: block; width: 100%; aspect-ratio: 16 / 9; background: #000;

@@ -1615,8 +1615,16 @@
       ['اسأل نور', 'اضغط «اسأل نور» واسأل عن أي قسم أو خطوة في المنصة.',
         null, 'اسأل نور']
     ];
+    var welcome = '<aside class="guide-welcome" aria-label="تنبيه ترحيبي لضيوف المنصة">' +
+      '<span class="guide-welcome-star" aria-hidden="true">۞</span>' +
+      '<p>نتمنى لضيوف المنصة الفائدة والمتعة، ويسعدنا تلقي مقترحاتكم وتساؤلاتكم على الواتساب ' +
+      '<span dir="ltr">01152673101</span>.</p>' +
+      '<a class="btn guide-whatsapp" target="_blank" rel="noopener" ' +
+      'href="https://wa.me/201152673101?text=' +
+      encodeURIComponent('السلام عليكم، لدي مقترح/تساؤل عن منصة نور الإيمان والمعرفة: ') +
+      '">مقترحاتكم وتساؤلاتكم على واتساب <span dir="ltr">01152673101</span></a></aside>';
     app.innerHTML = '<section class="guide panel"><h2>الدليل</h2>' +
-      '<p class="muted center">عشر خطوات قصيرة، وفيديو تعريفي.</p>' +
+      '<p class="muted center">عشر خطوات قصيرة، وفيديو تعريفي.</p>' + welcome +
       '<div class="guide-video-wrap">' +
       '<video class="guide-video" controls preload="metadata" poster="assets/og-image.png" ' +
       'src="assets/guide-video.mp4" aria-label="فيديو تعريفي بالمنصة">' +
@@ -1629,7 +1637,7 @@
             ? '<a class="btn" href="' + esc(st[2]) + '">' + esc(st[3]) + '</a>'
             : '<button type="button" class="btn primary" data-noor-open>' + esc(st[3]) + '</button>') +
           '</li>';
-      }).join('') + '</ol></section>';
+      }).join('') + '</ol>' + welcome + '</section>';
     wireNoorButtons(app);
     var video = app.querySelector('.guide-video');
     var playBtn = document.getElementById('guidePlayBtn');
