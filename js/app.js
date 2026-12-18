@@ -43,7 +43,9 @@
   function renderNav() {
     var u = Store.currentUser();
     var s = settings();
-    var links = '<a href="#/">المسابقات</a>';
+    var links = '<a href="#/">المسابقات</a>' +
+      '<a class="qa-nav-link" href="#/radio">۞ إذاعة القرآن الكريم المصرية</a>' +
+      '<a class="qa-nav-link" href="#/mushaf">۞ المصحف المعلم</a>';
     if (u) links += '<a href="#/dashboard">لوحتي</a>';
     if (s.leaderboardVisible) links += '<a href="#/leaderboard">لوحة الصدارة</a>';
     links += '<a href="#/tools">أدوات مفيدة</a><a href="#/sources">المصادر</a><a href="#/verify">التحقق من شهادة</a><a href="#/about">عن المنصة</a>';
@@ -74,6 +76,8 @@
       'والتاريخ والحضارة الإسلامية وجغرافيا العالم، والعلوم والتقنية والذكاء الاصطناعي والصحة والغذاء، ' +
       'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال. ' +
       'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز. ' +
+      'وفي المنصة أيضاً <a href="#/radio">إذاعة القرآن الكريم المصرية</a> ببثها المباشر من القاهرة، ' +
+      'و<a href="#/mushaf">المصحف المعلم</a> بسبعة وعشرين قارئاً وتكرار الآيات والتسميع، ' +
       'وفي <a href="#/tools">الأدوات المفيدة</a> حاسبة نجاح ومؤقّت مذاكرة وخطة مراجعة وزكاة وتحويل تاريخ وتسبيح ومواقيت صلاة.</p>' +
       '<div class="stats-strip">' +
       '<div class="stat-chip"><b>' + num(visible.length) + '</b>مسابقة</div>' +
@@ -84,7 +88,20 @@
       '<div class="chips">' + CATEGORIES.map(function (c) {
         return '<button type="button" class="chip' + (homeState.cat === c ? ' active' : '') +
           '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-      }).join('') + '</div></div><div id="compGrid"></div>';
+      }).join('') + '</div></div>' +
+      /* بطاقتا إذاعة القرآن الكريم المصرية والمصحف المعلم: تحت البحث مباشرة */
+      '<div class="qa-entry-grid">' +
+      '<a class="qa-entry-card" href="#/radio"><div class="qa-entry-star" aria-hidden="true">۞</div>' +
+      '<h3>إذاعة القرآن الكريم المصرية</h3>' +
+      '<p>البث المباشر لتلاوات وبرامج إذاعة القرآن الكريم من القاهرة داخل المنصة، مجهّز ومحمّل افتراضياً ليعمل من أول ضغطة، ' +
+      'مع أزرار رفع وخفض الصوت والكتم وشريط مستوى ونسبة محفوظة على جهازك.</p>' +
+      '<span class="qa-entry-cta">▶ استمع للبث المباشر</span></a>' +
+      '<a class="qa-entry-card" href="#/mushaf"><div class="qa-entry-star" aria-hidden="true">۞</div>' +
+      '<h3>المصحف المعلم</h3>' +
+      '<p>اختر الشيخ من ٢٧ قارئاً في ٣٠ تلاوة، ثم السورة والآيات وعدد مرات التكرار، واستمع وردّد مع إبراز الآية الجارية، ' +
+      'ثم أخفِ النص وسمّع من حفظك. لكل آية مصدرا صوت يتبدل بينهما تلقائياً عند الفشل.</p>' +
+      '<span class="qa-entry-cta">▶ ابدأ التلاوة والتكرار</span></a>' +
+      '</div><div id="compGrid"></div>';
     app.innerHTML = html;
     function compCard(c) {
       return '<article class="card" style="--comp-color:' + esc(c.color) + '">' +
@@ -711,8 +728,16 @@
       '-' + ('0' + today.getDate()).slice(-2);
     var pass = settings().passMark;
     app.innerHTML = '<h2>أدوات مفيدة</h2>' +
-      '<p class="muted center">سبع أدوات تعمل مباشرة في متصفحك بلا خادم وبلا حساب: للدراسة والمراجعة والعبادة والحساب اليومي.</p>' +
+      '<p class="muted center">إذاعة القرآن الكريم المصرية والمصحف المعلم في المقدمة، وسبع أدوات تعمل مباشرة في متصفحك بلا خادم وبلا حساب: للدراسة والمراجعة والعبادة والحساب اليومي.</p>' +
       '<div class="tools-grid">' +
+
+      /* مدخلا إذاعة القرآن الكريم المصرية والمصحف المعلم قبل بقية الأدوات */
+      '<section class="tool-card"><h3>۞ إذاعة القرآن الكريم المصرية</h3>' +
+      '<p class="muted">البث المباشر من القاهرة داخل المنصة، يعمل من أول ضغطة مع تحكم كامل في مستوى الصوت.</p>' +
+      '<a class="btn primary" href="#/radio">▶ استمع للبث المباشر</a></section>' +
+      '<section class="tool-card"><h3>۞ المصحف المعلم</h3>' +
+      '<p class="muted">٢٧ قارئاً في ٣٠ تلاوة، اختيار السورة والآيات والتكرار والتسميع، ومصدران لصوت كل آية.</p>' +
+      '<a class="btn primary" href="#/mushaf">▶ ابدأ التلاوة والتكرار</a></section>' +
 
       /* 1 — نسبة النجاح والتقدير */
       '<section class="tool-card"><h3>۞ حاسبة نسبة النجاح والتقدير</h3>' +
@@ -1045,6 +1070,7 @@
   function route() {
     stopTimer();
     stopToolTimer();
+    if (window.QuranAudio) window.QuranAudio.stopAll();
     var hash = location.hash || '#/';
     var parts = hash.replace(/^#\//, '').split('/').map(decodeURIComponent);
     window.scrollTo(0, 0);
@@ -1056,6 +1082,8 @@
     else if (parts[0] === 'dashboard') viewDashboard();
     else if (parts[0] === 'leaderboard') viewLeaderboard();
     else if (parts[0] === 'tools') viewTools();
+    else if (parts[0] === 'radio') window.QuranAudio.viewRadio(app);
+    else if (parts[0] === 'mushaf') window.QuranAudio.viewMushaf(app);
     else if (parts[0] === 'sources') viewSources();
     else if (parts[0] === 'about') viewAbout();
     else if (parts[0] === 'cert') viewCert(parts[1]);
