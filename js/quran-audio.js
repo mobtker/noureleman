@@ -124,11 +124,85 @@
     Array.prototype.forEach.call((root || document).querySelectorAll('[data-vol-for]'), wireVolume);
   }
 
+  /* ---------- أدوات مشتركة: حفظ محلي ومشاركة وتنسيق مضمّن محدود بهوية زمردية/ذهبية ---------- */
+  function lsGet(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; }
+    catch (e) { return fallback; }
+  }
+  function lsSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ } }
+  function lsRemove(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
+  function arDigits(s) {
+    return String(s).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)); });
+  }
+  /* تنسيق مضمّن محدود فقط (لا كلاسات CSS جديدة): مسميات موسطة بلون ذهبي مميز وصفوف مدمجة */
+  var QA_CENTER_LABEL = 'display:block;text-align:center;color:var(--gold);font-weight:bold;margin-bottom:4px';
+  var QA_COMPACT_ROW = 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:end;margin-top:14px';
+  var QA_COMPACT_FIELD = 'flex:1 1 220px;max-width:340px;margin-bottom:0';
+  var QA_COMPACT_BTN = 'flex:1 1 220px;max-width:340px';
+  var QA_CENTER_TITLE = 'text-align:center;color:var(--gold);font-weight:bold;margin:0 0 6px;font-size:19px';
+  var QA_TAFSIR_BOX = 'margin-top:12px;padding:12px 16px;background:#fdf6df;border:2px solid var(--gold);' +
+    'border-radius:14px;text-align:justify;text-align-last:right';
+  var QA_BM_ITEM = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;' +
+    'padding:8px 12px;background:#fdf6df;border:2px solid var(--gold);border-radius:14px';
+
+  function sectionUrl(hash) {
+    try { return String(location.href).split('#')[0] + hash; } catch (e) { return hash; }
+  }
+  function copyTextFallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  /* مشاركة القسم: Web Share API أولاً، ونسخ الرابط احتياطياً، ورسالة عربية دائماً.
+     النص وصفي واقعي فقط: لا وعد بنتيجة ولا ادعاء غيبي. */
+  function shareSection(kind, statusEl) {
+    var isRadio = kind === 'radio';
+    var title = isRadio ? 'إذاعة القرآن الكريم المصرية' : 'المصحف المعلم';
+    var text = isRadio
+      ? 'استمع إلى البث المباشر لإذاعة القرآن الكريم من القاهرة داخل منصة «اختبر معلوماتك — نور الإيمان والمعرفة».'
+      : 'المصحف المعلم في منصة «اختبر معلوماتك — نور الإيمان والمعرفة»: اختر القارئ والسورة والآيات وكرّر التلاوة للحفظ والمراجعة.';
+    var url = sectionUrl(isRadio ? '#/radio' : '#/mushaf');
+    function say(msg) { if (statusEl) statusEl.textContent = msg; }
+    function fallbackCopy() {
+      function done(ok) {
+        say(ok ? 'نُسخ رابط ' + title + ' — الصقه أين تشاء لمشاركته.'
+               : 'تعذرت المشاركة والنسخ التلقائي في متصفحك — انسخ هذا الرابط يدوياً: ' + url);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); },
+          function () { done(copyTextFallback(url)); });
+      } else done(copyTextFallback(url));
+    }
+    if (navigator.share) {
+      var pr;
+      try { pr = navigator.share({ title: title, text: text, url: url }); }
+      catch (e) { fallbackCopy(); return; }
+      if (pr && pr.then) pr.then(function () { say('فُتحت قائمة مشاركة ' + title + ' — اختر وجهة المشاركة.'); },
+        function (err) {
+          if (err && err.name === 'AbortError') say('أُلغيت المشاركة — يمكنك المحاولة مجدداً متى شئت.');
+          else fallbackCopy();
+        });
+      else say('فُتحت قائمة مشاركة ' + title + ' — اختر وجهة المشاركة.');
+    } else fallbackCopy();
+  }
+
   var activeAudios = [];
+  var sleepTimer = { interval: null, endsAt: 0 };
+  function clearSleepTimer() {
+    if (sleepTimer.interval) { clearInterval(sleepTimer.interval); sleepTimer.interval = null; }
+    sleepTimer.endsAt = 0;
+  }
   function track(audio) { activeAudios.push(audio); return audio; }
   function stopAll() {
     activeAudios.forEach(function (a) { try { a.pause(); } catch (e) { /* ignore */ } });
     activeAudios = [];
+    clearSleepTimer();
     if (play.timer) { clearTimeout(play.timer); play.timer = null; }
     play.playing = false; play.paused = false; play.attempt++;
   }
@@ -152,7 +226,8 @@
       '<h2>إذاعة القرآن الكريم المصرية</h2>' +
       '<p>استمع للبث المباشر لتلاوات وبرامج إذاعة القرآن الكريم من القاهرة (98.2 FM في القاهرة الكبرى) داخل المنصة. ' +
       'البث مجهّز ومحمّل افتراضياً، فاضغط «تشغيل البث المباشر» مرة واحدة ويبدأ الاستماع. ' +
-      'إن تعذر تشغيل البث في متصفحك أو شبكتك جرّبنا المصدر البديل تلقائياً، ولك أيضاً التطبيق الرسمي للإذاعة وصفحة الاستماع البديلة.</p></section>' +
+      'إن تعذر تشغيل البث في متصفحك أو شبكتك جرّبنا المصدر البديل تلقائياً، ولك أيضاً التطبيق الرسمي للإذاعة وصفحة الاستماع البديلة. ' +
+      'ولك مؤقّت نوم يوقف البث بعد مدة تختارها، وزر لمشاركة رابط الإذاعة.</p></section>' +
       '<section class="qa-panel" aria-label="مشغّل إذاعة القرآن الكريم المصرية">' +
       '<div class="qa-play-row">' +
       '<button type="button" class="btn primary qa-big" id="radioPlay">▶ تشغيل البث المباشر</button>' +
@@ -160,6 +235,18 @@
       '<button type="button" class="btn qa-big" id="radioRetry" hidden>إعادة محاولة تشغيل البث</button>' +
       '</div>' +
       '<p class="qa-status" id="radioStatus" aria-live="polite">البث جاهز ومحمّل — اضغط «تشغيل البث المباشر» للاستماع.</p>' +
+      '<div style="' + QA_COMPACT_ROW + '">' +
+      '<div class="field" style="' + QA_COMPACT_FIELD + '">' +
+      '<label for="radioSleep" style="' + QA_CENTER_LABEL + '">مؤقّت النوم — إيقاف البث تلقائياً</label>' +
+      '<select id="radioSleep" aria-label="مؤقّت نوم إذاعة القرآن الكريم">' +
+      '<option value="0" selected>إيقاف المؤقّت</option><option value="5">بعد ٥ دقائق</option>' +
+      '<option value="10">بعد ١٠ دقائق</option><option value="15">بعد ١٥ دقيقة</option>' +
+      '<option value="30">بعد ٣٠ دقيقة</option><option value="60">بعد ٦٠ دقيقة</option></select></div>' +
+      '<button type="button" class="btn qa-big" id="radioSleepCancel" style="' + QA_COMPACT_BTN + '" hidden>إلغاء مؤقّت النوم</button>' +
+      '<button type="button" class="btn qa-big" id="radioShare" style="' + QA_COMPACT_BTN + '">مشاركة إذاعة القرآن الكريم</button>' +
+      '</div>' +
+      '<p class="qa-status" id="radioSleepStatus" aria-live="polite"></p>' +
+      '<p class="qa-status" id="radioShareStatus" aria-live="polite"></p>' +
       volumeBoxHTML('radioAudio', 'إذاعة القرآن الكريم المصرية') +
       '<audio id="radioAudio" class="qa-audio" controls preload="auto" aria-label="مشغّل بث إذاعة القرآن الكريم المصرية"></audio>' +
       '<div class="qa-play-row qa-ext">' +
@@ -237,11 +324,55 @@
     audio.addEventListener('waiting', function () {
       if (wantPlay) status.textContent = 'جارٍ تحميل البث... لحظات ويصلك الصوت بإذن الله.';
     });
+
+    /* مؤقّت النوم: عدّاد ظاهر وإلغاء، ويوقف البث فعلياً عند انتهائه */
+    var sleepSel = $('radioSleep'), sleepStatus = $('radioSleepStatus'), sleepCancel = $('radioSleepCancel');
+    function fmtCountdown(ms) {
+      var total = Math.max(0, Math.ceil(ms / 1000));
+      var m = Math.floor(total / 60), s = total % 60;
+      return arDigits(m + ':' + String(s).padStart(2, '0'));
+    }
+    function sleepTick() {
+      var remain = sleepTimer.endsAt - Date.now();
+      if (remain <= 0) {
+        clearSleepTimer();
+        sleepSel.value = '0'; sleepCancel.hidden = true;
+        wantPlay = false; attempt++;
+        try { audio.pause(); } catch (e) { /* ignore */ }
+        playBtn.textContent = '▶ تشغيل البث المباشر';
+        status.textContent = 'أوقف مؤقّت النوم البث بعد انتهاء المدة المختارة — اضغط «تشغيل البث المباشر» متى أردت الاستئناف.';
+        sleepStatus.textContent = 'انتهى مؤقّت النوم وأُوقف البث.';
+        return;
+      }
+      sleepStatus.textContent = 'مؤقّت النوم يعمل: سيُوقف البث بعد ' + fmtCountdown(remain) + '.';
+    }
+    function setSleep(minutes) {
+      clearSleepTimer();
+      if (!minutes) {
+        sleepCancel.hidden = true;
+        sleepStatus.textContent = 'مؤقّت النوم متوقف — لن يُوقف البث تلقائياً.';
+        return;
+      }
+      sleepTimer.endsAt = Date.now() + minutes * 60 * 1000;
+      sleepCancel.hidden = false;
+      sleepTick();
+      sleepTimer.interval = setInterval(sleepTick, 500);
+    }
+    sleepSel.addEventListener('change', function () { setSleep(parseInt(this.value, 10) || 0); });
+    sleepCancel.onclick = function () {
+      sleepSel.value = '0'; setSleep(0);
+      sleepStatus.textContent = 'أُلغي مؤقّت النوم — لن يُوقف البث تلقائياً.';
+    };
+    $('radioShare').onclick = function () { shareSection('radio', $('radioShareStatus')); };
   }
 
   /* ================= المصحف المعلم ================= */
   var TEACHER_KEY = 'nurquiz-mushaf-teacher';
+  var PROGRESS_KEY = 'nurquiz-mushaf-progress';   /* آخر قارئ وسورة ونطاق وآخر آية وصل إليها */
+  var BOOKMARKS_KEY = 'nurquiz-mushaf-bookmarks'; /* علامات مرجعية للآيات */
   var state = null; /* {label, key, ayahs:[{surah,surahName,n,g,text,tafsir}]} */
+  var currentIdx = 0;      /* الآية الجارية/المختارة داخل state.ayahs */
+  var tafsirOpen = false, tafsirToken = 0;
   var play = { playing: false, paused: false, idx: 0, round: 1, rounds: 1, timer: null,
     failures: 0, roundFailures: 0, attempt: 0, sourceIdx: 0 };
   var prevSurah = null;
@@ -334,14 +465,35 @@
   }
   function renderAyahs() {
     if (!state) return;
+    currentIdx = 0;
+    /* نص الآية يُعرض كما ورد بالرسم العثماني تماماً؛ esc للحماية فقط ولا يغيّر النص */
     $('mBox').innerHTML = '<h3 class="qa-ayahs-title">' + esc(state.label) + '</h3>' +
       '<div class="qa-quran-box" id="mQuranBox"><p class="qa-quran-text">' +
       state.ayahs.map(function (a, i) {
-        return '<span class="qa-ayah" id="mAyah' + i + '">' + esc(a.text) +
+        return '<span class="qa-ayah" id="mAyah' + i + '" data-ayah-idx="' + i + '"' +
+          ' title="اضغط لاختيار هذه الآية للتفسير أو العلامة المرجعية" style="cursor:pointer">' + esc(a.text) +
           ' <span class="qa-anum">﴿' + num(a.n) + '﴾</span></span>';
       }).join(' ') + '</p></div>' +
       '<p class="muted">النص بالرسم العثماني من api.alquran.cloud دون تغيير. ' +
-      'استمع وردّد مع القارئ، ثم أخفِ النص من خطوة التسميع وسمّع من حفظك.</p>';
+      'استمع وردّد مع القارئ، ثم أخفِ النص من خطوة التسميع وسمّع من حفظك. ' +
+      'واضغط أي آية لاختيارها لعرض تفسيرها الميسر أو حفظ علامة عندها.</p>';
+    Array.prototype.forEach.call($('mBox').querySelectorAll('[data-ayah-idx]'), function (el) {
+      el.addEventListener('click', function () { selectAyah(parseInt(el.getAttribute('data-ayah-idx'), 10)); });
+    });
+    if (tafsirOpen) updateTafsir();
+  }
+  function currentAyah() { return state && state.ayahs[currentIdx] ? state.ayahs[currentIdx] : null; }
+  function ayahRefLabel(a) {
+    return plainName(a.surahName || ('سورة ' + a.surah)) + ' ﴿' + num(a.n) + '﴾';
+  }
+  function selectAyah(i) {
+    if (!state || isNaN(i) || i < 0 || i >= state.ayahs.length) return;
+    currentIdx = i;
+    highlight(i, false);
+    var st = $('mBookmarkStatus');
+    if (st) st.textContent = 'الآية المختارة الآن: ' + ayahRefLabel(state.ayahs[i]) +
+      ' — يمكنك عرض تفسيرها الميسر أو حفظ علامة مرجعية عندها.';
+    if (tafsirOpen) updateTafsir();
   }
   function loadAyahs(done, silent) {
     teacherSync('load');
@@ -408,13 +560,13 @@
     }
     return sources;
   }
-  function highlight(idx) {
+  function highlight(idx, scroll) {
     if (!state) return;
     state.ayahs.forEach(function (a, i) {
       var el = $('mAyah' + i); if (el) el.classList.toggle('playing', i === idx);
     });
     var cur = $('mAyah' + idx);
-    if (cur && cur.scrollIntoView) cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (scroll !== false && cur && cur.scrollIntoView) cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function trySource() {
     var a = state.ayahs[play.idx], audio = $('mAudio'), sources = audioSources(a);
@@ -438,6 +590,173 @@
     });
     if (msg && $('mPlayStatus')) $('mPlayStatus').textContent = msg;
   }
+
+  /* ---------- حفظ آخر موضع والاستئناف منه ---------- */
+  function reciterNameOf(folder) {
+    var r = RECITERS.filter(function (x) { return x[1] === folder; })[0];
+    return r ? r[0] : '';
+  }
+  function readProgress() {
+    var p = lsGet(PROGRESS_KEY, null);
+    if (!p || !p.reciter || !reciterNameOf(p.reciter)) return null;
+    if (!SURAHS[(parseInt(p.surah, 10) || 0) - 1] && p.mode !== 'juz') return null;
+    return p;
+  }
+  function saveProgress() {
+    var a = currentAyah();
+    if (!a || !$('mReciter')) return;
+    lsSet(PROGRESS_KEY, {
+      reciter: $('mReciter').value, mode: $('mMode').value,
+      surah: $('mSurah').value, from: $('mFrom').value, to: $('mTo').value,
+      juz: $('mJuz').value, repeat: $('mRepeat').value,
+      gap: $('mGap').value, speed: $('mSpeed').value,
+      idx: currentIdx, ayahSurah: a.surah, ayahN: a.n, ayahG: a.g || null,
+      surahName: a.surahName || '', label: state.label, ts: Date.now()
+    });
+    renderResume();
+  }
+  function renderResume() {
+    var wrap = $('mResumeWrap'); if (!wrap) return;
+    var p = readProgress();
+    if (!p) { wrap.hidden = true; return; }
+    var where = p.mode === 'juz'
+      ? 'الجزء ' + num(p.juz) + ' — ' + plainName(p.surahName || '') + ' الآية ' + num(p.ayahN)
+      : 'سورة ' + plainName((SURAHS[parseInt(p.surah, 10) - 1] || [])[1] || '') +
+        ' من الآية ' + num(p.from) + ' إلى الآية ' + num(p.to) + '، وآخر آية وصلت إليها ' + num(p.ayahN);
+    $('mResumeText').textContent = 'حفظ المتابعة على جهازك: ' + where + ' بصوت ' + reciterNameOf(p.reciter) + '.';
+    wrap.hidden = false;
+  }
+  /* تطبيق إعدادات محفوظة/علامة على عناصر الاختيار دون تشغيل تلقائي */
+  function applySettings(s) {
+    if (!s) return;
+    if (s.reciter && reciterNameOf(s.reciter)) $('mReciter').value = s.reciter;
+    if (s.mode) $('mMode').value = s.mode;
+    if (s.surah && SURAHS[parseInt(s.surah, 10) - 1]) $('mSurah').value = String(s.surah);
+    /* dataset.want لما تتغير السورة وعدد آياتها، والقيمة المباشرة لما تكون القائمة ممتلئة أصلاً */
+    if (s.from) { $('mFrom').dataset.want = String(s.from); $('mFrom').value = String(s.from); }
+    if (s.to) { $('mTo').dataset.want = String(s.to); $('mTo').value = String(s.to); }
+    if (s.juz) $('mJuz').value = String(s.juz);
+    if (s.repeat !== undefined && s.repeat !== null && s.repeat !== '') {
+      $('mRepeat').value = String(s.repeat);
+      var sel = $('mRepeatSel');
+      if (Array.prototype.some.call(sel.options, function (o) { return o.value === String(s.repeat); })) {
+        sel.value = String(s.repeat); $('mRepeatCustomWrap').hidden = true;
+      } else { sel.value = 'custom'; $('mRepeatCustomWrap').hidden = false; }
+    }
+    if (s.gap) $('mGap').value = String(s.gap);
+    if (s.speed) $('mSpeed').value = String(s.speed);
+    var juz = $('mMode').value === 'juz';
+    $('mSurahWrap').hidden = juz; $('mFromWrap').hidden = juz;
+    $('mToWrap').hidden = juz; $('mJuzWrap').hidden = !juz;
+    prevSurah = parseInt($('mSurah').value, 10) || prevSurah;
+    teacherSync('restore');
+  }
+  function findAyahIdx(surah, n, fallbackIdx) {
+    if (!state) return 0;
+    for (var i = 0; i < state.ayahs.length; i++)
+      if (state.ayahs[i].surah === Number(surah) && state.ayahs[i].n === Number(n)) return i;
+    return Math.max(0, Math.min(state.ayahs.length - 1, parseInt(fallbackIdx, 10) || 0));
+  }
+  function loadThenPlay(startIdx, statusMsg) {
+    function go() {
+      var idx = typeof startIdx === 'function' ? startIdx() : (startIdx || 0);
+      startPlay(idx);
+      if (statusMsg) $('mPlayStatus').textContent = statusMsg;
+    }
+    if (state && state.ayahs.length && state.key === currentKey()) { go(); return; }
+    $('mPlayStatus').textContent = 'جارٍ تجهيز الآيات ثم بدء التلاوة...';
+    loadAyahs(go);
+  }
+
+  /* ---------- العلامات المرجعية للآيات ---------- */
+  function readBookmarks() {
+    var list = lsGet(BOOKMARKS_KEY, []);
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (b) {
+      return b && SURAHS[(parseInt(b.surah, 10) || 0) - 1] && parseInt(b.n, 10) >= 1;
+    });
+  }
+  function renderBookmarks() {
+    var box = $('mBookmarkList'); if (!box) return;
+    var list = readBookmarks();
+    var empty = $('mBookmarkEmpty'); if (empty) empty.hidden = list.length > 0;
+    box.innerHTML = list.map(function (b) {
+      return '<div style="' + QA_BM_ITEM + '">' +
+        '<span style="flex:1 1 220px;font-weight:bold;color:var(--emerald-deep)">' +
+        esc(plainName(b.surahName || ('سورة ' + b.surah))) + ' ﴿' + num(b.n) + '﴾' +
+        (b.reciterName ? ' — ' + esc(b.reciterName) : '') + '</span>' +
+        '<button type="button" class="btn small" data-bm-play="' + esc(b.id) + '">انتقال وتشغيل</button>' +
+        '<button type="button" class="btn small danger" data-bm-del="' + esc(b.id) + '">حذف العلامة</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-bm-play]'), function (btn) {
+      btn.onclick = function () {
+        var b = readBookmarks().filter(function (x) { return String(x.id) === btn.getAttribute('data-bm-play'); })[0];
+        if (!b) return;
+        applySettings({ reciter: b.reciter, mode: 'surah', surah: b.surah,
+          from: b.n, to: Math.max(Number(b.n), Number(b.to) || Number(b.n)) });
+        loadThenPlay(0, 'بدأت التلاوة من علامتك: ' + plainName(b.surahName || '') +
+          ' ﴿' + num(b.n) + '﴾ بصوت ' + (b.reciterName || reciterNameOf(b.reciter)) + '.');
+      };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-bm-del]'), function (btn) {
+      btn.onclick = function () {
+        var id = btn.getAttribute('data-bm-del');
+        var gone = readBookmarks().filter(function (x) { return String(x.id) === id; })[0];
+        lsSet(BOOKMARKS_KEY, readBookmarks().filter(function (x) { return String(x.id) !== id; }));
+        renderBookmarks();
+        $('mBookmarkStatus').textContent = gone
+          ? 'حُذفت علامة ' + plainName(gone.surahName || '') + ' ﴿' + num(gone.n) + '﴾.'
+          : 'حُذفت العلامة.';
+      };
+    });
+  }
+  function addBookmark() {
+    var a = currentAyah(), st = $('mBookmarkStatus');
+    if (!a) { if (st) st.textContent = 'اعرض الآيات أو شغّل التلاوة أولاً، ثم احفظ علامة عند الآية الجارية.'; return; }
+    var reciter = $('mReciter').value;
+    var item = {
+      id: a.surah + ':' + a.n + ':' + reciter,
+      surah: a.surah, surahName: a.surahName || '', n: a.n, g: a.g || null,
+      reciter: reciter, reciterName: reciterNameOf(reciter),
+      from: parseInt($('mFrom').value, 10) || a.n,
+      to: parseInt($('mTo').value, 10) || a.n,
+      ts: Date.now()
+    };
+    var list = readBookmarks().filter(function (b) { return String(b.id) !== item.id; });
+    list.unshift(item);
+    lsSet(BOOKMARKS_KEY, list);
+    renderBookmarks();
+    if (st) st.textContent = 'حُفظت علامة مرجعية عند ' + ayahRefLabel(a) + ' بصوت ' + item.reciterName +
+      ' على جهازك — تجدها في قائمة العلامات بالأسفل.';
+  }
+
+  /* ---------- التفسير الميسر للآية الجارية (من المصدر الحالي نفسه) ----------
+     المصدر: «التفسير الميسر» عبر api.alquran.cloud (Islamic Network) طبعة ar.muyassar،
+     وهو ما تُجلب به الآيات أصلاً في هذا الملف؛ يُعرض كما ورد دون تغيير،
+     والجلب عند الحاجة فقط وبشكل غير حاجب فلا يبطئ التشغيل. */
+  function updateTafsir() {
+    var box = $('mTafsirBox'); if (!box || !tafsirOpen) return;
+    box.hidden = false;
+    var a = currentAyah(), title = $('mTafsirTitle'), text = $('mTafsirText');
+    if (!a) {
+      title.textContent = 'التفسير الميسر';
+      text.textContent = 'اعرض الآيات أو شغّل التلاوة أولاً، ثم أظهر تفسير الآية الجارية هنا.';
+      return;
+    }
+    title.textContent = 'التفسير الميسر — ' + ayahRefLabel(a);
+    if (a.tafsir) { text.textContent = a.tafsir; return; }
+    text.textContent = 'جارٍ جلب التفسير الميسر لهذه الآية من المصدر دون إيقاف التلاوة...';
+    var token = ++tafsirToken, ref = a.g ? a.g : (a.surah + ':' + a.n);
+    fetchJson('https://api.alquran.cloud/v1/ayah/' + ref + '/ar.muyassar').then(function (d) {
+      if (token !== tafsirToken || currentAyah() !== a || !tafsirOpen) return;
+      if (d && d.text) { a.tafsir = d.text; text.textContent = d.text; }
+      else text.textContent = 'تعذر إظهار التفسير الميسر لهذه الآية الآن من مصدره (api.alquran.cloud) — التلاوة مستمرة، وحاول مجدداً بعد التأكد من اتصالك.';
+    }).catch(function () {
+      if (token !== tafsirToken || currentAyah() !== a || !tafsirOpen) return;
+      text.textContent = 'تعذر جلب التفسير الميسر لهذه الآية من مصدره (api.alquran.cloud) — غالباً لانقطاع الاتصال أو حجب الشبكة. التلاوة مستمرة، وحاول مجدداً بعد التأكد من اتصالك.';
+    });
+  }
+
   function playCurrent() {
     if (!play.playing || play.paused || !state) return;
     if (play.idx >= state.ayahs.length) {
@@ -456,7 +775,10 @@
       return;
     }
     var a = state.ayahs[play.idx];
+    currentIdx = play.idx;
     highlight(play.idx);
+    saveProgress();               /* آخر آية وصل إليها تُحفظ للاستئناف عند العودة */
+    if (tafsirOpen) updateTafsir();
     play.sourceIdx = 0;
     $('mPlayStatus').textContent = 'الآية ' + num(play.idx + 1) + ' من ' + num(state.ayahs.length) +
       ' (' + plainName(a.surahName) + ' ﴿' + num(a.n) + '﴾) — ' + roundText() + ' — ردّد مع القارئ.';
@@ -478,9 +800,10 @@
       'أو حجب الشبكة لمواقع الصوت. سنتجاوزها للآية التالية، ويمكنك ضغط «إعادة محاولة تشغيل الصوت» بعد التأكد من اتصالك.</span>';
     play.timer = setTimeout(function () { play.idx++; playCurrent(); }, 1400);
   }
-  function startPlay() {
+  function startPlay(startIdx) {
     stopPlay('');
-    play = { playing: true, paused: false, idx: 0, round: 1, failures: 0, roundFailures: 0,
+    var idx = Math.max(0, Math.min(state.ayahs.length - 1, parseInt(startIdx, 10) || 0));
+    play = { playing: true, paused: false, idx: idx, round: 1, failures: 0, roundFailures: 0,
       attempt: 0, sourceIdx: 0, rounds: repeatRounds(), timer: null };
     $('mPlayStatus').textContent = 'بدأت التلاوة: ' + state.label + ' — التكرار: ' + repeatLabel() + '.';
     playCurrent();
@@ -488,13 +811,15 @@
 
   function viewMushaf(app) {
     stopAll();
+    tafsirOpen = false; tafsirToken++;
     app.innerHTML =
       '<section class="qa-hero"><div class="qa-hero-star" aria-hidden="true">۞</div>' +
       '<h2>المصحف المعلم</h2>' +
       '<p>اختر بالترتيب: الشيخ، ثم السورة من السور الـ114، ثم الآيات من وإلى داخل عدد آيات السورة المختارة، ' +
       'ثم عدد مرات التكرار، وستُظلَّل الآية الجارية أثناء التلاوة. القراء المتاحون فعلياً: ٢٧ قارئاً في ٣٠ تلاوة ' +
       'مرتلة ومجودة تحققنا من روابط صوتها آيةً بآية، ولكل آية مصدران: إن فشل الأول شُغّل الثاني تلقائياً دون أن تفعل شيئاً، ' +
-      'وقد يختلف صوت المصدر البديل عن قارئك المختار في تلاوات قليلة لا بديل لقارئها. اختيارك يُحفظ على جهازك فتجده كما تركته.</p></section>' +
+      'وقد يختلف صوت المصدر البديل عن قارئك المختار في تلاوات قليلة لا بديل لقارئها. اختيارك وآخر آية وصلت إليها يُحفظان على جهازك، ' +
+      'ولك زر متابعة من حيث توقفت، وعلامات مرجعية للآيات، وإظهار التفسير الميسر للآية الجارية من مصدره.</p></section>' +
 
       '<section class="qa-panel" aria-label="اختيار تلاوة المصحف المعلم">' +
       '<div class="qa-sel-head"><h3>اختر تلاوتك في أربع خطوات</h3>' +
@@ -543,6 +868,12 @@
       '</div>' +
 
       '<div class="qa-summary" id="mSummary" aria-live="polite"></div>' +
+      '<div class="qa-summary" id="mResumeWrap" style="margin-top:10px" hidden>' +
+      '<p id="mResumeText" style="margin:0;text-align:center"></p>' +
+      '<div class="qa-play-row" style="margin-top:8px">' +
+      '<button type="button" class="btn primary qa-big" id="mResume">متابعة من حيث توقفت</button>' +
+      '<button type="button" class="btn qa-big" id="mResumeClear">حذف حفظ المتابعة</button>' +
+      '</div></div>' +
       '<div class="qa-play-row">' +
       '<button type="button" class="btn primary qa-big" id="mPlay">▶ تشغيل التلاوة والتكرار</button>' +
       '<button type="button" class="btn qa-big" id="mLoad">اعرض الآيات أولاً</button>' +
@@ -551,6 +882,18 @@
       '<button type="button" class="btn qa-big" id="mRetry" hidden>إعادة محاولة تشغيل الصوت</button>' +
       '</div>' +
       '<p class="qa-status" id="mPlayStatus" aria-live="polite"></p>' +
+      '<div class="qa-play-row" style="margin-top:10px">' +
+      '<button type="button" class="btn qa-big" id="mTafsirToggle" aria-expanded="false" aria-controls="mTafsirBox">إظهار التفسير الميسر للآية الجارية</button>' +
+      '<button type="button" class="btn qa-big" id="mBookmarkAdd">حفظ علامة عند الآية الجارية</button>' +
+      '<button type="button" class="btn qa-big" id="mShare">مشاركة المصحف المعلم</button>' +
+      '</div>' +
+      '<p class="qa-status" id="mShareStatus" aria-live="polite"></p>' +
+      '<div id="mTafsirBox" style="' + QA_TAFSIR_BOX + '" hidden>' +
+      '<p id="mTafsirTitle" style="' + QA_CENTER_TITLE + '">التفسير الميسر</p>' +
+      '<p id="mTafsirText" style="margin:0;text-align:justify;text-align-last:right"></p>' +
+      '<p class="muted" style="margin:8px 0 0;text-align:center">المصدر: «التفسير الميسر» عبر ' +
+      '<a href="https://api.alquran.cloud" target="_blank" rel="noopener" dir="ltr">api.alquran.cloud</a> ' +
+      '(Islamic Network، طبعة ar.muyassar) — يُعرض كما ورد من المصدر دون تغيير.</p></div>' +
       '<div class="qa-extra">' +
       '<div class="field"><label for="mGap">الفاصل بين الآيات</label>' +
       '<select id="mGap"><option value="0">بلا فاصل</option><option value="1">ثانية</option>' +
@@ -562,6 +905,12 @@
       '<option value="1.5">سريعة 1.5</option></select></div></div>' +
       volumeBoxHTML('mAudio', 'المصحف المعلم') +
       '<audio id="mAudio" class="qa-audio" controls preload="none" aria-label="مشغّل صوت آيات المصحف المعلم"></audio>' +
+      '<div style="margin-top:14px">' +
+      '<p style="' + QA_CENTER_TITLE + '">العلامات المرجعية للآيات</p>' +
+      '<p class="qa-hint" id="mBookmarkEmpty" style="text-align:center;text-align-last:center">لا علامات محفوظة بعد — ' +
+      'شغّل التلاوة أو اضغط آية لاختيارها، ثم اضغط «حفظ علامة عند الآية الجارية».</p>' +
+      '<div id="mBookmarkList" style="display:grid;gap:8px"></div>' +
+      '<p class="qa-status" id="mBookmarkStatus" aria-live="polite"></p></div>' +
       '</section>' +
 
       '<p class="muted qa-note" id="mStatus" aria-live="polite">جرّب سورة الإخلاص أو الفاتحة أو الفلق أو الناس — ' +
@@ -716,6 +1065,31 @@
       }
     };
     $('mStop').onclick = function () { stopPlay('أُوقفت التلاوة.'); };
+
+    /* المتابعة والعلامات والتفسير والمشاركة */
+    renderResume();
+    renderBookmarks();
+    $('mResume').onclick = function () {
+      var p = readProgress();
+      if (!p) { renderResume(); return; }
+      applySettings(p);
+      loadThenPlay(function () { return findAyahIdx(p.ayahSurah, p.ayahN, p.idx); },
+        'استُؤنفت التلاوة من حيث توقفت: ' + plainName(p.surahName || '') + ' ﴿' + num(p.ayahN) +
+        '﴾ بصوت ' + reciterNameOf(p.reciter) + '.');
+    };
+    $('mResumeClear').onclick = function () {
+      lsRemove(PROGRESS_KEY); renderResume();
+      $('mPlayStatus').textContent = 'حُذف حفظ المتابعة من جهازك.';
+    };
+    $('mBookmarkAdd').onclick = addBookmark;
+    $('mTafsirToggle').onclick = function () {
+      tafsirOpen = !tafsirOpen;
+      this.setAttribute('aria-expanded', tafsirOpen ? 'true' : 'false');
+      this.textContent = tafsirOpen ? 'إخفاء التفسير الميسر' : 'إظهار التفسير الميسر للآية الجارية';
+      $('mTafsirBox').hidden = !tafsirOpen;
+      if (tafsirOpen) updateTafsir();
+    };
+    $('mShare').onclick = function () { shareSection('mushaf', $('mShareStatus')); };
     var audio = $('mAudio');
     audio.addEventListener('ended', function () {
       if (!play.playing || play.paused || !state) return;
@@ -753,6 +1127,8 @@
     stopAll: stopAll,
     /* للاختبار المنطقي */
     _reciters: RECITERS, _editions: EDITIONS, _radioSources: RADIO_SOURCES,
-    _surahs: SURAHS, _audioSources: audioSources
+    _surahs: SURAHS, _audioSources: audioSources, _shareSection: shareSection,
+    _keys: { teacher: TEACHER_KEY, progress: PROGRESS_KEY, bookmarks: BOOKMARKS_KEY },
+    _sleepTimer: sleepTimer, _readProgress: readProgress, _readBookmarks: readBookmarks
   };
 })();

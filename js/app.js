@@ -45,7 +45,8 @@
     var s = settings();
     var links = '<a href="#/">المسابقات</a>' +
       '<a class="qa-nav-link" href="#/radio">۞ إذاعة القرآن الكريم المصرية</a>' +
-      '<a class="qa-nav-link" href="#/mushaf">۞ المصحف المعلم</a>';
+      '<a class="qa-nav-link" href="#/mushaf">۞ المصحف المعلم</a>' +
+      '<a href="#/learn">شروح تعليمية</a>';
     if (u) links += '<a href="#/dashboard">لوحتي</a>';
     if (s.leaderboardVisible) links += '<a href="#/leaderboard">لوحة الصدارة</a>';
     links += '<a href="#/tools">أدوات مفيدة</a><a href="#/sources">المصادر</a><a href="#/verify">التحقق من شهادة</a><a href="#/about">عن المنصة</a>';
@@ -64,21 +65,29 @@
     });
   }
 
+  var NEW_COMP_NAMES = ['أسماء الله الحسنى شرحاً وتدريباً', 'الأذكار والأدعية المأثورة', 'معالم ومدن إسلامية'];
+  function isNewComp(c) { return c.isNew === true || NEW_COMP_NAMES.indexOf(c.name) !== -1; }
+  function normAr(t) {
+    return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().trim();
+  }
+
   /* ---------------- home ---------------- */
   var homeState = { q: '', cat: 'الكل' };
   function viewHome() {
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
     var html = '<section class="hero"><h2>نور الإيمان والمعرفة</h2>' +
-      '<p>إحدى وثلاثون مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
+      '<p>أربع وثلاثون مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
       'الحديث والسيرة والفقه والتجويد، ولغات الكبار في روائع العربية والإنجليزية، ' +
       'وقواعد اللغة الإنجليزية وقواعد اللغة العربية شرحاً مبسطاً وأمثلة قبل التدريب، ' +
       'والتاريخ والحضارة الإسلامية وجغرافيا العالم، والعلوم والتقنية والذكاء الاصطناعي والصحة والغذاء، ' +
-      'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال. ' +
+      'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال، وجديدنا أسماء الله الحسنى شرحاً وتدريباً والأذكار والأدعية المأثورة ومعالم ومدن إسلامية. ' +
       'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز. ' +
       'وفي المنصة أيضاً <a href="#/radio">إذاعة القرآن الكريم المصرية</a> ببثها المباشر من القاهرة، ' +
       'و<a href="#/mushaf">المصحف المعلم</a> بسبعة وعشرين قارئاً وتكرار الآيات والتسميع، ' +
-      'وفي <a href="#/tools">الأدوات المفيدة</a> حاسبة نجاح ومؤقّت مذاكرة وخطة مراجعة وزكاة وتحويل تاريخ وتسبيح ومواقيت صلاة.</p>' +
+      'وفي <a href="#/learn">الشروح التعليمية</a> مقالات موجزة موثوقة، وفي <a href="#/tools">الأدوات المفيدة</a> أذكار الصباح والمساء واتجاه القبلة وحاسبة نجاح ومؤقّت مذاكرة وخطة مراجعة وزكاة وتحويل تاريخ وتسبيح ومواقيت صلاة وحاسبة عمر ومحوّل وحدات وآلة حاسبة علمية.</p>' +
       '<div class="stats-strip">' +
       '<div class="stat-chip"><b>' + num(visible.length) + '</b>مسابقة</div>' +
       '<div class="stat-chip"><b>' + num(catalog.totalQuestions) + '</b>سؤال</div>' +
@@ -101,7 +110,11 @@
       '<p>اختر الشيخ من ٢٧ قارئاً في ٣٠ تلاوة، ثم السورة والآيات وعدد مرات التكرار، واستمع وردّد مع إبراز الآية الجارية، ' +
       'ثم أخفِ النص وسمّع من حفظك. لكل آية مصدرا صوت يتبدل بينهما تلقائياً عند الفشل.</p>' +
       '<span class="qa-entry-cta">▶ ابدأ التلاوة والتكرار</span></a>' +
-      '</div><div id="compGrid"></div>';
+      '</div>' +
+      '<section class="learn-entry"><h3>۞ شروح تعليمية</h3>' +
+      '<p>مقالات قصيرة موثوقة بمصادرها: فضل القرآن وآداب التلاوة، وطريقة عملية لحفظ القرآن، وأركان الإسلام والإيمان، وفضل الذكر، وآداب طلب العلم، وسيرة مختصرة للنبي ﷺ، مع بحث فوري وروابط للمسابقات والإذاعة والمصحف المعلم.</p>' +
+      '<a class="btn primary" href="#/learn">اقرأ الشروح التعليمية</a></section>' +
+      '<div id="compGrid"></div>';
     app.innerHTML = html;
     function compCard(c) {
       return '<article class="card" style="--comp-color:' + esc(c.color) + '">' +
@@ -109,6 +122,7 @@
         '<div class="icon" aria-hidden="true">' + esc(c.icon) + '</div>' +
         '<h3>' + esc(c.name) + '</h3>' +
         '<div class="meta"><span class="badge">' + esc(c.category) + '</span>' +
+        (isNewComp(c) ? ' <span class="badge badge-new">جديد</span>' : '') +
         (c.hasLessons ? ' <span class="badge badge-lessons">شرح + تدريب · ' + num(c.lessonsCount || 0) + ' درساً</span>' : '') + '</div>' +
         '<div class="meta">' + num(c.questions) + ' سؤال · ' + num(c.levelsCount) + ' مستوى</div>' +
         '<div class="grow"></div>' +
@@ -126,7 +140,7 @@
     function drawGrid() {
       var list = visible.filter(function (c) {
         return (homeState.cat === 'الكل' || c.category === homeState.cat) &&
-          (!homeState.q || c.name.indexOf(homeState.q) !== -1);
+          (!homeState.q || normAr(c.name + ' ' + c.category).indexOf(normAr(homeState.q)) !== -1);
       });
       if (!list.length) {
         document.getElementById('compGrid').innerHTML =
@@ -728,7 +742,7 @@
       '-' + ('0' + today.getDate()).slice(-2);
     var pass = settings().passMark;
     app.innerHTML = '<h2>أدوات مفيدة</h2>' +
-      '<p class="muted center">إذاعة القرآن الكريم المصرية والمصحف المعلم في المقدمة، وسبع أدوات تعمل مباشرة في متصفحك بلا خادم وبلا حساب: للدراسة والمراجعة والعبادة والحساب اليومي.</p>' +
+      '<p class="muted center">إذاعة القرآن الكريم المصرية والمصحف المعلم في المقدمة، ثم أدوات إسلامية ودراسية وعلمية تعمل مباشرة في متصفحك بلا خادم وبلا حساب.</p>' +
       '<div class="tools-grid">' +
 
       /* مدخلا إذاعة القرآن الكريم المصرية والمصحف المعلم قبل بقية الأدوات */
@@ -738,7 +752,10 @@
       '<section class="tool-card"><h3>۞ المصحف المعلم</h3>' +
       '<p class="muted">٢٧ قارئاً في ٣٠ تلاوة، اختيار السورة والآيات والتكرار والتسميع، ومصدران لصوت كل آية.</p>' +
       '<a class="btn primary" href="#/mushaf">▶ ابدأ التلاوة والتكرار</a></section>' +
+      '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
+      (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
 
+      '<h3 class="tools-group-title">أدوات دراسية</h3>' +
       /* 1 — نسبة النجاح والتقدير */
       '<section class="tool-card"><h3>۞ حاسبة نسبة النجاح والتقدير</h3>' +
       '<p class="muted">احسب نسبتك وتقديرك، وكم إجابة صحيحة تحتاج لاجتياز حد النجاح.</p>' +
@@ -845,8 +862,8 @@
       '<option value="2">الحنفي</option></select></div></div>' +
       '<button type="button" class="btn primary" id="prayerBtn">احسب المواقيت</button>' +
       '<div class="tool-out" id="prayerOut" aria-live="polite"></div></section>' +
-
       '</div>';
+    if (window.NourLearn && window.NourLearn.wireTools) window.NourLearn.wireTools(app);
     wireTools();
   }
 
@@ -1082,6 +1099,13 @@
     else if (parts[0] === 'dashboard') viewDashboard();
     else if (parts[0] === 'leaderboard') viewLeaderboard();
     else if (parts[0] === 'tools') viewTools();
+    else if (parts[0] === 'learn') {
+      if (window.NourLearn && parts[1] && window.NourLearn.articleHTML) {
+        app.innerHTML = window.NourLearn.articleHTML(parts[1]);
+        if (window.NourLearn.wireArticles) window.NourLearn.wireArticles(app);
+      } else if (window.NourLearn && window.NourLearn.renderLearn) window.NourLearn.renderLearn(app);
+      else app.innerHTML = '<p class="error">الشروح التعليمية غير متاحة حالياً.</p>';
+    }
     else if (parts[0] === 'radio') window.QuranAudio.viewRadio(app);
     else if (parts[0] === 'mushaf') window.QuranAudio.viewMushaf(app);
     else if (parts[0] === 'sources') viewSources();

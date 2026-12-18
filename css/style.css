@@ -1444,3 +1444,49 @@ nav.main a.qa-nav-link:hover { background: linear-gradient(180deg, #fff8e1, #e8c
 @media print {
   .qa-entry-grid, .qa-crosslinks, .vol-box, .qa-audio, .qa-play-row { display: none !important; }
 }
+
+/* ===== تطوير 2026-12-18: شارة جديد، مدخل الشروح، عناوين مجموعات الأدوات ===== */
+.badge-new { background: #b3261e; color: #fff; font-weight: 700; }
+.learn-entry {
+  margin: 22px 0 6px; padding: 22px; text-align: center;
+  background: linear-gradient(180deg, #fffdf4, var(--gold-pale, #f7ecd2));
+  border: 3px double var(--gold-bright, #c9a227); border-radius: var(--radius, 16px);
+  box-shadow: 0 8px 22px rgba(8,61,40,.18);
+}
+.learn-entry h3 { margin: 0 0 8px; color: var(--emerald-deep, #083d28); font-size: 1.45rem; }
+.learn-entry p { margin: 0 auto 14px; max-width: 760px; line-height: 1.9; text-align: justify; }
+.learn-entry .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+.tools-group-title {
+  grid-column: 1 / -1; text-align: center; margin: 18px 0 2px;
+  color: var(--emerald-deep, #083d28); font-size: 1.35rem;
+  border-bottom: 3px double var(--gold-bright, #c9a227); padding-bottom: 8px;
+}
+.card .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+@media print { .learn-entry { display: none !important; } }
+
+/* ===== شروح تعليمية وأدوات جديدة (lt-) ===== */
+.tools-grid > .tools-grid { grid-column: 1 / -1; }
+.lt-wrap { max-width: 980px; margin: 0 auto; }
+.lt-count { text-align: center; color: var(--muted, #5a6b60); }
+.lt-card { text-align: right; }
+.lt-summary { line-height: 1.9; text-align: justify; }
+.lt-article { max-width: 860px; margin: 0 auto; }
+.lt-article-body { line-height: 2; text-align: justify; font-size: 1.08rem; }
+.lt-article-body h3, .lt-article-body h4 { color: var(--emerald-deep, #083d28); text-align: center; }
+.lt-sources { border-top: 3px double var(--gold-bright, #c9a227); margin-top: 18px; padding-top: 10px; line-height: 1.9; }
+.lt-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.lt-links .btn { min-height: 48px; display: inline-flex; align-items: center; }
+.lt-field label { text-align: center; }
+.lt-adhkar-item { border: 2px solid var(--gold-pale, #e8d9ae); border-radius: 14px; padding: 14px; margin: 12px 0; background: #fffdf4; }
+.lt-adhkar-text { line-height: 2.1; text-align: justify; font-size: 1.12rem; }
+.lt-adhkar-src { color: var(--muted, #5a6b60); font-size: .92rem; line-height: 1.8; }
+.lt-count-btn { min-width: 120px; min-height: 56px; font-size: 1.15rem; font-weight: 700; }
+.lt-done { opacity: .72; border-color: var(--emerald-deep, #083d28); }
+.lt-dial { position: relative; width: 180px; height: 180px; margin: 14px auto; border: 4px double var(--gold-bright, #c9a227); border-radius: 50%; background: radial-gradient(circle, #fffdf4 55%, var(--gold-pale, #f7ecd2)); }
+.lt-dial-arrow { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; font-size: 2rem; color: #b3261e; transition: transform .4s ease; }
+.lt-dial-north { position: absolute; top: 6px; right: 50%; transform: translateX(50%); font-weight: 700; color: var(--emerald-deep, #083d28); }
+.lt-calc-display { width: 100%; min-height: 56px; font-size: 1.4rem; text-align: left; direction: ltr; padding: 10px 14px; border: 2px solid var(--gold-bright, #c9a227); border-radius: 12px; background: #fffdf4; }
+.lt-calc-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; direction: ltr; }
+.lt-calc-key { min-height: 52px; font-size: 1.1rem; border-radius: 12px; border: 2px solid var(--gold-pale, #e8d9ae); background: #fff; cursor: pointer; }
+.lt-calc-key:hover { background: var(--gold-pale, #f7ecd2); }
+.lt-note { color: var(--muted, #5a6b60); line-height: 1.85; text-align: justify; }
