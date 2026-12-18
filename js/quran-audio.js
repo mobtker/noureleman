@@ -9,7 +9,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function num(n) { return Number(n).toLocaleString('ar-EG'); }
+  /* أرقام لاتينية بفواصل آلاف , (نصاً فقط؛ العزل عبر .num-ltr/bdi) */
+  function num(n) {
+    if (typeof window !== 'undefined' && window.NourNum) return window.NourNum.fmt(n);
+    return Number(n).toLocaleString('en-US');
+  }
   function $(id) { return document.getElementById(id); }
 
   /* ---------- روابط البث (كما في منهجية التفوق + بديل منصتي قفادة ومدينة نصر) ---------- */
@@ -119,7 +123,7 @@
       '<button type="button" data-vol-down aria-label="خفض صوت ' + label + '">− خفض</button>' +
       '<input type="range" data-vol-range min="0" max="100" step="5" value="100" aria-label="شريط مستوى صوت ' + label + '">' +
       '<button type="button" data-vol-up aria-label="رفع صوت ' + label + '">+ رفع</button>' +
-      '<span class="vol-pct" data-vol-pct>١٠٠٪</span>' +
+      '<span class="vol-pct" data-vol-pct>100%</span>' +
       '<button type="button" class="vol-mute" data-vol-mute aria-pressed="false" aria-label="كتم صوت ' + label + ' أو إلغاء الكتم">كتم الصوت</button>' +
       '<p class="vol-note">يُحفظ مستوى الصوت على جهازك. إن لم تسمع شيئاً: ارفع مستوى الصوت هنا، وتأكد أن هاتفك ليس في وضع الصامت وأن صوت الجهاز نفسه مرتفع.</p></div>';
   }
@@ -136,7 +140,7 @@
     function render() {
       audio.volume = level; audio.muted = muted;
       range.value = Math.round(level * 100);
-      pct.textContent = (muted ? 'مكتوم · ' : '') + num(Math.round(level * 100)) + '٪';
+      pct.textContent = (muted ? 'مكتوم · ' : '') + num(Math.round(level * 100)) + '%';
       muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
       muteBtn.textContent = muted ? 'إلغاء الكتم' : 'كتم الصوت';
     }
@@ -165,7 +169,8 @@
   function lsSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ } }
   function lsRemove(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
   function arDigits(s) {
-    return String(s).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)); });
+    /* الأرقام لاتينية كما هي (وقت mm:ss) معزولة بصرياً بـ.num-ltr عند العرض */
+    return String(s);
   }
   /* تنسيق مضمّن محدود فقط (لا كلاسات CSS جديدة): مسميات موسطة بلون ذهبي مميز وصفوف مدمجة */
   var QA_CENTER_LABEL = 'display:block;text-align:center;color:var(--gold);font-weight:bold;margin-bottom:4px';

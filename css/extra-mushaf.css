@@ -1,0 +1,299 @@
+/* ============================================================
+   extra-mushaf.css — «مصحف المدينة المنورة» (.nm-) و«تسميع القرآن
+   — مصحف مكة» (.nt-) لمنصة «نور الإيمان والمعرفة».
+   مساحة عمل سادة واضحة بلا زخارف (قاعدة صلاح للمصحف): خلفيات
+   سادة، إطار بسيط للصفحات، خط كبير، أزرار ≥44px، تجاوب
+   هاتف/حاسوب بلا تمرير أفقي. تعتمد متغيرات style.css إن وُجدت
+   مع بدائل ثابتة حتى تعمل وحدها.
+   ============================================================ */
+
+.nm-wrap, .nt-wrap {
+  --xm-ink: var(--text, #21302B);
+  --xm-muted: var(--muted, #56645D);
+  --xm-primary: var(--primary, #0B4335);
+  --xm-gold: var(--gold-dark, #8A5A17);
+  --xm-border: var(--border, #DDD6C4);
+  --xm-sand: var(--sand, #F4F1E7);
+  --xm-green-light: var(--green-light, #E4EFE8);
+  --xm-danger: var(--danger, #A12C33);
+  --xm-verse-font: var(--font-verse, 'Noto Naskh Arabic', 'ae-almateen', 'Traditional Arabic', serif);
+  direction: rtl;
+  text-align: right;
+  color: var(--xm-ink);
+  background: #F7F7F2;
+  border: 1px solid var(--xm-border);
+  border-radius: 12px;
+  padding: 18px 16px 14px;
+  margin-top: 8px;
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+.nm-wrap *, .nt-wrap * { box-sizing: border-box; max-width: 100%; }
+
+/* ---------- الترويسة والمقدمة ---------- */
+.nm-head, .nt-head { text-align: center; margin-bottom: 14px; }
+.nm-title, .nt-title {
+  margin: 0 0 6px; text-align: center; color: var(--xm-primary);
+  font-size: clamp(26px, 5vw, 36px); line-height: 1.4;
+}
+.nm-intro, .nt-intro {
+  max-width: 800px; margin: 0 auto; color: #333; line-height: 1.9;
+  text-align: justify; text-align-last: center; font-size: 17px;
+}
+
+/* ---------- أدوات الاختيار ---------- */
+.nm-controls, .nt-controls {
+  display: grid; gap: 12px; align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  background: #FFFFFF; border: 1px solid var(--xm-border);
+  border-radius: 12px; padding: 16px; margin-top: 14px;
+}
+.nm-field label, .nt-field label {
+  display: block; text-align: center; color: var(--xm-gold);
+  font-weight: bold; margin-bottom: 6px; font-size: 16px;
+}
+.nm-field select, .nm-field input,
+.nt-field select, .nt-field input {
+  width: 100%; min-height: 52px; padding: 8px 12px;
+  font: inherit; font-size: 18px; text-align: center;
+  background: #FFFFFF; color: #222222;
+  border: 1.5px solid #B9B9AA; border-radius: 8px;
+}
+.nm-field select:focus, .nm-field input:focus,
+.nt-field select:focus, .nt-field input:focus {
+  border-color: var(--xm-primary); outline: 3px solid var(--xm-green-light);
+}
+.nm-field-search input, .nt-field-search input { text-align: right; }
+
+/* ---------- الأزرار (≥44px دائماً) ---------- */
+.nm-btn, .nt-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  text-align: center; min-height: 52px; padding: 8px 20px;
+  font: inherit; font-size: 17px; font-weight: bold; line-height: 1.5;
+  color: var(--xm-primary); background: var(--xm-green-light);
+  border: 1.5px solid var(--xm-primary); border-radius: 10px;
+  cursor: pointer; touch-action: manipulation; white-space: normal;
+}
+.nm-btn:hover, .nt-btn:hover { filter: brightness(1.04); }
+.nm-btn:focus-visible, .nt-btn:focus-visible {
+  outline: 3px solid var(--xm-gold); outline-offset: 2px;
+}
+.nm-btn:disabled, .nt-btn:disabled { opacity: .45; cursor: not-allowed; }
+.nm-btn-primary, .nt-btn-primary {
+  background: var(--xm-primary); color: #FFF8E1; font-size: 19px;
+}
+.nm-btn-small, .nt-btn-small { min-height: 48px; padding: 6px 14px; font-size: 16px; }
+.nt-btn-ok { background: #E4EFE8; }
+.nt-btn-bad { background: #FBEAEA; border-color: var(--xm-danger); color: var(--xm-danger); }
+.nt-btn-ok[aria-pressed="true"] { background: var(--xm-primary); color: #FFF8E1; }
+.nt-btn-bad[aria-pressed="true"] { background: var(--xm-danger); color: #FFFFFF; }
+.nt-btn-danger { background: #FFFFFF; border-color: var(--xm-danger); color: var(--xm-danger); }
+
+/* ---------- شريط الأدوات ---------- */
+.nm-toolbar, .nt-toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  justify-content: center; margin-top: 14px;
+  background: #FFFFFF; border: 1px solid var(--xm-border);
+  border-radius: 12px; padding: 12px;
+}
+.nm-toolbar .nm-btn, .nt-toolbar .nt-btn { flex: 1 1 160px; }
+.nm-goto {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  justify-content: center; flex: 2 1 300px;
+}
+.nm-goto label { font-weight: bold; color: var(--xm-gold); }
+.nm-goto input {
+  width: 110px; min-height: 52px; padding: 8px 10px; text-align: center;
+  font: inherit; font-size: 18px; background: #FFFFFF; color: #222222;
+  border: 1.5px solid #B9B9AA; border-radius: 8px;
+}
+.nm-goto input:focus { border-color: var(--xm-primary); outline: 3px solid var(--xm-green-light); }
+.nm-goto .nm-btn { flex: 0 1 140px; }
+.nm-fontbox, .nt-fontbox {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  justify-content: center; flex: 2 1 320px;
+}
+.nm-fontbox .nm-btn, .nt-fontbox .nt-btn { flex: 1 1 140px; }
+.nm-font-label, .nt-font-label {
+  font-weight: bold; color: var(--xm-primary); white-space: nowrap;
+}
+.nm-words-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 52px; padding: 8px 14px; cursor: pointer;
+  font-weight: bold; color: var(--xm-primary);
+  background: #FFFFFF; border: 1.5px solid #B9B9AA; border-radius: 10px;
+}
+.nm-words-toggle input { width: 24px; height: 24px; accent-color: var(--xm-primary); }
+
+/* ---------- الحالة والمصدر ---------- */
+.nm-status, .nt-status {
+  min-height: 32px; margin: 12px 0 0; text-align: center;
+  color: var(--xm-primary); font-weight: bold; line-height: 1.8;
+  text-align-last: center;
+}
+.nm-source, .nt-source {
+  margin: 16px 0 4px; color: var(--xm-muted); font-size: 15px;
+  line-height: 1.9; text-align: justify; text-align-last: right;
+}
+.nm-num, .nt-num { unicode-bidi: isolate; }
+
+/* ============================================================
+   مصحف المدينة: الصفحة المؤطرة والتفسير
+   ============================================================ */
+.nm-page-host { margin-top: 14px; outline: none; }
+.nm-page-host:focus-visible { outline: 3px solid var(--xm-gold); outline-offset: 4px; border-radius: 12px; }
+.nm-page {
+  background: #FFFDF4;
+  border: 2px solid var(--xm-gold);
+  outline: 1px solid var(--xm-border); outline-offset: 5px;
+  border-radius: 6px;
+  padding: clamp(16px, 4vw, 36px) clamp(14px, 5vw, 44px);
+  margin: 6px;
+}
+.nm-page-head {
+  display: flex; flex-wrap: wrap; gap: 8px 18px;
+  align-items: center; justify-content: space-between;
+  padding-bottom: 10px; margin-bottom: 14px;
+  border-bottom: 1.5px solid var(--xm-border);
+  color: var(--xm-primary); font-weight: bold; font-size: 17px;
+}
+.nm-page-text {
+  font-family: var(--xm-verse-font);
+  font-size: var(--nm-font, 34px);
+  line-height: 2.25;
+  text-align: justify; text-align-last: right;
+  color: #1A1A14;
+  overflow-wrap: break-word;
+}
+.nm-surah-band {
+  display: block; text-align: center; text-align-last: center;
+  margin: 14px auto; padding: 8px 16px; max-width: 520px;
+  background: var(--xm-green-light); color: var(--xm-primary);
+  border: 1.5px solid var(--xm-primary); border-radius: 10px;
+  font-family: var(--xm-verse-font); font-weight: bold;
+  font-size: calc(var(--nm-font, 34px) * .82); line-height: 1.7;
+}
+.nm-ayah-hl { background: #FFF3C4; border-radius: 6px; padding: 0 2px; }
+.nm-ayah-end {
+  color: var(--xm-gold); font-size: .78em; white-space: nowrap;
+  unicode-bidi: isolate;
+}
+.nm-page-foot {
+  margin-top: 16px; padding-top: 10px; text-align: center;
+  border-top: 1.5px solid var(--xm-border);
+  color: var(--xm-muted); font-weight: bold; font-size: 16px;
+}
+
+/* التفسير الميسر أسفل الصفحة */
+.nm-tafsir {
+  background: #FFFFFF; border: 1px solid var(--xm-border);
+  border-radius: 12px; padding: 16px; margin-top: 16px;
+}
+.nm-tafsir-title {
+  margin: 0 0 12px; text-align: center; color: var(--xm-primary);
+  font-size: clamp(20px, 3.5vw, 25px);
+}
+.nm-tafsir-item {
+  padding: 10px 14px; margin: 0 0 10px;
+  background: #FBFBF7; border: 1px solid var(--xm-border); border-radius: 10px;
+}
+.nm-tafsir-hl { background: #FFF8E1; border-color: var(--xm-gold); }
+.nm-tafsir-ref {
+  display: inline-block; font-weight: bold; color: var(--xm-gold);
+  margin-bottom: 4px; font-size: 16px;
+}
+.nm-tafsir-item p {
+  margin: 0; line-height: 1.95; font-size: 18px;
+  text-align: justify; text-align-last: right;
+}
+
+/* معاني الكلمات (إنجليزية اختياراً) */
+.nm-words { margin-top: 18px; border-top: 1.5px solid var(--xm-border); padding-top: 14px; }
+.nm-words-title { margin: 0 0 12px; text-align: center; color: var(--xm-primary); font-size: 20px; }
+.nm-words-loading { text-align: center; color: var(--xm-muted); font-weight: bold; }
+.nm-words-ayah { margin: 0 0 14px; }
+.nm-words-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.nm-word-chip {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 12px; background: #FBFBF7;
+  border: 1px solid var(--xm-border); border-radius: 10px; min-height: 44px;
+}
+.nm-word-ar {
+  font-family: var(--xm-verse-font); font-size: 22px; line-height: 1.6; color: #1A1A14;
+}
+.nm-word-mean {
+  direction: ltr; text-align: center; font-size: 14px;
+  color: var(--xm-muted); line-height: 1.5; unicode-bidi: isolate;
+}
+
+/* ============================================================
+   التسميع: الملخص وبطاقات الآيات والتقدم
+   ============================================================ */
+.nt-summary {
+  margin-top: 12px; padding: 12px 16px; text-align: center;
+  background: var(--xm-green-light); border: 1px solid var(--xm-border);
+  border-radius: 10px; color: var(--xm-primary); font-weight: bold;
+  line-height: 1.9; text-align-last: center;
+}
+.nt-summary:empty { display: none; }
+.nt-stage { margin-top: 14px; display: grid; gap: 14px; }
+.nt-ayah {
+  background: #FFFFFF; border: 1.5px solid var(--xm-border);
+  border-radius: 12px; padding: 16px;
+}
+.nt-ayah-current { border-color: var(--xm-primary); box-shadow: 0 0 0 2px var(--xm-green-light); }
+.nt-ayah-playing { background: #EAF4EC; border-color: var(--xm-primary); }
+.nt-ayah-head {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  padding-bottom: 8px; margin-bottom: 8px;
+  border-bottom: 1px solid var(--xm-border);
+}
+.nt-ayah-ref { font-weight: bold; color: var(--xm-primary); font-size: 18px; }
+.nt-ayah-count { color: var(--xm-muted); font-size: 15px; margin-inline-start: auto; }
+.nt-mark {
+  font-weight: bold; font-size: 15px; padding: 3px 12px; border-radius: 999px;
+}
+.nt-mark-ok { background: var(--xm-green-light); color: var(--xm-primary); }
+.nt-mark-bad { background: #FBEAEA; color: var(--xm-danger); }
+.nt-ayah-text {
+  font-family: var(--xm-verse-font);
+  font-size: var(--nt-font, 34px);
+  line-height: 2.25; margin: 6px 0 12px;
+  text-align: justify; text-align-last: right; color: #1A1A14;
+  overflow-wrap: break-word;
+}
+.nt-word { visibility: hidden; border-radius: 6px; }
+.nt-word-shown { visibility: visible; }
+.nt-ayah-end {
+  color: var(--xm-gold); font-size: .78em; white-space: nowrap;
+  unicode-bidi: isolate;
+}
+.nt-ayah-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-ayah-btns .nt-btn { flex: 1 1 150px; }
+.nt-progress-box {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  justify-content: space-between; margin-top: 16px;
+  background: #FFFFFF; border: 1px solid var(--xm-border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.nt-progress-text {
+  margin: 0; flex: 1 1 280px; line-height: 1.9; font-size: 17px;
+  text-align: justify; text-align-last: right;
+}
+
+/* ---------- الهاتف ---------- */
+@media (max-width: 640px) {
+  .nm-wrap, .nt-wrap { padding-inline: 10px; }
+  .nm-controls, .nt-controls { padding: 12px 10px; }
+  .nm-page { padding: 16px 12px; margin: 4px 2px; }
+  .nm-page-text { line-height: 2.15; }
+  .nt-ayah { padding: 12px 10px; }
+  .nt-ayah-text { line-height: 2.15; }
+  .nm-toolbar .nm-btn, .nt-toolbar .nt-btn { flex-basis: 140px; }
+  .nt-ayah-btns .nt-btn { flex-basis: 132px; }
+  .nm-goto, .nm-fontbox, .nt-fontbox { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-wrap *, .nt-wrap * { animation: none; transition: none; scroll-behavior: auto; }
+}

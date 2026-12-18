@@ -96,7 +96,9 @@
       storage: storage,
       hostname: root.location ? root.location.hostname : '',
       display: function (v) {
-        var text = (v === null) ? '—' : Number(v).toLocaleString('ar-EG');
+        /* رقم لاتيني بفواصل آلاف , نصاً فقط (العزل عبر .num-ltr/bdi) */
+        var text = (v === null) ? '—'
+          : (root.NourNum ? root.NourNum.fmt(v) : Number(v).toLocaleString('en-US'));
         Array.prototype.forEach.call(els, function (el) { el.textContent = text; });
       }
     }).run();

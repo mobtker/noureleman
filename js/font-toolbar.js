@@ -51,7 +51,10 @@
     var plus = document.getElementById('fontPlus');
     var minus = document.getElementById('fontMinus');
     function refresh() {
-      val.textContent = Math.round(scale * 100).toLocaleString('ar-EG') + '٪';
+      /* نسبة لاتينية نصاً فقط (العزل عبر .num-ltr/bdi) */
+      val.textContent = (window.NourNum
+        ? window.NourNum.percent(Math.round(scale * 100))
+        : Math.round(scale * 100).toLocaleString('en-US') + '%');
       plus.disabled = scale >= Core.FONT_SCALE_MAX;
       minus.disabled = scale <= Core.FONT_SCALE_MIN;
     }

@@ -47,7 +47,11 @@
       .replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
       .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().trim();
   }
-  function num(n) { return Number(n || 0).toLocaleString('en-US'); }
+  /* أرقام لاتينية بفواصل آلاف , (نصاً فقط؛ العزل عبر .num-ltr/bdi) */
+  function num(n) {
+    if (root.NourNum) return root.NourNum.fmt(n || 0);
+    return Number(n || 0).toLocaleString('en-US');
+  }
   function centuryOf(b) { return b.death ? Math.ceil(b.death / 100) : null; }
   function centuryLabel(c) {
     var names = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس',

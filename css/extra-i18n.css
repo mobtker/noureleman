@@ -1,0 +1,168 @@
+/* extra-i18n.css — أنماط قسم «ترجمات القرآن الكريم» ومبدّل اللغة واتجاهات
+   LTR/RTL في منصة «نور الإيمان والمعرفة». تعتمد متغيرات css/style.css
+   (زمردي وذهبي وعاجي) مع بدائل احتياطية، ولا تعدّل أي قاعدة قائمة.
+   كل عنصر تحكم بارتفاع لا يقل عن 44px. */
+
+/* ---------- مبدّل اللغة ---------- */
+.nour-lang-switcher {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; line-height: 1.6;
+}
+.nour-lang-switcher > span { font-weight: bold; white-space: nowrap; }
+.nour-lang-select {
+  min-height: 44px; min-width: 44px;
+  font: inherit; line-height: 1.6;
+  color: var(--emerald-deep, #083d28);
+  background: var(--card, #fffdf6);
+  border: 1.5px solid var(--gold, #b8860b);
+  border-radius: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.nour-lang-select:focus-visible,
+.nour-tr select:focus-visible,
+.nour-tr button:focus-visible {
+  outline: 3px solid var(--gold-bright, #d4af37);
+  outline-offset: 2px;
+}
+/* داخل الترويسة الزمردية يبقى المبدّل مقروءاً */
+header.site .nour-lang-switcher { color: #fff8e1; }
+header.site .nour-lang-select {
+  background: rgba(255, 255, 255, .13);
+  color: #fff8e1;
+  border-color: rgba(212, 175, 55, .75);
+}
+header.site .nour-lang-select option { color: var(--ink, #14302a); background: #fffdf6; }
+
+/* ---------- قسم ترجمات القرآن ---------- */
+.nour-tr {
+  position: relative;
+  background: var(--card, #fffdf6);
+  border: 2px solid var(--line, #d9c99a);
+  border-radius: var(--radius, 18px);
+  box-shadow: var(--shadow, 0 3px 14px rgba(20, 48, 42, .12));
+  padding: clamp(18px, 3vw, 30px);
+  margin: 22px auto;
+  max-width: 1100px;
+  color: var(--ink, #14302a);
+}
+.nour-tr-title {
+  text-align: center;
+  color: var(--emerald-deep, #083d28);
+  margin: 0 0 6px;
+}
+.nour-tr-intro {
+  text-align: center;
+  color: var(--ink-soft, #3c5a50);
+  margin: 0 auto 12px;
+  max-width: 44em;
+}
+.nour-tr-note {
+  text-align: center;
+  font-weight: bold;
+  color: var(--emerald-deep, #083d28);
+  background: var(--gold-pale, #f3e5c3);
+  border: 1.5px solid var(--gold, #b8860b);
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 0 auto 18px;
+  max-width: 44em;
+}
+.nour-tr-controls {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: end; justify-content: center;
+  margin-bottom: 8px;
+}
+.nour-tr-field {
+  display: flex; flex-direction: column; gap: 4px;
+  flex: 1 1 130px; min-width: 0;
+}
+.nour-tr-field-wide { flex: 2 1 240px; }
+.nour-tr-field > span {
+  font-weight: bold; text-align: center;
+  color: var(--emerald, #0e5a3c);
+}
+.nour-tr select {
+  min-height: 48px; width: 100%; max-width: 100%;
+  font: inherit; line-height: 1.6;
+  color: var(--ink, #14302a);
+  background: #fff;
+  border: 1.5px solid var(--gold, #b8860b);
+  border-radius: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.nour-tr .btn { min-height: 48px; flex: 0 1 auto; }
+.nour-tr-meta {
+  text-align: center;
+  color: var(--ink-soft, #3c5a50);
+  margin: 10px 0 4px;
+  min-height: 1.8em;
+}
+.nour-tr-results { display: grid; gap: 14px; margin-top: 10px; }
+.nour-tr-ayah {
+  background: #fff;
+  border: 1.5px solid var(--line, #d9c99a);
+  border-inline-start: 5px solid var(--emerald-mid, #177a52);
+  border-radius: 14px;
+  padding: 14px clamp(14px, 3vw, 24px);
+}
+.nour-tr-ref {
+  margin: 0 0 6px;
+  font-weight: bold;
+  color: var(--gold, #b8860b);
+  text-align: start;
+}
+.nour-tr-arabic {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3.4vw, 30px);
+  line-height: 2.1;
+  text-align: justify;
+  color: var(--ink, #14302a);
+}
+.nour-tr-text {
+  margin: 0;
+  font-size: clamp(16.5px, 2vw, 19px);
+  line-height: 1.9;
+  text-align: justify;
+  color: var(--ink-soft, #3c5a50);
+  border-top: 1px dashed var(--line, #d9c99a);
+  padding-top: 10px;
+  overflow-wrap: break-word;
+}
+.nour-tr-text[dir="ltr"] { text-align: left; }
+.nour-tr-text[dir="rtl"] { text-align: right; }
+.nour-tr-loading, .nour-tr-error {
+  text-align: center;
+  color: var(--ink-soft, #3c5a50);
+  margin: 18px 0;
+}
+.nour-tr-error { color: var(--danger, #b3261e); font-weight: bold; }
+.nour-tr-retry { display: block; margin: 0 auto 8px; min-height: 44px; }
+
+/* أرقام ومراجع معزولة الاتجاه داخل النص العربي */
+.nour-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- اتجاه الواجهة LTR عند اختيار لغة لاتينية ---------- */
+/* القسم نفسه يبقى RTL داخلياً (عربي + ترجمة باتجاهها) مهما كانت لغة الواجهة */
+html[dir="ltr"] body { text-align: left; }
+html[dir="ltr"] .nour-tr { direction: rtl; }
+html[dir="ltr"] .nour-lang-switcher { direction: ltr; }
+html[dir="rtl"] .nour-lang-switcher { direction: rtl; }
+/* محاذاة النصوص الموسومة تتبع اتجاه الواجهة، والعناوين الموسّطة تبقى موسّطة */
+html[dir="ltr"] [data-i18n] { unicode-bidi: plaintext; }
+html[dir="rtl"] [data-i18n] { unicode-bidi: plaintext; }
+
+@media (max-width: 560px) {
+  .nour-tr-controls { align-items: stretch; }
+  .nour-tr-field, .nour-tr-field-wide { flex: 1 1 100%; }
+  .nour-tr .btn { flex: 1 1 100%; width: 100%; }
+  .nour-lang-switcher { flex-wrap: wrap; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nour-tr *, .nour-lang-switcher * { transition: none !important; }
+}

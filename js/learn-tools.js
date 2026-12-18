@@ -52,11 +52,18 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function num(n) { return Number(n).toLocaleString('ar-EG'); }
+  /* أرقام لاتينية بفواصل آلاف , وفاصلة عشرية . (نصاً فقط؛ العزل البصري
+     عبر .num-ltr/bdi في css/extra-tools.css وNourNum.wrap عند الإدراج) */
+  function num(n) {
+    if (root.NourNum) return root.NourNum.fmt(n);
+    return Number(n).toLocaleString('en-US');
+  }
   function numDec(n, digits) {
-    return Number(n).toLocaleString('ar-EG', {
+    var d = digits == null ? 2 : digits;
+    if (root.NourNum) return root.NourNum.fmt(Number(Number(n).toFixed(d)));
+    return Number(n).toLocaleString('en-US', {
       minimumFractionDigits: 0,
-      maximumFractionDigits: digits == null ? 2 : digits
+      maximumFractionDigits: d
     });
   }
   /* صيغ عدد عربية سليمة: مرة واحدة/مرتين/٣ مرات/١١ مرة… */
@@ -75,11 +82,9 @@
     if (n >= 3 && n <= 10) return num(n) + ' ' + few;
     return num(n) + ' ' + many;
   }
-  /* السنة بلا فاصل آلاف أبداً: ٢٠٢٦ لا ٢٬٠٢٦ (أرقام عربية مشرقية كالمنصة) */
+  /* السنة أرقاماً لاتينية بلا فاصل آلاف أبداً: 2026 لا 2,026 */
   function formatYear(y) {
-    return String(Math.trunc(Number(y))).replace(/\d/g, function (d) {
-      return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d));
-    });
+    return String(Math.trunc(Number(y)));
   }
   /* حذف فاصل الآلاف (٬ أو ,) الواقع بين رقمين في نص مخرجات جاهز */
   function stripYearSeparators(text) {
@@ -478,7 +483,7 @@
   }
   function fValue(a) { return a.n / a.d; }
   function fracLabel(a) {
-    if (!a || a.n === 0) return '٠';
+    if (!a || a.n === 0) return '0';
     if (a.d === 1) return num(a.n);
     return num(a.n) + '/' + num(a.d);
   }
@@ -1185,7 +1190,8 @@
   }
 
   function numeralsHTML() {
-    return '<section class="tool-card" data-lt-tool="numerals">' +
+    /* data-no-numfix: أمثلة الأرقام المشرقية مقصودة في هذه البطاقة بالذات */
+    return '<section class="tool-card" data-lt-tool="numerals" data-no-numfix>' +
       '<h3>۞ محوّل الأرقام</h3>' +
       '<p class="muted">حوّل أرقام نصك بين الغربية (0123) والمشرقية (٠١٢٣) والفارسية (۰۱۲۳).</p>' +
       fieldHTML('ltNumInput', 'النص أو العدد',
@@ -1511,7 +1517,8 @@
   }
 
   function moneyLabel(n) {
-    return Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+    if (root.NourNum) return root.NourNum.money(n);
+    return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
   }
   function wireInheritance(card) {
     var btn = card.querySelector('[data-lt-inh-btn]');
@@ -1559,10 +1566,10 @@
           (row.count > 1 ? ' (' + num(row.count) + ')' : '') + '</td>' +
           '<td>' + esc(row.basis) + '</td>' +
           '<td>' + fracLabel(row.share) + '</td>' +
-          '<td>' + numDec(row.percent, 2) + '٪</td>' +
+          '<td>' + numDec(row.percent, 2) + '%</td>' +
           (hasEstate ? '<td>' + moneyLabel(row.amount) + '</td>' : '') +
           '<td>' + (row.count > 1
-            ? fracLabel(row.eachShare) + ' (' + numDec(row.eachPercent, 2) + '٪)' +
+            ? fracLabel(row.eachShare) + ' (' + numDec(row.eachPercent, 2) + '%)' +
               (hasEstate ? ' = ' + moneyLabel(row.eachAmount) : '')
             : '—') + '</td></tr>';
       });
@@ -1570,7 +1577,7 @@
         html += '<tr class="lt-blocked"><td><b>باقٍ بلا وارث مدعوم</b></td>' +
           '<td>ذوو أرحام أو بيت مال بحسب النظام — اعرضه على أهل العلم والمحكمة</td>' +
           '<td>' + fracLabel(r.unallocated) + '</td>' +
-          '<td>' + numDec(fValue(r.unallocated) * 100, 2) + '٪</td>' +
+          '<td>' + numDec(fValue(r.unallocated) * 100, 2) + '%</td>' +
           (hasEstate ? '<td>' + moneyLabel(fValue(r.unallocated) * r.estate) + '</td>' : '') +
           '<td>—</td></tr>';
       }
@@ -1634,7 +1641,7 @@
   }
 
   function minutesLabel(min) {
-    if (!min) return '٠ دقيقة';
+    if (!min) return '0 دقيقة';
     if (min < 1) return 'أقل من دقيقة';
     if (min < 60) return unitLabel(Math.round(min), 'دقيقة واحدة', 'دقيقتان',
       'دقائق', 'دقيقة') + ' تقريباً';

@@ -1,0 +1,191 @@
+/* ============================================================================
+   extra-tools.css — عزل الأرقام اللاتينية + أنماط أدوات طالب العلم الإضافية
+   منصة «اختبر معلوماتك — نور الإيمان والمعرفة»
+   يُحمَّل بعد css/style.css؛ لا يكسر الهوية (يستخدم متغيراتها ببدائل آمنة).
+   ============================================================================ */
+
+/* ---------- الأرقام اللاتينية المعزولة اتجاهياً داخل النص العربي ---------- */
+bdi { unicode-bidi: isolate; }
+.num-ltr,
+bdi.num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- بطاقات الأدوات الإضافية (tools-extra.js) ---------- */
+.tx-card { direction: rtl; text-align: right; }
+.tx-card > p,
+.tx-card .tx-limits,
+.tx-card .tx-out p,
+.tx-card .tx-out li {
+  text-align: justify;
+  text-align-last: right;
+}
+.tx-card .tx-desc { margin-top: 0; }
+.tx-limits {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-2, #56645d);
+}
+.tx-limits b { color: var(--gold-dark, #8a5a17); }
+
+/* حقول مدمجة في صفوف مرنة لا تتداخل على الموبايل */
+.tx-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.tx-row > .field { flex: 1 1 150px; min-width: 0; margin-bottom: 0; }
+.tx-row > .btn { flex: 0 1 auto; }
+.tx-card .field label { text-align: center; }
+.tx-card input,
+.tx-card select,
+.tx-card textarea {
+  min-height: 48px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.tx-card input[type="number"],
+.tx-card input.tx-num-input {
+  direction: ltr;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.tx-card input[type="date"] { direction: ltr; text-align: center; }
+.tx-card textarea {
+  width: 100%;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.9;
+  resize: vertical;
+}
+.tx-card textarea[readonly] { background: var(--sand, #f4f1e7); }
+
+/* أزرار لمس واضحة لا تقل عن 44px */
+.tx-card .btn,
+.tx-card button {
+  min-height: 48px;
+  min-width: 44px;
+  cursor: pointer;
+}
+.tx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+.tx-actions .btn { flex: 1 1 160px; max-width: 320px; }
+
+/* خيارات بمربعات اختيار: صف لمس كامل */
+.tx-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 12px;
+}
+.tx-checks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: right;
+}
+.tx-checks input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  flex: none;
+  accent-color: var(--primary, #0b4335);
+  cursor: pointer;
+}
+
+/* صفوف مواد المعدل التراكمي */
+.tx-gpa-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+.tx-gpa-row .field { margin-bottom: 0; min-width: 0; }
+.tx-gpa-row .tx-gpa-name { flex: 2 1 160px; }
+.tx-gpa-row .tx-gpa-hours,
+.tx-gpa-row .tx-gpa-grade { flex: 1 1 100px; }
+.tx-gpa-row .tx-gpa-del {
+  flex: 0 0 auto;
+  min-width: 48px;
+  padding-inline: 12px;
+}
+
+/* المخرجات */
+.tx-out { margin-top: 12px; }
+.tx-out:empty { margin-top: 0; }
+.tx-out .tx-big {
+  font-size: clamp(21px, 4.5vw, 27px);
+  font-weight: bold;
+  color: var(--primary, #0b4335);
+  text-align: center;
+  text-align-last: center;
+  margin: 8px 0;
+}
+.tx-out .tx-error { color: var(--danger, #b3261e); font-weight: bold; }
+.tx-out ul.tx-list {
+  margin: 8px 0;
+  padding-inline-start: 22px;
+  line-height: 2;
+}
+.tx-out table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.tx-out th,
+.tx-out td {
+  border: 1px solid var(--border, #ddd6c4);
+  padding: 8px 10px;
+  text-align: right;
+  vertical-align: middle;
+}
+.tx-out th {
+  background: var(--sand, #f4f1e7);
+  color: var(--primary, #0b4335);
+  text-align: center;
+}
+.tx-out td.tx-cell-num { text-align: center; }
+
+/* تنبيه صريح (سعر العملة اليدوي) */
+.tx-warn {
+  border: 2px solid var(--gold-dark, #8a5a17);
+  background: #fdf6df;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  line-height: 1.9;
+  text-align: justify;
+  text-align-last: right;
+}
+
+@media (max-width: 560px) {
+  .tx-row > .field { flex-basis: 130px; }
+  .tx-actions .btn { max-width: none; }
+  .tx-gpa-row .tx-gpa-name { flex-basis: 100%; }
+}
+
+/* منتقي الأدوات: زر لكل أداة، ولا تظهر إلا المضغوطة */
+.tool-picker{margin:14px 0}
+.tool-picker-search{max-width:480px;margin:0 auto 12px}
+.tool-picker-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tool-picker-btn{min-height:48px;display:inline-flex;align-items:center;gap:6px}
+.tool-picker-btn.active{outline:3px solid var(--gold,#8A5A17);outline-offset:1px}
+.tool-stage>.tool-card{max-width:860px;margin:0 auto}
+.tool-explain{background:var(--surface-sandy,#F4F1E7);border:1px solid var(--gold,#8A5A17);border-radius:12px;padding:10px 14px;margin:10px 0}
+.tool-explain p{margin:4px 0;text-align:justify;text-align-last:right}
+.lang-switcher-wrap{display:flex;justify-content:center;margin:8px 0}
+.num-ltr,bdi.num-ltr{direction:ltr;unicode-bidi:isolate}

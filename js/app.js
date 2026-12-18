@@ -308,7 +308,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function num(n) { return Number(n).toLocaleString('ar-EG'); }
+  function num(n) { return window.NourNum ? window.NourNum.fmt(n) : Number(n).toLocaleString('en-US'); }
   /* صيغ العدد العربية من core: مستوى/مستويان/مستويات، سؤال/أسئلة، محطة/محطات */
   function cnt(n, kind) { return Core.countLabel(n, kind, num); }
   function cntWord(n, kind) { return Core.countWord(n, kind); }
@@ -348,20 +348,21 @@
      في تذييل الصفحة حتى لا يزدحم التنقل. */
   function renderNav() {
     var route0 = (location.hash || '#/').replace(/^#\//, '').split('/')[0];
-    function item(href, label, key, icon) {
+    function item(href, label, key, icon, i18nKey) {
       var active = route0 === key;
       return '<a href="' + href + '"' + (active ? ' class="active" aria-current="page"' : '') +
-        '>' + ic(icon, 'ic-nav') + '<span>' + label + '</span></a>';
+        '>' + ic(icon, 'ic-nav') + '<span' + (i18nKey ? ' data-i18n="' + i18nKey + '"' : '') + '>' + label + '</span></a>';
     }
     /* ترتيب منطقي: تدريب، قراءة، تلاوة، استماع، أدوات، دليل، مساعد */
     nav.innerHTML =
-      item('#/', 'المسابقات', '', 'trophy') +
-      item('#/library', 'المكتبة', 'library', 'library') +
-      item('#/mushaf', 'المصحف المعلم', 'mushaf', 'mushaf') +
-      item('#/radio', 'إذاعة القرآن', 'radio', 'radio') +
-      item('#/tools', 'الأدوات', 'tools', 'tools') +
-      item('#/guide', 'الدليل', 'guide', 'guide') +
-      '<button type="button" data-noor-open>' + ic('noor', 'ic-nav') + '<span>اسأل نور</span></button>';
+      item('#/', 'المسابقات', '', 'trophy', 'nav_competitions') +
+      item('#/library', 'المكتبة', 'library', 'library', 'nav_library') +
+      item('#/mushaf', 'المصحف المعلم', 'mushaf', 'mushaf', 'nav_mushaf') +
+      item('#/radio', 'إذاعة القرآن', 'radio', 'radio', 'nav_radio') +
+      item('#/tools', 'الأدوات', 'tools', 'tools', 'nav_tools') +
+      item('#/guide', 'الدليل', 'guide', 'guide', 'nav_guide') +
+      '<button type="button" data-noor-open>' + ic('noor', 'ic-nav') + '<span data-i18n="nav_ask_noor">اسأل نور</span></button>';
+    if (window.NourI18n) window.NourI18n.apply(nav);
     wireNoorButtons(nav);
   }
 
@@ -477,8 +478,8 @@
     var html = platformTickerHTML() +
       '<section class="hero hero-compact"><h2>نور الإيمان والمعرفة</h2>' +
       '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
-      '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
-      '<a class="btn primary home-train-btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span>جرّب جولة كضيف</span></a></div>' +
+      '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
+      '<a class="btn primary home-train-btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span data-i18n="guest_try">جرّب جولة كضيف</span></a></div>' +
       '<div class="chips home-chips">' + CATEGORIES.map(function (c) {
         return '<button type="button" class="chip' + (homeState.cat === c ? ' active' : '') +
           '" data-cat="' + esc(c) + '" aria-pressed="' + (homeState.cat === c ? 'true' : 'false') + '">' +
@@ -496,6 +497,9 @@
       sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
       sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools') +
       sectionCard('<h3>الدليل</h3><p>خطوات قصيرة وفيديو تعريفي.</p>', 'a href="#/guide"', 'guide') +
+      sectionCard('<h3>مصحف المدينة المنورة</h3><p>صفحات كبيرة بتفسير ميسر ومعاني كلمات.</p>', 'a href="#/madinah"', 'mushaf') +
+      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة لعدة لغات.</p>', 'a href="#/translations"', 'library') +
+      sectionCard('<h3>تسميع القرآن — مصحف مكة</h3><p>أخفِ النص وسمّع وكشف كلمة كلمة.</p>', 'a href="#/tasmee"', 'review') +
       sectionCard('<h3>اسأل نور</h3><p>اسأل عن أي قسم في المنصة.</p>',
         'button type="button" data-noor-open', 'noor') +
       '</nav>' +
@@ -1554,6 +1558,15 @@
       '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>المكتبة الإسلامية الشاملة</span></h3>' +
       '<p class="muted">كتب مرتبة بموضوعها، مع بحث وتصفية.</p>' +
       '<a class="btn primary has-ic" href="#/library">' + ic('library') + '<span>تصفح المكتبة</span></a></section>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('mushaf', 'ic-head') + '<span>مصحف المدينة المنورة</span></h3>' +
+      '<p class="muted">اختر سورة وآيات واضغط عرض: صفحات كبيرة وتفسير ميسر أسفلها.</p>' +
+      '<a class="btn primary has-ic" href="#/madinah">' + ic('mushaf') + '<span>افتح مصحف المدينة</span></a></section>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>ترجمات القرآن الكريم</span></h3>' +
+      '<p class="muted">معاني القرآن بترجمات معتمدة: يوسف علي وغيرها لعدة لغات.</p>' +
+      '<a class="btn primary has-ic" href="#/translations">' + ic('library') + '<span>افتح الترجمات</span></a></section>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('review', 'ic-head') + '<span>تسميع القرآن — مصحف مكة</span></h3>' +
+      '<p class="muted">أخفِ النص وسمّع من حفظك وكشف كلمة كلمة مع صوت للتصحيح.</p>' +
+      '<a class="btn primary has-ic" href="#/tasmee">' + ic('review') + '<span>ابدأ التسميع</span></a></section>' +
       '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
       (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
 
@@ -1664,13 +1677,93 @@
       '<option value="2">الحنفي</option></select></div></div>' +
       '<button type="button" class="btn primary" id="prayerBtn">احسب المواقيت</button>' +
       '<div class="tool-out" id="prayerOut" aria-live="polite"></div></section>' +
+      (window.NourToolsExtra ? window.NourToolsExtra.html() : '') +
+      (window.NourTashkeel ? window.NourTashkeel.html() : '') +
       '</div>';
     if (window.NourLearn && window.NourLearn.wireTools) window.NourLearn.wireTools(app);
     wireTools();
+    if (window.NourToolsExtra) window.NourToolsExtra.wire(app);
+    if (window.NourTashkeel) window.NourTashkeel.wire(app);
+    buildToolPicker();
   }
 
   function toolNum(id) { return Number(document.getElementById(id).value); }
-  function money(n) { return Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 2 }); }
+  function money(n) { return window.NourNum ? window.NourNum.money(n) : Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+
+
+  /* واجهة الأدوات: زر لكل أداة في الأعلى، ولا تظهر إلا الأداة المضغوطة
+     مع شرح مبسط لفائدتها وكيفية استخدامها في أعلاها. */
+  function buildToolPicker() {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.tool-card'));
+    if (!cards.length) return;
+    var grid = app.querySelector('.tools-grid');
+    var bar = document.createElement('div');
+    bar.className = 'tool-picker';
+    bar.innerHTML = '<div class="field tool-picker-search"><label for="toolSearch">ابحث عن أداة</label>' +
+      '<input type="search" id="toolSearch" placeholder="مثال: تشكيل، مواريث، معدل…"></div>' +
+      '<div class="tool-picker-btns" role="tablist" aria-label="اختر أداة"></div>';
+    var stage = document.createElement('div');
+    stage.className = 'tool-stage';
+    grid.parentNode.insertBefore(bar, grid);
+    grid.parentNode.insertBefore(stage, grid);
+    /* إخفاء هياكل الأكورديون والعناوين القديمة بعد نقل البطاقات */
+    Array.prototype.forEach.call(app.querySelectorAll('.lt-acc, .tools-group-title, .lt-wrap'), function (el) {
+      el.style.display = 'none';
+    });
+    grid.style.display = 'none';
+    var btnsHost = bar.querySelector('.tool-picker-btns');
+    var items = cards.map(function (card, i) {
+      var h = card.querySelector('h3');
+      var title = h ? h.textContent.replace(/\s+/g, ' ').replace(/^[۞٪%\s]+/, '').trim() : ('أداة ' + (i + 1));
+      var descEl = card.querySelector('p.muted');
+      var desc = descEl ? descEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (!card.querySelector('.tool-explain')) {
+        var ex = document.createElement('div');
+        ex.className = 'tool-explain';
+        ex.innerHTML = '<p><b>فائدتها:</b> ' + esc(desc || title) + '</p>' +
+          '<p><b>كيفية استخدامها:</b> املأ الحقول الظاهرة ثم اضغط زر الأداة، ' +
+          'وتظهر النتيجة أسفلها مباشرة. حدود الاستخدام مذكورة في نهاية الأداة.</p>';
+        card.insertBefore(ex, card.children[1] || null);
+      }
+      stage.appendChild(card);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn tool-picker-btn';
+      btn.setAttribute('role', 'tab');
+      var svg = h ? h.querySelector('svg') : null;
+      btn.innerHTML = (svg ? svg.outerHTML : '') + '<span>' + esc(title) + '</span>';
+      btnsHost.appendChild(btn);
+      return { card: card, btn: btn, title: title };
+    });
+    function show(idx, push) {
+      items.forEach(function (it, j) {
+        it.card.style.display = j === idx ? '' : 'none';
+        it.btn.classList.toggle('primary', j === idx);
+        it.btn.classList.toggle('active', j === idx);
+        it.btn.setAttribute('aria-selected', j === idx ? 'true' : 'false');
+      });
+      if (push && window.history && history.replaceState) {
+        history.replaceState(null, '', '#/tools/t' + idx);
+      }
+    }
+    items.forEach(function (it, i) {
+      it.btn.addEventListener('click', function () { show(i, true); });
+    });
+    var search = bar.querySelector('#toolSearch');
+    search.addEventListener('input', function () {
+      var q = normAr(search.value || '');
+      items.forEach(function (it) {
+        it.btn.style.display = !q || normAr(it.title).indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+    var start = 0;
+    var m = (location.hash || '').match(/^#\/tools\/t(\d+)$/);
+    if (m) start = Math.min(parseInt(m[1], 10) || 0, items.length - 1);
+    else if (/^#\/tools\/plan$/.test(location.hash || '')) {
+      items.forEach(function (it, i) { if (/خطة المراجعة/.test(it.title)) start = i; });
+    }
+    show(start, false);
+  }
 
   function wireTools() {
     /* نسبة النجاح */
@@ -1903,8 +1996,10 @@
         '#/mushaf', 'افتح المصحف المعلم'],
       ['إذاعة القرآن', 'استمع للبث المباشر لإذاعة القرآن الكريم من القاهرة، وتحكّم في مستوى الصوت.',
         '#/radio', 'استمع للإذاعة'],
-      ['الأدوات', 'أذكار الصباح والمساء، واتجاه القبلة، وحاسبات الزكاة والعمر والوحدات، وخطة مراجعة ومواقيت صلاة.',
+      ['الأدوات', 'في أعلى صفحة الأدوات زر لكل أداة: اضغط زرها فتظهر وحدها مع شرح فائدتها وكيفية استخدامها. منها تشكيل النصوص العربية وحاسبة المواريث والمعدل التراكمي.',
         '#/tools', 'افتح الأدوات'],
+      ['المصحف والترجمات والتسميع', 'مصحف المدينة المنورة بصفحات كبيرة وتفسير ميسر، وترجمات القرآن المعتمدة لعدة لغات، وتسميع مصحف مكة بإخفاء النص وكشفه كلمة كلمة. ويمكنك تبديل لغة الواجهة من أعلى الصفحة.',
+        '#/madinah', 'افتح مصحف المدينة'],
       ['الملف المحلي والشهادة المحلية', 'تقدمك وشهاداتك على هذا الجهاز فقط، لا على خادم. الشهادة تعليمية محلية، وليست اعتماداً حكومياً أو أكاديمياً، والتحقق منها على جهاز إصدارها.',
         '#/login', 'دخول / ملف محلي'],
       ['اسأل نور', 'اضغط «اسأل نور» واسأل عن أي قسم أو خطوة في المنصة.',
@@ -1919,7 +2014,7 @@
       encodeURIComponent('السلام عليكم، لدي مقترح/تساؤل عن منصة نور الإيمان والمعرفة: ') +
       '">' + ic('phone') + '<span>مقترحاتكم وتساؤلاتكم على واتساب <span dir="ltr">01152673101</span></span></a></aside>';
     app.innerHTML = '<section class="guide panel"><h2 class="has-ic">' + ic('guide', 'ic-head-lg') + '<span>الدليل</span></h2>' +
-      '<p class="muted center">عشر خطوات قصيرة، وفيديو تعريفي.</p>' + welcome +
+      '<p class="muted center">إحدى عشرة خطوة قصيرة، وفيديو تعريفي.</p>' + welcome +
       '<div class="guide-video-wrap">' +
       '<video class="guide-video" controls preload="metadata" poster="assets/og-image.png" ' +
       'src="assets/guide-video.mp4" aria-label="فيديو تعريفي بالمنصة">' +
@@ -1969,13 +2064,7 @@
     else if (parts[0] === 'login') viewLogin();
     else if (parts[0] === 'dashboard') viewDashboard();
     else if (parts[0] === 'leaderboard') viewLeaderboard();
-    else if (parts[0] === 'tools') {
-      viewTools();
-      if (parts[1] === 'plan') {
-        var planEl = document.getElementById('reviewPlanTool');
-        if (planEl) planEl.scrollIntoView({ block: 'start' });
-      }
-    }
+    else if (parts[0] === 'tools') { viewTools(); }
     else if (parts[0] === 'review') viewReview();
     else if (parts[0] === 'privacy') viewPrivacy();
     else if (parts[0] === 'guide') viewGuide();
@@ -1991,6 +2080,9 @@
       if (window.NourLibrary) window.NourLibrary.render(app);
       else app.innerHTML = '<p class="error">المكتبة غير متاحة حالياً.</p>';
     }
+    else if (parts[0] === 'translations') { if (window.NourTranslations) window.NourTranslations.render(app); }
+    else if (parts[0] === 'madinah') { if (window.NourMadinah) window.NourMadinah.render(app); }
+    else if (parts[0] === 'tasmee') { if (window.NourTasmee) window.NourTasmee.render(app); }
     else if (parts[0] === 'radio') window.QuranAudio.viewRadio(app);
     else if (parts[0] === 'mushaf') window.QuranAudio.viewMushaf(app);
     else if (parts[0] === 'sources') viewSources();
@@ -1998,9 +2090,19 @@
     else if (parts[0] === 'cert') viewCert(parts[1]);
     else if (parts[0] === 'verify') viewVerify();
     else viewHome();
+    if (window.NourI18n) window.NourI18n.apply(app);
+    if (window.NourNum && window.NourNum.fixTextNodes) window.NourNum.fixTextNodes(app);
     queueDecorate(); /* أيقونات عناوين الوحدات الأخرى بعد كل عرض */
   }
 
+  (function initLangSwitcher() {
+    var host = document.getElementById('langSwitcher');
+    if (host && window.NourI18n) {
+      host.innerHTML = window.NourI18n.switcherHTML();
+      window.NourI18n.wireSwitcher(host);
+      window.addEventListener('noureleman:langchange', function () { renderNav(); route(); });
+    }
+  })();
   Store.loadCatalog().then(function (data) {
     catalog = data;
     buildTicker();
