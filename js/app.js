@@ -5,10 +5,11 @@
   var app = document.getElementById('app');
   var nav = document.getElementById('mainNav');
   var catalog = null;
-  var CATEGORIES = ['الكل', 'قرآن وعلوم شرعية', 'لغات للكبار', 'لغة ومعرفة', 'تاريخ وجغرافيا', 'علوم وحياة', 'ذكاء', 'أطفال'];
+  var CATEGORIES = ['الكل', 'قرآن وعلوم شرعية', 'سيرة وقصص', 'لغات للكبار', 'لغة ومعرفة', 'تاريخ وجغرافيا', 'علوم وحياة', 'ذكاء', 'أطفال'];
   /* لون سادة مميز لعنوان كل تصنيف في الواجهة الرئيسية */
   var CATEGORY_COLORS = {
     'قرآن وعلوم شرعية': '#0e5a3c',
+    'سيرة وقصص': '#8a5a1d',
     'لغات للكبار': '#7a4a12',
     'لغة ومعرفة': '#14665e',
     'تاريخ وجغرافيا': '#6b4423',
@@ -30,6 +31,20 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function num(n) { return Number(n).toLocaleString('ar-EG'); }
+  /* صيغ العدد العربية من core: مستوى/مستويان/مستويات، سؤال/أسئلة، محطة/محطات */
+  function cnt(n, kind) { return Core.countLabel(n, kind, num); }
+  function cntWord(n, kind) { return Core.countWord(n, kind); }
+  function localBadge() { return ' <span class="badge badge-local">محلي</span>'; }
+  var GUEST_LIMIT_TEXT = 'بلغت حد التدريب. لا تحفظ جولة الضيف ولا تفتح مستوى ولا تصدر شهادة';
+  /* بيان قبل بدء الجولة: ما يُحفظ ومن يراه */
+  function preRoundNotice(user) {
+    return user
+      ? '<p class="panel storage-notice">أنت داخل بملف محلي: تُحفظ نتيجتك وتقدمك وشهاداتك على هذا الجهاز فقط، ' +
+        'ولا يراها أحد غير من يستخدم هذا الجهاز، ولا تُرفع إلى خادم في هذه النسخة.</p>'
+      : '<p class="panel storage-notice">أنت تلعب كضيف: جولتك في ذاكرة جلسة التصفح فقط وتزول بإغلاقها، ' +
+        'ولا تُحفظ نتيجتها ولا تفتح مستوى ولا تصدر شهادة، ولا يراها أحد. ' +
+        'للحفظ على هذا الجهاز فقط أنشئ <a href="#/login">ملفاً محلياً</a>.</p>';
+  }
   function settings() { return Store.getSettings(); }
   function compBySlug(slug) {
     return catalog.competitions.filter(function (c) { return c.slug === slug; })[0];
@@ -47,17 +62,19 @@
       '<a class="qa-nav-link" href="#/radio">۞ إذاعة القرآن الكريم المصرية</a>' +
       '<a class="qa-nav-link" href="#/mushaf">۞ المصحف المعلم</a>' +
       '<a href="#/learn">شروح تعليمية</a>';
-    if (u) links += '<a href="#/dashboard">لوحتي</a>';
-    if (s.leaderboardVisible) links += '<a href="#/leaderboard">لوحة الصدارة</a>';
-    links += '<a href="#/tools">أدوات مفيدة</a><a href="#/sources">المصادر</a><a href="#/verify">التحقق من شهادة</a><a href="#/about">عن المنصة</a>';
+    if (u) links += '<a href="#/dashboard">ملفي' + localBadge() + '</a>';
+    if (s.leaderboardVisible) links += '<a href="#/leaderboard">لوحة الصدارة' + localBadge() + '</a>';
+    links += '<a href="#/tools">أدوات مفيدة</a><a href="#/sources">المصادر</a>' +
+      '<a href="#/verify">التحقق من شهادة' + localBadge() + '</a>' +
+      '<a href="#/privacy">الخصوصية</a><a href="#/about">عن المنصة</a>';
     links += '<span class="spacer"></span>';
     if (u) {
       links += '<span>أهلاً، ' + esc(u) + '</span>' +
         '<button type="button" id="logoutBtn">تسجيل الخروج</button>';
     } else {
-      links += '<a href="#/login">دخول / ملف جديد</a>';
+      links += '<a href="#/login">دخول / ملف جديد' + localBadge() + '</a>';
     }
-    links += '<a href="admin.html">الإدارة</a>';
+    /* مدخل الإدارة لا يظهر في التنقل العام؛ admin.html مباشرة لمن يعرفها */
     nav.innerHTML = links;
     var btn = document.getElementById('logoutBtn');
     if (btn) btn.addEventListener('click', function () {
@@ -73,47 +90,171 @@
       .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().trim();
   }
 
+
+  /* ---------------- شريط «لمحات المنصة» ----------------
+     مرة واحدة في تدفق الرئيسية خارج الترويسة اللاصقة، بروابط حقيقية.
+     مكتباً: حركة RTL من اليسار لليمين 38px/ثانية بنسخة بصرية مكررة
+     خفية دلالياً. هاتفاً: بند واحد كل 7 ثوانٍ. إيقاف عند الماوس
+     والتركيز، وأول لمس يوقف ويتيح التمرير اليدوي، وزر إخفاء،
+     وprefers-reduced-motion يوقف التلقائي ويترك الروابط للتمرير. */
+  var tickerCleanup = null;
+  function platformTickerHTML() {
+    var items = Core.tickerItems(catalog);
+    function half(hidden) {
+      return '<div class="ticker-half"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
+        items.map(function (it) {
+          return '<a class="ticker-item" href="' + esc(it.href) + '"' +
+            (hidden ? ' tabindex="-1"' : '') + '>' + esc(it.text) + '</a>' +
+            '<span class="ticker-sep" aria-hidden="true">◆</span>';
+        }).join('') + '</div>';
+    }
+    return '<section class="platform-ticker no-print" role="region" aria-label="لمحات المنصة">' +
+      '<span class="ticker-label">لمحات المنصة</span>' +
+      '<div class="ticker-viewport"><div class="ticker-track">' + half(false) + half(true) +
+      '</div></div>' +
+      '<button type="button" class="ticker-hide" aria-label="إخفاء شريط لمحات المنصة">إخفاء</button>' +
+      '</section>';
+  }
+  function wirePlatformTicker() {
+    var host = app.querySelector('.platform-ticker');
+    if (!host) return;
+    var closed = false;
+    try { closed = sessionStorage.getItem('nurquiz:tickerClosed') === '1'; } catch (e) { /* ignore */ }
+    if (closed) { host.hidden = true; return; }
+    var track = host.querySelector('.ticker-track');
+    var viewport = host.querySelector('.ticker-viewport');
+    var halves = host.querySelectorAll('.ticker-half');
+    var items = halves[0].querySelectorAll('.ticker-item');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+    var paused = false, manual = false, raf = null, timer = null, last = 0, x = 0, idx = 0;
+    function stopAuto() {
+      if (raf) cancelAnimationFrame(raf); raf = null;
+      if (timer) clearInterval(timer); timer = null;
+    }
+    tickerCleanup = function () { stopAuto(); tickerCleanup = null; };
+    host.querySelector('.ticker-hide').addEventListener('click', function () {
+      stopAuto(); host.hidden = true;
+      try { sessionStorage.setItem('nurquiz:tickerClosed', '1'); } catch (e) { /* ignore */ }
+    });
+    function goManual() {
+      manual = true; stopAuto();
+      host.classList.add('ticker-manual');
+      track.style.transform = '';
+      Array.prototype.forEach.call(items, function (a) { a.classList.remove('is-current'); });
+    }
+    if (reduce) { goManual(); return; }
+    /* أول لمس: يوقف الحركة ويتيح التمرير اليدوي */
+    viewport.addEventListener('touchstart', function () { if (!manual) goManual(); }, { passive: true });
+    host.addEventListener('mouseenter', function () { paused = true; });
+    host.addEventListener('mouseleave', function () { paused = false; });
+    host.addEventListener('focusin', function () { paused = true; });
+    host.addEventListener('focusout', function () { paused = false; });
+    if (narrow) {
+      host.classList.add('ticker-mobile');
+      function show(i) {
+        idx = ((i % items.length) + items.length) % items.length;
+        Array.prototype.forEach.call(items, function (a, j) {
+          a.classList.toggle('is-current', j === idx);
+          if (j === idx) { a.classList.remove('ticker-enter'); void a.offsetWidth; a.classList.add('ticker-enter'); }
+        });
+      }
+      show(0);
+      timer = setInterval(function () { if (!paused && !manual) show(idx + 1); }, 7000);
+      return;
+    }
+    function step(ts) {
+      if (manual) return;
+      if (!last) last = ts;
+      var dt = Math.min(ts - last, 100); last = ts;
+      if (!paused) {
+        x += 38 * dt / 1000; /* 38px/ثانية من اليسار إلى اليمين */
+        var halfW = halves[0].scrollWidth || halves[0].offsetWidth || 1;
+        if (x >= halfW) x -= halfW;
+        track.style.transform = 'translateX(' + x + 'px)';
+      }
+      raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+
   /* ---------------- home ---------------- */
   var homeState = { q: '', cat: 'الكل' };
   function viewHome() {
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
-    var html = '<section class="hero"><h2>نور الإيمان والمعرفة</h2>' +
-      '<p>أربع وثلاثون مسابقة تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
-      'الحديث والسيرة والفقه والتجويد، ولغات الكبار في روائع العربية والإنجليزية، ' +
-      'وقواعد اللغة الإنجليزية وقواعد اللغة العربية شرحاً مبسطاً وأمثلة قبل التدريب، ' +
-      'والتاريخ والحضارة الإسلامية وجغرافيا العالم، والعلوم والتقنية والذكاء الاصطناعي والصحة والغذاء، ' +
-      'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال، وجديدنا أسماء الله الحسنى شرحاً وتدريباً والأذكار والأدعية المأثورة ومعالم ومدن إسلامية. ' +
-      'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز. ' +
-      'وفي المنصة أيضاً <a href="#/radio">إذاعة القرآن الكريم المصرية</a> ببثها المباشر من القاهرة، ' +
-      'و<a href="#/mushaf">المصحف المعلم</a> بخمسين خيار تلاوة وتكرار الآيات والتسميع، ' +
-      'وفي <a href="#/learn">الشروح التعليمية</a> مقالات موجزة موثوقة، وفي <a href="#/tools">الأدوات المفيدة</a> أذكار الصباح والمساء واتجاه القبلة وحاسبة نجاح ومؤقّت مذاكرة وخطة مراجعة وزكاة وتحويل تاريخ وتسبيح ومواقيت صلاة وحاسبة عمر ومحوّل وحدات وآلة حاسبة علمية.</p>' +
+    var html = platformTickerHTML() +
+      '<section class="hero"><h2>نور الإيمان والمعرفة</h2>' +
+      '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
+      '<p>مسابقات تعليمية متدرجة في القرآن والحديث والسيرة والفقه واللغات والمعرفة، ' +
+      'بشرح وتدريب في مسابقات القواعد والأذكار وأسماء الله الحسنى، واختبار مباشر في غيرها. ' +
+      'ابدأ كضيف للتجربة، أو بملف محلي لحفظ تقدمك على هذا الجهاز فقط.</p>' +
       '<div class="stats-strip">' +
-      '<div class="stat-chip"><b>' + num(visible.length) + '</b>مسابقة</div>' +
-      '<div class="stat-chip"><b>' + num(catalog.totalQuestions) + '</b>سؤال</div>' +
-      '<div class="stat-chip"><b>' + num(totalLevels) + '</b>مستوى ومحطة</div>' +
-      '</div></section>' +
-      '<div class="toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" value="' + esc(homeState.q) + '" aria-label="بحث">' +
+      '<div class="stat-chip"><b>' + num(visible.length) + '</b>' + cntWord(visible.length, 'competition') + '</div>' +
+      '<div class="stat-chip"><b>' + num(catalog.totalQuestions) + '</b>' + cntWord(catalog.totalQuestions, 'question') + '</div>' +
+      '<div class="stat-chip"><b>' + num(totalLevels) + '</b>' + cntWord(totalLevels, 'level') + ' و' + cntWord(totalLevels, 'station') + '</div>' +
+      '</div>' +
+      '<p class="row hero-actions"><a class="btn primary" href="competitions/index.html">دليل المسابقات الثابت — كل المسابقات بصفحات مستقلة</a>' +
+      '<a class="btn" href="#/privacy">الخصوصية وما يُحفظ</a></p></section>' +
+      '<div class="toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
       '<div class="chips">' + CATEGORIES.map(function (c) {
         return '<button type="button" class="chip' + (homeState.cat === c ? ' active' : '') +
-          '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+          '" data-cat="' + esc(c) + '" aria-pressed="' + (homeState.cat === c ? 'true' : 'false') + '">' + esc(c) + '</button>';
       }).join('') + '</div></div>' +
-      /* بطاقتا إذاعة القرآن الكريم المصرية والمصحف المعلم: تحت البحث مباشرة */
+      /* جرّب جولة + المسار الأنسب قرب البحث، قبل البطاقات الطويلة */
+      '<section class="path-finder panel" aria-labelledby="pathFinderTitle">' +
+      '<h3 id="pathFinderTitle">ابدأ بالمسار الأنسب</h3>' +
+      '<p class="muted">اختر هدفك وفئتك ووقتك، ونقترح عليك تدريباً من مسابقات المنصة الفعلية. ' +
+      'أو <a href="#/play/quran/part_30">جرّب جولة تدريبية كضيف في جزء عمّ</a> مباشرة.</p>' +
+      '<div class="path-fields">' +
+      '<div class="field"><label class="path-label" for="pathGoal">الهدف</label>' +
+      '<select id="pathGoal">' +
+      '<option value="quran">حفظ القرآن ومراجعته</option>' +
+      '<option value="hadith">الحديث والسيرة والأذكار</option>' +
+      '<option value="arabic">اللغة العربية وقواعدها</option>' +
+      '<option value="english">اللغة الإنجليزية وقواعدها</option>' +
+      '<option value="kids">تعليم الأطفال</option>' +
+      '<option value="general">معرفة عامة وثقافة</option>' +
+      '<option value="iq">تنمية الذكاء والحساب الذهني</option>' +
+      '</select></div>' +
+      '<div class="field"><label class="path-label" for="pathAudience">الفئة</label>' +
+      '<select id="pathAudience">' +
+      '<option value="adult">كبير</option><option value="youth">شاب</option><option value="child">طفل</option>' +
+      '</select></div>' +
+      '<div class="field"><label class="path-label" for="pathMinutes">الوقت المتاح</label>' +
+      '<select id="pathMinutes">' +
+      '<option value="5">نحو ٥ دقائق</option><option value="10">نحو ١٠ دقائق</option>' +
+      '<option value="20">نحو ٢٠ دقيقة</option></select></div></div>' +
+      '<p class="row"><button type="button" class="btn primary" id="pathSuggestBtn">اقترح المسار</button>' +
+      '<a class="btn" href="#/play/quran/part_30">جرّب جولة / ابدأ التدريب</a>' +
+      '<button type="button" class="btn" id="pathSkipBtn">تخطَّي الاقتراح</button></p>' +
+      '<div id="pathResult" aria-live="polite"></div></section>' +
+      /* بطاقتا إذاعة القرآن الكريم المصرية والمصحف المعلم */
       '<div class="qa-entry-grid">' +
       '<a class="qa-entry-card" href="#/radio"><div class="qa-entry-star" aria-hidden="true">۞</div>' +
       '<h3>إذاعة القرآن الكريم المصرية</h3>' +
-      '<p>البث المباشر لتلاوات وبرامج إذاعة القرآن الكريم من القاهرة داخل المنصة، مجهّز ومحمّل افتراضياً ليعمل من أول ضغطة، ' +
+      '<p>البث المباشر لتلاوات وبرامج إذاعة القرآن الكريم من القاهرة داخل المنصة، ' +
       'مع أزرار رفع وخفض الصوت والكتم وشريط مستوى ونسبة محفوظة على جهازك.</p>' +
       '<span class="qa-entry-cta">▶ استمع للبث المباشر</span></a>' +
       '<a class="qa-entry-card" href="#/mushaf"><div class="qa-entry-star" aria-hidden="true">۞</div>' +
       '<h3>المصحف المعلم</h3>' +
-      '<p>اختر الشيخ من ٥٠ قارئاً، ثم السورة والآيات وعدد مرات التكرار، واستمع وردّد مع إبراز الآية الجارية، ' +
-      'ثم أخفِ النص وسمّع من حفظك. لكل آية مصدرا صوت يتبدل بينهما تلقائياً عند الفشل.</p>' +
+      '<p>اختر التلاوة من ٥٠ خياراً، ثم السورة والآيات وعدد مرات التكرار، واستمع وردّد مع إبراز الآية الجارية، ' +
+      'ثم أخفِ النص وسمّع من حفظك.</p>' +
       '<span class="qa-entry-cta">▶ ابدأ التلاوة والتكرار</span></a>' +
       '</div>' +
       '<section class="learn-entry"><h3>۞ شروح تعليمية</h3>' +
       '<p>مقالات قصيرة موثوقة بمصادرها: فضل القرآن وآداب التلاوة، وطريقة عملية لحفظ القرآن، وأركان الإسلام والإيمان، وفضل الذكر، وآداب طلب العلم، وسيرة مختصرة للنبي ﷺ، مع بحث فوري وروابط للمسابقات والإذاعة والمصحف المعلم.</p>' +
       '<a class="btn primary" href="#/learn">اقرأ الشروح التعليمية</a></section>' +
+      '<section class="panel home-intro"><h3>عن مسابقات المنصة</h3>' +
+      '<p>' + cnt(visible.length, 'competition') + ' تعليمية متدرجة من السهل إلى الأصعب: حفظ القرآن الكريم وتسميعه، ' +
+      'الحديث والسيرة والفقه والتجويد، ولغات الكبار في روائع العربية والإنجليزية، ' +
+      'وقواعد اللغة الإنجليزية وقواعد اللغة العربية شرحاً مبسطاً وأمثلة قبل التدريب، ' +
+      'والتاريخ والحضارة الإسلامية وجغرافيا العالم، والعلوم والتقنية والذكاء الاصطناعي والصحة والغذاء، ' +
+      'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال، وأسماء الله الحسنى شرحاً وتدريباً والأذكار والأدعية المأثورة ومعالم ومدن إسلامية. ' +
+      'بملف محلي: اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتصدر شهادة تدريب محلية. ' +
+      'وفي المنصة أيضاً <a href="#/radio">إذاعة القرآن الكريم المصرية</a> ببثها المباشر من القاهرة، ' +
+      'و<a href="#/mushaf">المصحف المعلم</a> بخمسين خيار تلاوة وتكرار الآيات والتسميع، ' +
+      'وفي <a href="#/learn">الشروح التعليمية</a> مقالات موجزة موثوقة، وفي <a href="#/tools">الأدوات المفيدة</a> أذكار وقبلة وحاسبات وخطة مراجعة ومواقيت صلاة.</p></section>' +
       '<div id="compGrid"></div>';
     app.innerHTML = html;
     function compCard(c) {
@@ -123,17 +264,14 @@
         '<h3>' + esc(c.name) + '</h3>' +
         '<div class="meta"><span class="badge">' + esc(c.category) + '</span>' +
         (isNewComp(c) ? ' <span class="badge badge-new">جديد</span>' : '') +
-        (c.hasLessons ? ' <span class="badge badge-lessons">شرح + تدريب · ' + num(c.lessonsCount || 0) + ' درساً</span>' : '') + '</div>' +
-        '<div class="meta">' + num(c.questions) + ' سؤال · ' + num(c.levelsCount) + ' مستوى</div>' +
+        (c.hasLessons
+          ? ' <span class="badge badge-lessons">شرح وتدريب · ' + cnt(c.lessonsCount || 0, 'lesson') + '</span>'
+          : ' <span class="badge badge-direct">اختبار مباشر</span>') + '</div>' +
+        '<div class="meta">' + cnt(c.questions, 'question') + ' · ' + cnt(c.levelsCount, 'level') + '</div>' +
         '<div class="grow"></div>' +
-        '<a class="btn" href="#/comp/' + esc(c.slug) + '">ابدأ المسابقة</a></article>';
+        '<a class="btn" href="#/comp/' + esc(c.slug) + '" aria-label="ابدأ مسابقة ' + esc(c.name) + '">ابدأ المسابقة</a></article>';
     }
-    function countLabel(n) {
-      if (n === 1) return 'مسابقة واحدة';
-      if (n === 2) return 'مسابقتان';
-      if (n >= 3 && n <= 10) return num(n) + ' مسابقات';
-      return num(n) + ' مسابقة';
-    }
+    function countLabel(n) { return cnt(n, 'competition'); }
     /* البطاقات مجمعة: كل تصنيف قسم متقارب تحت عنوانه، بترتيب التصنيفات
        المعتمد، وداخل التصنيف بترتيب order. البحث والتصفية يُبقيان
        الأقسام التي فيها نتائج فقط، بعناوينها. */
@@ -172,6 +310,25 @@
         homeState.cat = chip.getAttribute('data-cat'); viewHome();
       });
     });
+    wirePlatformTicker();
+    document.getElementById('pathSuggestBtn').addEventListener('click', function () {
+      var picks = Core.recommendPath(catalog,
+        document.getElementById('pathGoal').value,
+        document.getElementById('pathAudience').value,
+        document.getElementById('pathMinutes').value);
+      document.getElementById('pathResult').innerHTML = picks.length
+        ? '<p><strong>مسارك المقترح:</strong></p><ul class="path-picks">' + picks.map(function (p) {
+            return '<li><a class="btn small" href="' + esc(p.href) + '" aria-label="ابدأ تدريب ' +
+              esc(p.name) + '">ابدأ التدريب</a> <strong>' + esc(p.name) + '</strong> ' +
+              '<span class="badge">' + (p.hasLessons ? 'شرح وتدريب' : 'اختبار مباشر') + '</span></li>';
+          }).join('') + '</ul>'
+        : '<p class="muted">لا اقتراح متاحاً الآن؛ اختر من بطاقات المسابقات أسفل.</p>';
+    });
+    document.getElementById('pathSkipBtn').addEventListener('click', function () {
+      document.getElementById('pathResult').innerHTML = '';
+      var grid = document.getElementById('compGrid');
+      if (grid) grid.scrollIntoView({ block: 'start' });
+    });
   }
 
   /* ---------------- competition / levels ---------------- */
@@ -183,7 +340,7 @@
       '<div class="num">' + (unlocked ? num(index + 1) : '🔒') + '</div>' +
       '<div class="info"><h3>' + esc(level.title) + '</h3>' +
       (level.subtitle ? '<p>' + esc(level.subtitle) + '</p>' : '') +
-      (level.questionCount ? '<p>' + num(level.questionCount) + ' سؤال في هذا المستوى</p>' : '') +
+      (level.questionCount ? '<p>' + cnt(level.questionCount, 'question') + ' في هذا المستوى</p>' : '') +
       (typeof b === 'number' ? '<p class="best">أفضل نتيجة: ' + num(b) + '٪ — ' + esc(Core.gradeFor(b)) + '</p>' : '') +
       '</div>';
     if (unlocked) {
@@ -206,10 +363,9 @@
       (comp.hasLessons
         ? '<p class="panel center">مسابقة شرح وتدريب: عند دخول كل مستوى تقرأ دروس القاعدة وأمثلتها أولاً، ' +
           'ثم تبدأ الأسئلة، ويمكنك مراجعة الشرح أثناء الجولة دون فقدانها.</p>' : '') +
-      '<p class="muted">' + num(comp.questions) + ' سؤال · ' + num(comp.levelsCount) + ' مستوى · ' +
-      'حد النجاح ' + num(settings().passMark) + '٪ · الجولة ' + num(settings().roundSize) + ' أسئلة</p>' +
-      (user ? '' : '<p class="panel">لعبك كضيف لا يحفظ التقدم ولا يفتح المستويات التالية. ' +
-        '<a href="#/login">أنشئ ملفاً محلياً</a> لحفظ تقدمك وشهاداتك على هذا الجهاز.</p>');
+      '<p class="muted">' + cnt(comp.questions, 'question') + ' · ' + cnt(comp.levelsCount, 'level') + ' · ' +
+      'حد النجاح ' + num(settings().passMark) + '٪ · الجولة ' + cnt(settings().roundSize, 'question') + '</p>' +
+      preRoundNotice(user);
     if (comp.type === 'quran') {
       app.innerHTML = head + '<p class="loading">جارٍ تحميل محطات القرآن الكريم…</p>';
       Store.loadQuranManifest().then(function (man) {
@@ -247,7 +403,8 @@
           var level = man.levels.filter(function (l) { return l.id === levelId; })[0];
           if (!level) throw new Error('المحطة غير موجودة.');
           return Store.loadQuranLevel(level).then(function (qs) {
-            return { levelTitle: level.title, questions: qs };
+            var firsts = man.tracks.map(function (t) { return t.firstStageId; });
+            return { levelTitle: level.title, questions: qs, isFirstLevel: firsts.indexOf(levelId) !== -1 };
           });
         })
       : Store.loadBank(comp).then(function (bank) {
@@ -255,19 +412,32 @@
           return {
             levelTitle: level ? level.title : levelId,
             questions: bank.questions.filter(function (q) { return q.levelId === levelId; }),
-            lessons: Core.lessonsForLevel(bank, levelId)
+            lessons: Core.lessonsForLevel(bank, levelId),
+            isFirstLevel: !!(bank.levels && bank.levels[0] && bank.levels[0].id === levelId)
           };
         });
     load.then(function (data) {
       if (!data.questions.length) throw new Error('لا توجد أسئلة في هذا المستوى.');
+      var user = Store.currentUser();
+      /* حد تدريب الضيف: أول مستوى/محطة فقط، ولا حفظ ولا فتح ولا شهادة */
+      if (!user && !data.isFirstLevel) {
+        app.innerHTML = '<div class="panel center"><h2>' + esc(comp.name) + '</h2>' +
+          '<p class="guest-limit-note">' + GUEST_LIMIT_TEXT + '</p>' + preRoundNotice(null) +
+          '<p class="row" style="justify-content:center"><a class="btn primary" href="#/login">إنشاء ملف محلي</a>' +
+          '<a class="btn" href="#/comp/' + esc(comp.slug) + '">مستويات المسابقة</a></p></div>';
+        return;
+      }
       function beginRound() {
-        var user = Store.currentUser();
         var seen = user ? Store.getSeen(user, slug, levelId) : [];
         var picked = Core.pickRound(data.questions, Math.min(settings().roundSize, data.questions.length), seen);
         round = {
           comp: comp, levelId: levelId, levelTitle: data.levelTitle, user: user,
-          lessons: data.lessons || [],
-          questions: picked.map(function (q) { return Core.prepareQuestion(q); }),
+          lessons: data.lessons || [], pool: data.questions, answers: [],
+          questions: picked.map(function (q) {
+            var pq = Core.prepareQuestion(q);
+            pq.refId = Core.questionRefId(comp.slug, levelId, q, data.questions.indexOf(q));
+            return pq;
+          }),
           index: 0, correct: 0, answered: false, revealed: comp.type !== 'quran',
           timerId: null, timeLeft: 0, timerPaused: false, startedAt: Date.now()
         };
@@ -275,9 +445,17 @@
       }
       /* بنك فيه دروس لهذا المستوى: الشرح والأمثلة أولاً، ثم زر بدء الأسئلة */
       if (data.lessons && data.lessons.length) {
-        viewLessons(comp, levelId, data.levelTitle, data.lessons, data.questions.length, beginRound);
+        viewLessons(comp, levelId, data.levelTitle, data.lessons, data.questions.length, beginRound, user);
       } else {
-        beginRound();
+        /* بيان قبل بدء الجولة بما يُحفظ ومن يراه */
+        app.innerHTML = '<div class="panel center pre-round"><h2>' + esc(comp.name) + '</h2>' +
+          '<p class="muted">' + esc(data.levelTitle) + ' · جولة من ' +
+          cnt(Math.min(settings().roundSize, data.questions.length), 'question') + '</p>' +
+          preRoundNotice(user) +
+          '<p class="row" style="justify-content:center">' +
+          '<button type="button" class="btn primary" id="startRoundBtn">ابدأ التدريب</button>' +
+          '<a class="btn" href="#/comp/' + esc(comp.slug) + '">عودة إلى المستويات</a></p></div>';
+        document.getElementById('startRoundBtn').addEventListener('click', beginRound);
       }
     }).catch(showError);
   }
@@ -400,6 +578,83 @@
     });
   }
 
+
+  /* ---------------- بلّغ عن سؤال ----------------
+     برقم سؤال ثابت، وسبب وتصحيح مقترح، وحفظ محلي ونسخ وإرسال
+     واتساب لمركز المبتكرون باختيار المستخدم فقط، دون بيانات زائدة
+     (لا اسم ولا نتيجة ولا منطقة). */
+  var reportSeq = 0;
+  function reportText(ctx, reason, correction) {
+    return 'بلاغ عن سؤال في منصة نور الإيمان والمعرفة\n' +
+      'المسابقة: ' + ctx.compName + '\nالمستوى: ' + ctx.levelTitle +
+      '\nرقم السؤال: ' + ctx.refId + '\nالسبب: ' + reason +
+      (correction ? '\nالتصحيح المقترح: ' + correction : '');
+  }
+  function reportHTML(ctx) {
+    reportSeq++;
+    var id = 'report' + reportSeq;
+    return '<div class="question-report" data-report data-comp="' + esc(ctx.compName) +
+      '" data-level="' + esc(ctx.levelTitle) + '" data-ref="' + esc(ctx.refId) + '">' +
+      '<p class="muted">رقم السؤال الثابت: <strong dir="ltr">' + esc(ctx.refId) + '</strong></p>' +
+      '<button type="button" class="btn small report-toggle" aria-expanded="false" aria-controls="' + id + '">بلّغ عن سؤال</button>' +
+      '<div class="report-form" id="' + id + '" hidden>' +
+      '<div class="field"><label class="path-label" for="' + id + 'Reason">سبب البلاغ</label>' +
+      '<select id="' + id + 'Reason" class="report-reason">' +
+      '<option>إجابة صحيحة أخرى</option><option>خطأ في نص السؤال أو الخيارات</option>' +
+      '<option>مرجع غير دقيق</option><option>شرح غير واضح</option><option>سبب آخر</option>' +
+      '</select></div>' +
+      '<div class="field"><label class="path-label" for="' + id + 'Fix">التصحيح المقترح (اختياري)</label>' +
+      '<textarea id="' + id + 'Fix" class="report-fix" rows="3" placeholder="اكتب التصحيح الذي تقترحه"></textarea></div>' +
+      '<p class="muted">يُحفظ البلاغ على جهازك فقط، ولا يُرسل شيء إلا إن ضغطت زر واتساب بنفسك. ' +
+      'لا يتضمن البلاغ اسمك ولا نتيجتك ولا منطقتك.</p>' +
+      '<p class="row"><button type="button" class="btn small report-save">حفظ البلاغ محلياً</button>' +
+      '<button type="button" class="btn small report-copy">نسخ البلاغ</button>' +
+      '<a class="btn small report-whatsapp" target="_blank" rel="noopener" href="https://wa.me/201152673101">إرسال واتساب لمركز المبتكرون</a></p>' +
+      '<p class="report-status ok" aria-live="polite"></p></div></div>';
+  }
+  function wireReports(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-report]'), function (box) {
+      if (box.getAttribute('data-wired')) return;
+      box.setAttribute('data-wired', '1');
+      var ctx = { compName: box.getAttribute('data-comp'), levelTitle: box.getAttribute('data-level'),
+        refId: box.getAttribute('data-ref') };
+      var form = box.querySelector('.report-form');
+      var reason = box.querySelector('.report-reason');
+      var fix = box.querySelector('.report-fix');
+      var wa = box.querySelector('.report-whatsapp');
+      var status = box.querySelector('.report-status');
+      function currentText() { return reportText(ctx, reason.value, fix.value.trim()); }
+      function refreshWa() {
+        wa.href = 'https://wa.me/201152673101?text=' + encodeURIComponent(currentText());
+      }
+      box.querySelector('.report-toggle').addEventListener('click', function () {
+        form.hidden = !form.hidden;
+        this.setAttribute('aria-expanded', form.hidden ? 'false' : 'true');
+        refreshWa();
+      });
+      reason.addEventListener('change', refreshWa);
+      fix.addEventListener('input', refreshWa);
+      box.querySelector('.report-save').addEventListener('click', function () {
+        try {
+          var list = JSON.parse(localStorage.getItem('nurquiz:question-reports') || '[]');
+          list.push({ compName: ctx.compName, levelTitle: ctx.levelTitle, refId: ctx.refId,
+            reason: reason.value, correction: fix.value.trim(), at: new Date().toISOString() });
+          localStorage.setItem('nurquiz:question-reports', JSON.stringify(list));
+          status.textContent = 'حُفظ البلاغ على جهازك فقط.';
+        } catch (e) { status.textContent = 'تعذّر الحفظ المحلي في هذا المتصفح.'; }
+      });
+      box.querySelector('.report-copy').addEventListener('click', function () {
+        var text = currentText();
+        function done() { status.textContent = 'نُسخ البلاغ، الصقه أين تشاء.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { status.textContent = text; });
+        } else status.textContent = text;
+      });
+      refreshWa();
+    });
+  }
+
   /* شرح إجابة مفيد من بيانات السؤال نفسه: لماذا صحيحة، ومقارنة
      البدائل، والقاعدة/الفائدة، والمصدر — بلا اختلاق حقائق جديدة. */
   function explanationHTML(q, choice, isCorrect) {
@@ -424,10 +679,16 @@
       esc(q.explanation || ('ثبّت إجابة هذا السؤال في موضوع «' + (q.topic || round.levelTitle) + '» واربطها بمرجعها أدناه.')) + '</p>' +
       (lesson ? '<p>هذا السؤال من درس «' + esc(lesson.title) + '»؛ راجع شرحه وأمثلته من زر «راجع شرح القاعدة» أعلى السؤال، ثم أعد حل سؤال مشابه لتثبيت القاعدة.</p>' : '') +
       '<p><strong>خطأ شائع يُتجنب:</strong> اختيار أول إجابة تبدو مألوفة دون قراءة السؤال كاملاً ومقارنة البدائل؛ اقرأ المطلوب بدقة، ثم استبعد، ثم اختر.</p>';
-    var source = (q.reference ? '<p><strong>المرجع:</strong> ' + esc(q.reference) + '</p>' : '') +
+    var detail = Core.referenceDetail(q);
+    var source = (detail.length
+        ? '<ul class="reference-detail">' + detail.map(function (d) {
+            return '<li><strong>' + esc(d.label) + ':</strong> ' + esc(d.text) + '</li>';
+          }).join('') + '</ul>'
+        : '<p>لا مرجع مفصّلاً في بيانات هذا السؤال؛ مصادر مسابقة «' + esc(round.comp.name) +
+          '» في صفحة <a href="#/sources">المصادر</a>.</p>') +
       (q.sourceUrl ? '<p><strong>المصدر:</strong> <a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + esc(q.sourceUrl) + '</a></p>' : '') +
-      (!q.reference && !q.sourceUrl ? '<p>مرجع هذا السؤال مذكور في صفحة «المصادر» بالمنصة ضمن مصادر مسابقة «' + esc(round.comp.name) + '».</p>' : '') +
-      '<p class="muted">تنبيه: الشرح تعليمي موجز؛ في مسائل الدين ارجع إلى المصحف والكتب الموثوقة وأهل العلم، ولا يُبنى حكم أو فتوى على سؤال مسابقة.</p>';
+      '<p class="muted">تنبيه: الشرح تعليمي موجز؛ في مسائل الدين ارجع إلى المصحف والكتب الموثوقة وأهل العلم، ولا يُبنى حكم أو فتوى على سؤال مسابقة.</p>' +
+      reportHTML({ compName: round.comp.name, levelTitle: round.levelTitle, refId: q.refId || q.id || '' });
     return '<div class="acc-group" data-acc-root>' +
       accItem('explain', 'لماذا هذه الإجابة صحيحة؟', why, true) +
       accItem('explain', 'مقارنة البدائل: لماذا ليست البقية؟', compare, false) +
@@ -444,6 +705,9 @@
     var q = round.questions[round.index];
     var isCorrect = choice === q.answerIndex;
     if (isCorrect) round.correct++;
+    if (!round.answers[round.index]) {
+      round.answers[round.index] = { q: q, choice: choice, isCorrect: isCorrect };
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.option'), function (btn, i) {
       btn.disabled = true;
       if (i === q.answerIndex) btn.classList.add('correct');
@@ -461,6 +725,7 @@
       '</p></div>';
     document.getElementById('feedbackArea').innerHTML = fb;
     wireAccordion(document.getElementById('feedbackArea'));
+    wireReports(document.getElementById('feedbackArea'));
     document.getElementById('nextBtn').addEventListener('click', function () {
       if (last) finishRound();
       else { round.index++; drawQuestion(); }
@@ -474,20 +739,102 @@
     });
   }
 
+  /* مراجعة أخطاء الجولة: ذاكرة جلسة فقط (للضيف والملف معاً)، بلا حفظ دائم */
+  var lastReview = null;
+  function saveReviewForSession(review) {
+    lastReview = review;
+    try { sessionStorage.setItem('nurquiz:last-review', JSON.stringify(review)); } catch (e) { /* الذاكرة تكفي */ }
+  }
+  function loadReview() {
+    if (lastReview) return lastReview;
+    try { return JSON.parse(sessionStorage.getItem('nurquiz:last-review') || 'null'); }
+    catch (e) { return null; }
+  }
+  function viewReview() {
+    var review = loadReview();
+    if (!review) {
+      app.innerHTML = '<div class="panel center"><h2>مراجعة أخطائي</h2>' +
+        '<p>لا جولة في ذاكرة هذه الجلسة بعد. العب جولة تدريبية أولاً، ثم عد لمراجعة أخطائها هنا.</p>' +
+        '<p><a class="btn primary" href="#/">اختر مسابقة وابدأ التدريب</a></p></div>';
+      return;
+    }
+    var mistakes = review.answers.filter(function (a) { return a && !a.isCorrect; });
+    var html = '<h2>مراجعة أخطائي</h2><p class="muted">' + esc(review.compName) + ' · ' +
+      esc(review.levelTitle) + ' — مراجعة من ذاكرة جلسة التصفح فقط، لا تُحفظ دائماً ولا يراها غيرك.</p>';
+    if (!mistakes.length) {
+      html += '<div class="panel center"><p class="ok">لا أخطاء في هذه الجولة، أحسنت. واصل التدريب في مستوى آخر.</p>' +
+        '<p><a class="btn primary" href="#/comp/' + esc(review.compSlug) + '">مستويات المسابقة</a></p></div>';
+      app.innerHTML = html; return;
+    }
+    html += Core.groupMistakes(mistakes).map(function (g) {
+      return '<section class="panel mistake-group"><h3>' + esc(g.topic) + ' — ' +
+        cnt(g.items.length, 'question') + '</h3>' + g.items.map(function (a) {
+          var q = a.q;
+          var sim = a.similar;
+          return '<article class="mistake-item"><p class="q-text">' + esc(q.question) + '</p>' +
+            '<p class="muted">رقم السؤال الثابت: <strong dir="ltr">' + esc(q.refId || q.id || '') + '</strong></p>' +
+            '<p>' + (a.choice >= 0
+              ? '<span class="error">إجابتك: ' + esc(q.options[a.choice]) + '</span><br>' : '<span class="error">لم تُجب في الوقت.</span><br>') +
+            '<span class="ok"><strong>الإجابة الصحيحة:</strong> ' + esc(q.options[q.answerIndex]) + '</span></p>' +
+            (q.explanation ? '<p>' + esc(q.explanation) + '</p>' : '') +
+            (Core.referenceDetail(q).length
+              ? '<ul class="reference-detail">' + Core.referenceDetail(q).map(function (d) {
+                  return '<li><strong>' + esc(d.label) + ':</strong> ' + esc(d.text) + '</li>';
+                }).join('') + '</ul>' : '') +
+            (sim
+              ? '<div class="similar-exercise"><p><strong>تمرين مشابه:</strong> ' + esc(sim.question) + '</p>' +
+                '<ol class="similar-options">' + sim.options.map(function (o) {
+                  return '<li>' + esc(o) + '</li>';
+                }).join('') + '</ol>' +
+                '<button type="button" class="btn small similar-reveal">اكشف إجابة التمرين</button>' +
+                '<p class="similar-answer ok" hidden><strong>الإجابة:</strong> ' +
+                esc(sim.options[sim.answerIndex]) +
+                (sim.explanation ? ' — ' + esc(sim.explanation) : '') + '</p></div>'
+              : '<p class="muted">لا تمرين مشابهاً متاحاً من الموضوع نفسه في هذا المستوى.</p>') +
+            reportHTML({ compName: review.compName, levelTitle: review.levelTitle, refId: q.refId || q.id || '' }) +
+            '</article>';
+        }).join('') + '</section>';
+    }).join('') +
+      '<p class="row"><a class="btn primary" href="#/play/' + esc(review.compSlug) + '/' +
+      encodeURIComponent(review.levelId) + '">جولة تدريبية جديدة</a>' +
+      '<a class="btn" href="#/comp/' + esc(review.compSlug) + '">مستويات المسابقة</a>' +
+      '<a class="btn" href="#/">كل المسابقات</a></p>';
+    app.innerHTML = html;
+    wireReports(app);
+    Array.prototype.forEach.call(app.querySelectorAll('.similar-reveal'), function (btn) {
+      btn.addEventListener('click', function () {
+        var ans = btn.parentElement.querySelector('.similar-answer');
+        if (ans) ans.hidden = false;
+        btn.hidden = true;
+      });
+    });
+  }
+
   function finishRound() {
     var total = round.questions.length;
     var percent = Core.percentOf(round.correct, total);
     var pass = settings().passMark;
     var passed = percent >= pass;
+    var isGuest = !round.user;
     var cert = null;
+    /* مراجعة الأخطاء بذاكرة جلسة، مع تمرين مشابه لكل خطأ */
+    var roundIds = round.questions.map(function (q) { return q.id; });
+    saveReviewForSession({
+      compSlug: round.comp.slug, compName: round.comp.name,
+      levelId: round.levelId, levelTitle: round.levelTitle,
+      answers: round.answers.filter(Boolean).map(function (a) {
+        var sim = a.isCorrect ? null : Core.similarQuestion(round.pool, a.q, roundIds);
+        return { q: a.q, choice: a.choice, isCorrect: a.isCorrect,
+          similar: sim ? Core.prepareQuestion(sim) : null };
+      })
+    });
     if (round.user) {
       Store.saveRoundResult(round.user, {
         comp: round.comp.slug, compName: round.comp.name, levelId: round.levelId,
         levelTitle: round.levelTitle, correct: round.correct, total: total,
         percent: percent, at: Date.now()
       });
-      Store.markSeen(round.user, round.comp.slug, round.levelId,
-        round.questions.map(function (q) { return q.id; }));
+      Store.markSeen(round.user, round.comp.slug, round.levelId, roundIds);
       if (passed) {
         cert = Store.addCertificate(round.user, {
           code: Core.makeVerifyCode(), comp: round.comp.slug, compName: round.comp.name,
@@ -496,28 +843,80 @@
         });
       }
     }
-    app.innerHTML = '<div class="panel center"><h2>نتيجة الجولة</h2>' +
+    /* مشاركة تحدٍّ للضيف: سؤال بلا جواب ورابط مباشر، بلا اسم ولا درجة */
+    var challengeQ = round.questions[0];
+    var challengeUrl = location.origin + location.pathname + '#/comp/' + round.comp.slug;
+    var challengeText = 'تحدٍّ من منصة نور الإيمان والمعرفة — ' + round.comp.name + '\n' +
+      challengeQ.question + '\n' +
+      challengeQ.options.map(function (o, i) { return (i + 1) + '. ' + o; }).join('\n') +
+      '\nجرّب بنفسك: ' + challengeUrl;
+    var verdict;
+    if (isGuest) {
+      verdict = '<p class="' + (passed ? 'ok' : 'error') + '">' +
+        (passed ? 'أحسنت، بلغت حد النجاح (' + num(pass) + '٪) في هذه الجولة التدريبية.'
+                : 'لم تبلغ حد النجاح (' + num(pass) + '٪) بعد. راجع أخطاءك وحاول من جديد.') + '</p>' +
+        '<p class="guest-limit-note">' + GUEST_LIMIT_TEXT + '</p>' +
+        '<p class="muted">للحفظ وفتح المستويات التالية وشهادة تدريب محلية، أنشئ ' +
+        '<a href="#/login">ملفاً محلياً على هذا الجهاز</a>.</p>';
+    } else {
+      verdict = '<p class="' + (passed ? 'ok' : 'error') + '">' +
+        (passed ? 'مبارك! اجتزت المستوى بتقدير: ' + esc(Core.gradeFor(percent)) + '، وفُتح لك المستوى التالي إن وجد.'
+                : 'لم تبلغ حد النجاح (' + num(pass) + '٪) بعد. راجع الشروح وحاول من جديد.') + '</p>';
+    }
+    app.innerHTML = '<div class="panel center result-panel"><h2>نتيجة الجولة</h2>' +
       '<p class="muted">' + esc(round.comp.name) + ' · ' + esc(round.levelTitle) + '</p>' +
       '<div class="result-score">' + num(percent) + '٪</div>' +
-      '<p>أجبت عن ' + num(round.correct) + ' من ' + num(total) + ' أسئلة إجابة صحيحة.</p>' +
-      '<p class="' + (passed ? 'ok' : 'error') + '">' +
-      (passed ? 'مبارك! اجتزت المستوى بتقدير: ' + esc(Core.gradeFor(percent)) + '، وفُتح لك المستوى التالي إن وجد.'
-              : 'لم تبلغ حد النجاح (' + num(pass) + '٪) بعد. راجع الشروح وحاول من جديد.') + '</p>' +
-      (round.user ? '' : '<p class="muted">لعبت كضيف، فلم يُحفظ تقدمك. أنشئ ملفاً محلياً لحفظ النتائج والشهادات.</p>') +
+      '<p>أجبت عن ' + num(round.correct) + ' من ' + cnt(total, 'question') + ' إجابة صحيحة.</p>' +
+      verdict +
       '<p class="row" style="justify-content:center">' +
+      '<a class="btn primary" href="#/review">مراجعة أخطائي</a>' +
       '<a class="btn" href="#/play/' + esc(round.comp.slug) + '/' + encodeURIComponent(round.levelId) + '">جولة جديدة</a>' +
       '<a class="btn" href="#/comp/' + esc(round.comp.slug) + '">مستويات المسابقة</a>' +
-      (cert ? '<a class="btn primary" href="#/cert/' + esc(cert.code) + '">عرض الشهادة</a>' : '') +
-      '<a class="btn" href="#/">كل المسابقات</a></p></div>';
+      (cert ? '<a class="btn primary" href="#/cert/' + esc(cert.code) + '">عرض شهادة التدريب المحلية</a>' : '') +
+      '<a class="btn" href="#/">كل المسابقات</a></p>' +
+      (isGuest
+        ? '<section class="challenge-share"><h3>شارك تحدّياً</h3>' +
+          '<p class="muted">سؤال واحد بلا جواب ورابط مباشر للمسابقة، بلا اسمك ولا درجتك.</p>' +
+          '<div class="challenge-card"><p><strong>' + esc(round.comp.name) + '</strong></p>' +
+          '<p>' + esc(challengeQ.question) + '</p><ol>' +
+          challengeQ.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') +
+          '</ol><p dir="ltr">' + esc(challengeUrl) + '</p></div>' +
+          '<p class="row" style="justify-content:center">' +
+          '<button type="button" class="btn" id="challengeCopy">نسخ التحدي</button>' +
+          '<button type="button" class="btn" id="challengeShare">مشاركة التحدي</button></p>' +
+          '<p class="challenge-status ok" aria-live="polite"></p></section>'
+        : '') +
+      '</div>';
+    if (isGuest) {
+      var status = app.querySelector('.challenge-status');
+      document.getElementById('challengeCopy').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(challengeText)
+            .then(function () { status.textContent = 'نُسخ التحدي، الصقه أين تشاء.'; })
+            .catch(function () { status.textContent = challengeText; });
+        } else status.textContent = challengeText;
+      });
+      document.getElementById('challengeShare').addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: 'تحدٍّ من نور الإيمان والمعرفة', text: challengeText, url: challengeUrl })
+            .catch(function () { /* ألغى المستخدم المشاركة */ });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(challengeText)
+            .then(function () { status.textContent = 'لا مشاركة ويب في هذا المتصفح، فنُسخ التحدي بدلاً منها.'; })
+            .catch(function () { status.textContent = challengeText; });
+        } else status.textContent = challengeText;
+      });
+    }
     round = null;
   }
 
   /* ---------------- login / register ---------------- */
   function viewLogin() {
     app.innerHTML = '<div class="panel" style="max-width:520px;margin-inline:auto">' +
-      '<h2>ملف المتسابق المحلي</h2>' +
-      '<p class="muted">ملفك يُحفظ على هذا الجهاز فقط في هذه النسخة، وكلمة المرور تُحفظ كبصمة مملّحة لا بصيغتها الأصلية. ' +
-      'المزامنة عبر الأجهزة تأتي مع ربط Firebase لاحقاً.</p>' +
+      '<h2>ملف المتسابق' + localBadge() + '</h2>' +
+      '<p class="muted">ملفك ونتائجك وشهاداتك تُحفظ على هذا الجهاز فقط في هذه النسخة، ' +
+      'ولا يراها أحد غير من يستخدم هذا الجهاز، وكلمة المرور تُحفظ كبصمة مملّحة لا بصيغتها الأصلية. ' +
+      'استخدم اسماً مستعاراً إن شئت، ولا سيما للأطفال. تفاصيل ما يُجمع في <a href="#/privacy">صفحة الخصوصية</a>.</p>' +
       '<form id="loginForm"><div class="field"><label for="nameInput">الاسم</label>' +
       '<input id="nameInput" required autocomplete="username"></div>' +
       '<div class="field"><label for="passInput">كلمة المرور</label>' +
@@ -535,8 +934,8 @@
       var pass = document.getElementById('passInput').value;
       var job = mode === 'register' ? Store.register(name, pass) : Store.login(name, pass);
       job.then(function () {
-          /* اسم سجّله المستخدم فعلاً: يُرفق بسجل زياراته للإدارة */
-          if (window.VisitorLog) window.VisitorLog.rememberName(name);
+          /* تقليل ربط الاسم بسجل الزيارات: لا نمرّر الاسم إلى سجل الزوار */
+          try { localStorage.removeItem('noureleman:visitor-name'); } catch (e) { /* ignore */ }
           renderNav(); location.hash = '#/dashboard';
         })
         .catch(function (err) {
@@ -558,13 +957,14 @@
     });
     var passedKeys = Object.keys(p.best).filter(function (k) { return p.best[k] >= pass; });
     var certs = Store.getCertificates(user);
-    var html = '<h2>لوحة المتسابق: ' + esc(user) + '</h2>' +
+    var html = '<h2>ملفي' + localBadge() + ': ' + esc(user) + '</h2>' +
+      '<p class="muted">تقدمك وشهاداتك على هذا الجهاز فقط، ولا يراها غير من يستخدمه.</p>' +
       '<div class="stats-strip">' +
-      '<div class="stat-chip"><b>' + num(p.rounds.length) + '</b>جولة</div>' +
+      '<div class="stat-chip"><b>' + num(p.rounds.length) + '</b>' + cntWord(p.rounds.length, 'round') + '</div>' +
       '<div class="stat-chip"><b>' + num(totalQ ? Math.round(totalCorrect / totalQ * 100) : 0) + '٪</b>الدقة</div>' +
       '<div class="stat-chip"><b>' + num(best) + '٪</b>أفضل نتيجة</div>' +
-      '<div class="stat-chip"><b>' + num(passedKeys.length) + '</b>مستوى مجتاز</div>' +
-      '<div class="stat-chip"><b>' + num(certs.length) + '</b>شهادة</div></div>';
+      '<div class="stat-chip"><b>' + num(passedKeys.length) + '</b>' + cntWord(passedKeys.length, 'level') + ' مجتاز</div>' +
+      '<div class="stat-chip"><b>' + num(certs.length) + '</b>' + cntWord(certs.length, 'certificate') + '</div></div>';
     if (p.rounds.length) {
       html += '<div class="panel"><h3>أحدث الجولات</h3><table><thead><tr>' +
         '<th>المسابقة</th><th>المستوى</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' +
@@ -577,7 +977,7 @@
       html += '<p class="panel">لم تلعب أي جولة بعد. <a href="#/">اختر مسابقة وابدأ</a>.</p>';
     }
     if (certs.length) {
-      html += '<div class="panel"><h3>شهاداتي</h3><table><thead><tr>' +
+      html += '<div class="panel"><h3>شهادات التدريب المحلية</h3><table><thead><tr>' +
         '<th>المسابقة</th><th>المستوى</th><th>النتيجة</th><th>التقدير</th><th></th></tr></thead><tbody>' +
         certs.map(function (c) {
           return '<tr><td>' + esc(c.compName) + '</td><td>' + esc(c.levelTitle) + '</td>' +
@@ -594,8 +994,8 @@
       app.innerHTML = '<p class="panel">لوحة الصدارة مخفية حالياً من إعدادات الإدارة.</p>'; return;
     }
     var rows = Store.getLeaderboard();
-    app.innerHTML = '<h2>لوحة الصدارة</h2><p class="muted">ترتيب محلي لملفات هذا الجهاز فقط في هذه النسخة؛ ' +
-      'الترتيب العام عبر الأجهزة يأتي مع ربط Firebase.</p>' +
+    app.innerHTML = '<h2>لوحة الصدارة' + localBadge() + '</h2><p class="muted">ترتيب ملفات هذا الجهاز فقط؛ ' +
+      'لا تُنشر أسماء أو نتائج خارج جهازك، ولا سيما أسماء الأطفال ونتائجهم.</p>' +
       (rows.length
         ? '<div class="panel"><table><thead><tr><th>#</th><th>المتسابق</th><th>مستويات مجتازة</th>' +
           '<th>الدقة</th><th>أفضل نتيجة</th><th>جولات</th></tr></thead><tbody>' +
@@ -606,9 +1006,46 @@
         : '<p class="panel">لا توجد ملفات متسابقين على هذا الجهاز بعد.</p>');
   }
 
+
+  /* ---------------- الخصوصية ----------------
+     وصف دقيق لما تجمعه ملفات العداد وسجل الزيارات فعلاً
+     (js/visitor-counter.js وjs/visitor-log.js، قراءة وفحص). */
+  function privacyHTML() {
+    return '<section class="panel privacy-panel" id="privacy"><h2>الخصوصية: ما يُجمع، ولماذا، ومن يراه</h2>' +
+      '<h3>جولة الضيف والملف المحلي</h3>' +
+      '<p>جولة الضيف في ذاكرة جلسة التصفح فقط وتزول بإغلاقها: لا تُحفظ نتيجتها ولا تفتح مستوى ولا تصدر شهادة. ' +
+      'الملف المحلي ونتائجه وشهاداته على هذا الجهاز فقط، ولا يراها أحد غير من يستخدم هذا الجهاز، ' +
+      'ولا تُرفع إلى خادم في هذه النسخة. مراجعة الأخطاء وبلاغات الأسئلة المحفوظة محلية أيضاً على جهازك.</p>' +
+      '<h3>عداد الزوار وسجل الزيارات</h3>' +
+      '<p>يُعدّ كل متصفح مرة واحدة في جلسة التصفح عبر خدمة عدّ خارجية (Abacus) تزيد رقماً إجمالياً فقط. ' +
+      'ويُسجَّل مرة واحدة في الجلسة سجل زيارة للإدارة فيه: وقت الزيارة، والدولة والمنطقة/المحافظة والمدينة ' +
+      '<strong>بتقدير تقريبي</strong> من عنوان الاتصال عبر خدمتي ipwho.is ثم ipapi.co بديلاً، ولغة المتصفح، ' +
+      'ونوع الجهاز (هاتف/لوحي/كمبيوتر)، ومسار الصفحة. عنوان IP نفسه لا يُحفظ في سجل الزيارة، ' +
+      'وإن كانت خدمتا التقدير تستقبلانه تقنياً لإجراء التقدير كما في أي طلب ويب. ' +
+      'يُحفظ السجل حالياً في عقدة مستقلة بقاعدة بيانات Firebase خاصة بمنصة مدينة نصر مؤقتاً حتى يُربط ' +
+      'Firebase خاص بهذه المنصة، ويراه مشرف المنصة لغرض إحصاء الزيارات وتحسين الخدمة فقط.</p>' +
+      '<p><strong>الاسم:</strong> لا نمرّر اسم ملفك المحلي إلى سجل الزيارات من واجهة المنصة. ' +
+      'ولا يُربط اسم المتسابق بسجل الزيارات، ويُمسح أي اسم محفوظ من تسجيل سابق؛ ' +
+      'لذلك ننصح باسم مستعار، ولا سيما للأطفال، وبطلب حذف أي سجل يخصك من الإدارة.</p>' +
+      '<h3>المدة والحذف</h3>' +
+      '<p>لا حذف تلقائياً مجدولاً لسجل الزيارات حالياً؛ تبقى السجلات حتى يحذفها المشرف يدوياً. ' +
+      'لطلب حذف سجل زيارة أو تصحيحه تواصل مع مركز المبتكرون واتساب <span dir="ltr">01152673101</span> ' +
+      'أو بريد <a href="mailto:mobtker@gmail.com">mobtker@gmail.com</a>، واذكر وقت الزيارة التقريبي والدولة/المنطقة. ' +
+      'بيانات جهازك المحلية تحذفها أنت من إعدادات المتصفح (بيانات الموقع) في أي وقت.</p>' +
+      '<h3>الأطفال والشهادات</h3>' +
+      '<p>لا تنشر المنصة أسماء الأطفال أو صورهم أو نتائجهم؛ الصدارة والتحقق والملف محلية على الجهاز، ' +
+      'ويُنصح باسم مستعار للطفل ومتابعة ولي الأمر. ' +
+      'الشهادة الصادرة <strong>شهادة تدريب محلية</strong> تعليمية من المسابقة ومركز المبتكرون، ' +
+      'وليست اعتماداً رسمياً حكومياً أو أكاديمياً، والتحقق منها يكون على جهاز إصدارها.</p>' +
+      '<h3>خدمات خارجية أخرى</h3>' +
+      '<p>تشغيل إذاعة القرآن أو تلاوات المصحف المعلم يتصل بمصادر صوت خارجية، فتصلها بيانات الاتصال المعتادة ' +
+      'لأي طلب ويب. وإرسال بلاغ سؤال عبر واتساب اختياري بضغطك الزر، ويتضمن رقم السؤال وسببه وتصحيحك فقط.</p></section>';
+  }
+  function viewPrivacy() { app.innerHTML = privacyHTML(); }
+
   /* ---------------- sources ---------------- */
   function viewSources() {
-    app.innerHTML = '<h2>المصادر والتراخيص والتنبيهات</h2>' +
+    app.innerHTML = privacyHTML() + '<h2>المصادر والتراخيص والتنبيهات</h2>' +
       '<p class="muted">حُفظت المصادر والتراخيص والتنبيهات كما وردت في ملفات البنوك الأصلية.</p>' +
       catalog.competitions.map(function (c) {
         var html = '<div class="panel"><h3>' + esc(c.icon) + ' ' + esc(c.name) + '</h3>';
@@ -632,22 +1069,22 @@
   function viewAbout() {
     app.innerHTML = '<div class="panel"><h2>عن المنصة</h2>' +
       '<p>«اختبر معلوماتك — نور الإيمان والمعرفة» منصة مسابقات تعليمية عربية تجمع ' +
-      num(catalog.competitions.length) + ' مسابقة و' + num(catalog.totalQuestions) + ' سؤالاً في مستويات متدرجة. ' +
+      cnt(catalog.competitions.length, 'competition') + ' و' + cnt(catalog.totalQuestions, 'question') + ' في مستويات متدرجة. ' +
       'تُفتح المستويات تباعاً عند اجتياز السابق بنسبة ' + num(settings().passMark) + '٪ فأكثر، ' +
-      'وتصدر شهادة إنجاز تعليمية قابلة للطباعة برقم تحقق.</p>' +
+      'وتصدر شهادة تدريب محلية قابلة للطباعة برقم تحقق على جهاز إصدارها.</p>' +
       '<h3>الجهة المعدّة</h3><p>' + esc(CENTER.name) + '<br>تصميم وإعداد وترجمة المسابقات: ' +
       esc(CENTER.designer) + '<br>' + esc(CENTER.address) + '<br>' + esc(CENTER.phones) + '<br>' +
       '<a href="mailto:' + esc(CENTER.email) + '">' + esc(CENTER.email) + '</a></p>' +
       '<h3>تنبيهات</h3><p>المحتوى تعليمي عام؛ أسئلة الفقه ليست فتاوى، ونص القرآن الكريم بالرسم العثماني ' +
       'من مصدره المذكور في صفحة المصادر ويُرجع فيه إلى المصحف والتلقي عن معلّم متقن. ' +
-      'الشهادات شهادات تعليمية من المسابقة ومركز المبتكرون وليست اعتماداً حكومياً أو أكاديمياً رسمياً.</p></div>';
+      'الشهادات شهادات تدريب محلية تعليمية من المسابقة ومركز المبتكرون وليست اعتماداً حكومياً أو أكاديمياً رسمياً، ولا تنشر المنصة أسماء الأطفال أو صورهم أو نتائجهم.</p></div>';
   }
 
   /* ---------------- certificate + verify ---------------- */
   function certificateHTML(cert, userName) {
     return '<div class="certificate"><div class="seal" aria-hidden="true">۞</div>' +
       '<p class="muted">' + esc(CENTER.name) + '</p>' +
-      '<h2>شهادة إنجاز</h2>' +
+      '<h2>شهادة تدريب محلية</h2>' +
       '<p>تشهد منصة «اختبر معلوماتك — نور الإيمان والمعرفة» بأن</p>' +
       '<p class="name">' + esc(userName) + '</p>' +
       '<p>قد اجتاز مستوى «' + esc(cert.levelTitle) + '» في ' + esc(cert.compName) + '<br>' +
@@ -655,7 +1092,7 @@
       '<p>بتاريخ ' + esc(cert.date) + ' · رقم التحقق: <strong dir="ltr">' + esc(cert.code) + '</strong></p>' +
       '<p class="muted">تصميم وإعداد وترجمة المسابقات: ' + esc(CENTER.designer) + '<br>' +
       esc(CENTER.address) + ' · ' + esc(CENTER.phones) + ' · ' + esc(CENTER.email) + '</p>' +
-      '<p class="muted">شهادة تعليمية صادرة عن المسابقة ومركز المبتكرون، وليست اعتماداً حكومياً أو أكاديمياً رسمياً.</p></div>' +
+      '<p class="muted">شهادة تدريب محلية تعليمية صادرة عن المسابقة ومركز المبتكرون، وليست اعتماداً حكومياً أو أكاديمياً رسمياً، والتحقق منها على جهاز إصدارها.</p></div>' +
       '<p class="center no-print"><button type="button" class="btn primary" onclick="window.print()">طباعة / حفظ PDF</button></p>';
   }
   function viewCert(code) {
@@ -670,11 +1107,11 @@
     app.innerHTML = certificateHTML(cert, user);
   }
   function viewVerify() {
-    app.innerHTML = '<div class="panel" style="max-width:520px;margin-inline:auto"><h2>التحقق من شهادة</h2>' +
+    app.innerHTML = '<div class="panel" style="max-width:520px;margin-inline:auto"><h2>التحقق من شهادة' + localBadge() + '</h2>' +
       '<form id="verifyForm"><div class="field"><label for="codeInput">رقم التحقق</label>' +
       '<input id="codeInput" dir="ltr" placeholder="NUR-XXXXX-XXXXX" required></div>' +
       '<button type="submit" class="btn primary">تحقق</button></form><div id="verifyResult"></div>' +
-      '<p class="muted">التحقق في هذه النسخة محلي على هذا الجهاز؛ التحقق العام عبر الإنترنت يأتي مع ربط Firebase.</p></div>';
+      '<p class="muted">التحقق على جهاز إصدار الشهادة فقط في هذه النسخة؛ شهادة جهاز آخر لا تظهر هنا.</p></div>';
     document.getElementById('verifyForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var code = document.getElementById('codeInput').value;
@@ -723,13 +1160,14 @@
     }).join('') + '</div>';
   }
 
-  function viewLessons(comp, levelId, levelTitle, lessons, questionCount, startRound) {
+  function viewLessons(comp, levelId, levelTitle, lessons, questionCount, startRound, user) {
     app.innerHTML = '<h2>' + esc(comp.icon) + ' ' + esc(comp.name) + '</h2>' +
-      '<p class="muted center">' + esc(levelTitle) + ' · ' + num(questionCount) + ' سؤال في هذا المستوى · ' +
-      num(lessons.length) + ' دروس شرح قبل التدريب</p>' +
+      '<p class="muted center">' + esc(levelTitle) + ' · ' + cnt(questionCount, 'question') + ' في هذا المستوى · ' +
+      cnt(lessons.length, 'lesson') + ' شرح قبل التدريب</p>' +
+      preRoundNotice(user) +
       '<p class="panel center">اقرأ شرح القاعدة وأمثلتها أولاً على مهل، ثم ابدأ الأسئلة. ' +
-      'ويمكنك إعادة قراءة الشرح أثناء الجولة من زر «راجع شرح القاعدة» دون أن تفقد جولتك، ' +
-      'واجتز المستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي.</p>' +
+      'ويمكنك إعادة قراءة الشرح أثناء الجولة من زر «راجع شرح القاعدة» دون أن تفقد جولتك' +
+      (user ? '، واجتز المستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي.' : '.') + '</p>' +
       lessonsHTML(lessons) +
       '<p class="row lessons-actions">' +
       '<button type="button" class="btn primary" id="startRoundBtn">ابدأ أسئلة القاعدة / المستوى</button>' +
@@ -773,41 +1211,11 @@
     document.getElementById('closeLessonsBtn').focus();
   }
 
-  /* ---------------- news ticker (الشريط الإخباري) ---------------- */
+  /* الشريط الإخباري القديم أُلغي: أخفِ مضيفه في index.html إن بقي،
+     وشريط «لمحات المنصة» الجديد في تدفق الرئيسية فقط (platformTickerHTML). */
   function buildTicker() {
     var host = document.getElementById('newsTicker');
-    if (!host || !catalog) return;
-    var closed = false;
-    try { closed = sessionStorage.getItem('nurquiz:tickerClosed') === '1'; } catch (e) { /* ignore */ }
-    if (closed) { host.hidden = true; return; }
-    var items = Core.tickerItems(catalog);
-    var strip = items.map(function (it) {
-      return '<span class="tick-item"><b class="tick-name">' + esc(it.name) + '</b> ' +
-        '<span class="tick-info">' + esc(it.info) + '</span></span>' +
-        '<span class="tick-sep" aria-hidden="true">◆</span>';
-    }).join('');
-    host.hidden = false;
-    host.innerHTML =
-      '<span class="tick-label">أخبار المسابقات</span>' +
-      '<div class="tick-viewport" tabindex="0" aria-label="شريط معلومات المسابقات، مرّر أو المس لإيقاف الحركة">' +
-        '<div class="tick-track" style="animation-duration:' + Math.max(60, items.length * 7) + 's">' +
-          '<div class="tick-half">' + strip + '</div>' +
-          '<div class="tick-half" aria-hidden="true">' + strip + '</div>' +
-        '</div></div>' +
-      '<button type="button" class="tick-close" id="tickerClose" aria-label="إغلاق الشريط الإخباري" title="إغلاق">×</button>';
-    document.getElementById('tickerClose').addEventListener('click', function () {
-      host.hidden = true;
-      try { sessionStorage.setItem('nurquiz:tickerClosed', '1'); } catch (e) { /* ignore */ }
-    });
-    var viewport = host.querySelector('.tick-viewport');
-    var resumeId = null;
-    viewport.addEventListener('touchstart', function () {
-      host.classList.add('tick-paused');
-      if (resumeId) clearTimeout(resumeId);
-    }, { passive: true });
-    viewport.addEventListener('touchend', function () {
-      resumeId = setTimeout(function () { host.classList.remove('tick-paused'); }, 3000);
-    }, { passive: true });
+    if (host) { host.hidden = true; host.innerHTML = ''; }
   }
 
   /* ---------------- useful tools (أدوات مفيدة) ---------------- */
@@ -845,10 +1253,10 @@
 
       /* مدخلا إذاعة القرآن الكريم المصرية والمصحف المعلم قبل بقية الأدوات */
       '<section class="tool-card"><h3>۞ إذاعة القرآن الكريم المصرية</h3>' +
-      '<p class="muted">البث المباشر من القاهرة داخل المنصة، يعمل من أول ضغطة مع تحكم كامل في مستوى الصوت.</p>' +
+      '<p class="muted">البث المباشر من القاهرة داخل المنصة، مع تحكم كامل في مستوى الصوت.</p>' +
       '<a class="btn primary" href="#/radio">▶ استمع للبث المباشر</a></section>' +
       '<section class="tool-card"><h3>۞ المصحف المعلم</h3>' +
-      '<p class="muted">٥٠ قارئاً في قائمة واحدة، اختيار السورة والآيات والتكرار والتسميع، ومصدران لصوت كل آية.</p>' +
+      '<p class="muted">خمسون خيار تلاوة في قائمة واحدة، اختيار السورة والآيات والتكرار والتسميع، ومصدران لصوت كل آية.</p>' +
       '<a class="btn primary" href="#/mushaf">▶ ابدأ التلاوة والتكرار</a></section>' +
       '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
       (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
@@ -883,7 +1291,7 @@
       '<div class="tool-out" id="focusOut" aria-live="polite"></div></section>' +
 
       /* 3 — خطة مراجعة */
-      '<section class="tool-card tool-wide"><h3>۞ مولّد خطة المراجعة</h3>' +
+      '<section class="tool-card tool-wide" id="reviewPlanTool"><h3>۞ مولّد خطة المراجعة الأسبوعية</h3>' +
       '<p class="muted">اكتب موضوعاتك (كل موضوع في سطر) وعدد الأيام ودقائق كل يوم، وتُبنى لك خطة بيوم مراجعة شاملة كل أسبوع.</p>' +
       '<div class="field"><label for="planTopics">الموضوعات</label>' +
       '<textarea id="planTopics" rows="4">قواعد اللغة العربية\nقواعد اللغة الإنجليزية\nالحديث النبوي\nالتاريخ والحضارة الإسلامية</textarea></div>' +
@@ -1185,9 +1593,13 @@
   function route() {
     stopTimer();
     stopToolTimer();
+    if (tickerCleanup) tickerCleanup();
     if (window.QuranAudio) window.QuranAudio.stopAll();
     var hash = location.hash || '#/';
     var parts = hash.replace(/^#\//, '').split('/').map(decodeURIComponent);
+    /* إخفاء الزخارف من شاشة السؤال والنتيجة والنماذج (تنسيقها في CSS) */
+    var focusView = ['play', 'login', 'verify', 'cert', 'review'].indexOf(parts[0]) !== -1;
+    document.body.classList.toggle('focus-view', focusView);
     window.scrollTo(0, 0);
     if (!catalog) return;
     if (parts[0] === '' ) viewHome();
@@ -1196,7 +1608,15 @@
     else if (parts[0] === 'login') viewLogin();
     else if (parts[0] === 'dashboard') viewDashboard();
     else if (parts[0] === 'leaderboard') viewLeaderboard();
-    else if (parts[0] === 'tools') viewTools();
+    else if (parts[0] === 'tools') {
+      viewTools();
+      if (parts[1] === 'plan') {
+        var planEl = document.getElementById('reviewPlanTool');
+        if (planEl) planEl.scrollIntoView({ block: 'start' });
+      }
+    }
+    else if (parts[0] === 'review') viewReview();
+    else if (parts[0] === 'privacy') viewPrivacy();
     else if (parts[0] === 'learn') {
       if (window.NourLearn && parts[1] && window.NourLearn.articleHTML) {
         app.innerHTML = window.NourLearn.articleHTML(parts[1]);

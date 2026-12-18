@@ -17,6 +17,7 @@
     'https://stream.radiojar.com/8s5u5tpdtwzuv',
     'https://radio.xecod.com/station/quran-cairo'
   ];
+  var RADIO_TIMEOUT_MS = 15000; /* مهلة تحميل كل مصدر قبل البديل/الخطأ */
 
   /* ---------- القراء: 50 خياراً في كومبوبوكس واحد (بالأشهر أولاً) ----------
      44 تلاوة آية بآية من EveryAyah و6 قراء من MP3Quran بتوقيتات آياتهم الرسمية. */
@@ -257,16 +258,18 @@
       '<section class="qa-hero"><div class="qa-hero-star" aria-hidden="true">۞</div>' +
       '<h2>إذاعة القرآن الكريم المصرية</h2>' +
       '<p>استمع للبث المباشر لتلاوات وبرامج إذاعة القرآن الكريم من القاهرة (98.2 FM في القاهرة الكبرى) داخل المنصة. ' +
-      'البث مجهّز ومحمّل افتراضياً، فاضغط «تشغيل البث المباشر» مرة واحدة ويبدأ الاستماع. ' +
-      'إن تعذر تشغيل البث في متصفحك أو شبكتك جرّبنا المصدر البديل تلقائياً، ولك أيضاً التطبيق الرسمي للإذاعة وصفحة الاستماع البديلة. ' +
+      'اضغط «تشغيل البث المباشر» وسيبدأ الاتصال بالبث؛ قد يستغرق بدء الصوت لحظات بحسب سرعة اتصالك، ' +
+      'وإن تأخر أو تعذر جرّبنا المصدر البديل تلقائياً، وإن لم ينجح ظهرت لك رسالة واضحة وخيار «إعادة المحاولة» ' +
+      'ورابطا التطبيق الرسمي للإذاعة وصفحة الاستماع البديلة بالأسفل. ' +
       'ولك مؤقّت نوم يوقف البث بعد مدة تختارها، وزر لمشاركة رابط الإذاعة.</p></section>' +
       '<section class="qa-panel" aria-label="مشغّل إذاعة القرآن الكريم المصرية">' +
       '<div class="qa-play-row">' +
       '<button type="button" class="btn primary qa-big" id="radioPlay">▶ تشغيل البث المباشر</button>' +
       '<button type="button" class="btn qa-big" id="radioStop">إيقاف البث</button>' +
-      '<button type="button" class="btn qa-big" id="radioRetry" hidden>إعادة محاولة تشغيل البث</button>' +
+      '<button type="button" class="btn qa-big" id="radioRetry" hidden>إعادة المحاولة</button>' +
       '</div>' +
-      '<p class="qa-status" id="radioStatus" aria-live="polite">البث جاهز ومحمّل — اضغط «تشغيل البث المباشر» للاستماع.</p>' +
+      '<p class="qa-status" id="radioStatus" data-radio-state="stopped" aria-live="polite">' +
+      'حالة البث: متوقف — اضغط «تشغيل البث المباشر» لبدء الاتصال بالبث.</p>' +
       '<div style="' + QA_COMPACT_ROW + '">' +
       '<div class="field" style="' + QA_COMPACT_FIELD + '">' +
       '<label for="radioSleep" style="' + QA_CENTER_LABEL + '">مؤقّت النوم — إيقاف البث تلقائياً</label>' +
@@ -280,7 +283,7 @@
       '<p class="qa-status" id="radioSleepStatus" aria-live="polite"></p>' +
       '<p class="qa-status" id="radioShareStatus" aria-live="polite"></p>' +
       volumeBoxHTML('radioAudio', 'إذاعة القرآن الكريم المصرية') +
-      '<audio id="radioAudio" class="qa-audio" controls preload="auto" aria-label="مشغّل بث إذاعة القرآن الكريم المصرية"></audio>' +
+      '<audio id="radioAudio" class="qa-audio" controls preload="none" aria-label="مشغّل بث إذاعة القرآن الكريم المصرية"></audio>' +
       '<div class="qa-play-row qa-ext">' +
       '<a class="btn" href="https://play.google.com/store/apps/details?id=com.mcit.holyquranradio&amp;hl=ar" target="_blank" rel="noopener">التطبيق الرسمي لإذاعة القرآن الكريم من القاهرة</a>' +
       '<a class="btn" href="https://e-quran.com/quran-radio/" target="_blank" rel="noopener">صفحة استماع بديلة للبث</a>' +
@@ -288,43 +291,80 @@
 
     var audio = track($('radioAudio'));
     var status = $('radioStatus'), playBtn = $('radioPlay'), retryBtn = $('radioRetry');
-    var sourceIdx = 0, attempt = 0, wantPlay = false;
-    /* تجهيز البث افتراضياً قبل الضغط حتى يعمل من أول ضغطة */
-    audio.src = RADIO_SOURCES[0];
-    audio.load();
+    var sourceIdx = 0, attempt = 0, wantPlay = false, loadTimer = null;
+    /* لا تحميل مسبق للبث: يبدأ الاتصال عند ضغط التشغيل، ومهلة التحميل
+       نحو ١٥ ثانية لكل مصدر قبل التبديل للبديل أو إظهار الخطأ وإعادة المحاولة. */
     wireAllVolumes(app);
 
-    function fail() {
+    /* حالات معروفة بنص صريح لا بلون وحده: متوقف/جارٍ التحميل/يُبث الآن/خطأ */
+    function setState(state, text) {
+      status.setAttribute('data-radio-state', state);
+      status.textContent = text;
+    }
+    function clearLoadTimer() {
+      if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+    }
+    function startLoadTimer(my) {
+      clearLoadTimer();
+      loadTimer = setTimeout(function () {
+        loadTimer = null;
+        if (my !== attempt || !wantPlay) return;
+        if (!audio.paused && audio.readyState >= 3) return; /* البث يتقدم فعلاً */
+        fail('timeout');
+      }, RADIO_TIMEOUT_MS);
+    }
+    function fail(reason) {
+      clearLoadTimer();
+      if (!wantPlay) return;
       if (sourceIdx < RADIO_SOURCES.length - 1) {
         sourceIdx++;
-        status.textContent = 'تعذر الاتصال بمصدر البث الأول — نجرّب المصدر البديل الآن تلقائياً...';
+        setState('loading', 'حالة البث: جارٍ التحميل — ' +
+          (reason === 'timeout'
+            ? 'تأخر مصدر البث الأول عن الاستجابة، فنجرّب المصدر البديل الآن تلقائياً...'
+            : 'تعذر الاتصال بمصدر البث الأول، فنجرّب المصدر البديل الآن تلقائياً...'));
         audio.src = RADIO_SOURCES[sourceIdx];
         audio.load();
-        if (wantPlay) tryPlay();
+        tryPlay();
         return;
       }
       wantPlay = false;
+      attempt++;
+      try { audio.pause(); } catch (e) { /* ignore */ }
       playBtn.textContent = '▶ تشغيل البث المباشر';
       retryBtn.hidden = false;
-      status.innerHTML = '<span class="error">تعذر تشغيل البث داخل المنصة من مصدريه — غالباً لانقطاع الاتصال أو حجب شبكتك لخوادم البث. ' +
-        'تأكد من اتصالك وارفع مستوى صوت الإذاعة بالأعلى ثم اضغط «إعادة محاولة تشغيل البث»، أو افتح التطبيق الرسمي للإذاعة أو صفحة الاستماع البديلة.</span>';
+      status.setAttribute('data-radio-state', 'error');
+      status.innerHTML = '<span class="error">حالة البث: خطأ — تعذر تشغيل البث داخل المنصة ' +
+        'من مصدريه' + (reason === 'timeout' ? ' بعد مهلة التحميل' : '') +
+        '، غالباً لانقطاع الاتصال أو بطئه أو حجب شبكتك لخوادم البث. ' +
+        'تأكد من اتصالك وارفع مستوى صوت الإذاعة بالأعلى ثم اضغط «إعادة المحاولة»، ' +
+        'أو افتح «التطبيق الرسمي لإذاعة القرآن الكريم من القاهرة» أو ' +
+        '«صفحة استماع بديلة للبث» بالأسفل.</span>';
     }
     function tryPlay() {
       var my = ++attempt;
-      status.textContent = 'جارٍ الاتصال ببث إذاعة القرآن الكريم من القاهرة...';
+      setState('loading', 'حالة البث: جارٍ التحميل — نتصل ببث إذاعة القرآن الكريم ' +
+        'من القاهرة، وقد يستغرق بدء الصوت لحظات بحسب اتصالك...');
+      startLoadTimer(my);
       var pr = audio.play();
       if (pr && pr.catch) pr.catch(function (err) {
         if (my !== attempt) return;
         if (err && err.name === 'AbortError') return;
-        fail();
+        fail('error');
       });
     }
+    function stopRadio(text) {
+      wantPlay = false; attempt++; clearLoadTimer();
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      playBtn.textContent = '▶ تشغيل البث المباشر';
+      setState('stopped', text);
+    }
     playBtn.onclick = function () {
-      if (!audio.paused) {
-        wantPlay = false; attempt++;
-        audio.pause();
-        playBtn.textContent = '▶ تشغيل البث المباشر';
-        status.textContent = 'أُوقف البث مؤقتاً — اضغط «تشغيل البث المباشر» للاستئناف.';
+      if (wantPlay && !audio.paused) {
+        stopRadio('حالة البث: متوقف مؤقتاً — اضغط «تشغيل البث المباشر» للاستئناف.');
+        return;
+      }
+      if (wantPlay) { /* ضغط أثناء التحميل: إلغاء المحاولة */
+        stopRadio('حالة البث: متوقف — أُلغي الاتصال بالبث، اضغط «تشغيل البث المباشر» متى شئت.');
         return;
       }
       wantPlay = true;
@@ -334,10 +374,7 @@
       tryPlay();
     };
     $('radioStop').onclick = function () {
-      wantPlay = false; attempt++;
-      audio.pause();
-      playBtn.textContent = '▶ تشغيل البث المباشر';
-      status.textContent = 'أُوقف البث.';
+      stopRadio('حالة البث: متوقف — أُوقف البث، اضغط «تشغيل البث المباشر» للاستماع مجدداً.');
     };
     retryBtn.onclick = function () {
       sourceIdx = 0; wantPlay = true; retryBtn.hidden = true;
@@ -346,15 +383,25 @@
       tryPlay();
     };
     audio.addEventListener('playing', function () {
+      clearLoadTimer();
       retryBtn.hidden = true;
       playBtn.textContent = '⏸ إيقاف مؤقت';
-      status.textContent = 'يُبث الآن: إذاعة القرآن الكريم من القاهرة — استماعاً مباركاً.';
+      setState('playing', 'حالة البث: يُبث الآن — إذاعة القرآن الكريم من القاهرة، استماعاً مباركاً.');
     });
     audio.addEventListener('error', function () {
-      if (audio.getAttribute('src') && wantPlay) fail();
+      if (audio.getAttribute('src') && wantPlay) fail('error');
     });
     audio.addEventListener('waiting', function () {
-      if (wantPlay) status.textContent = 'جارٍ تحميل البث... لحظات ويصلك الصوت بإذن الله.';
+      if (!wantPlay) return;
+      setState('loading', 'حالة البث: جارٍ التحميل — ننتظر وصول الصوت، ' +
+        'وإن طال الانتظار جرّبنا المصدر البديل تلقائياً...');
+      if (!loadTimer) startLoadTimer(attempt);
+    });
+    audio.addEventListener('stalled', function () {
+      if (!wantPlay) return;
+      setState('loading', 'حالة البث: جارٍ التحميل — توقف وصول بيانات البث مؤقتاً، ' +
+        'وإن لم يستأنف جرّبنا المصدر البديل تلقائياً...');
+      if (!loadTimer) startLoadTimer(attempt);
     });
 
     /* مؤقّت النوم: عدّاد ظاهر وإلغاء، ويوقف البث فعلياً عند انتهائه */
@@ -369,10 +416,11 @@
       if (remain <= 0) {
         clearSleepTimer();
         sleepSel.value = '0'; sleepCancel.hidden = true;
-        wantPlay = false; attempt++;
+        wantPlay = false; attempt++; clearLoadTimer();
         try { audio.pause(); } catch (e) { /* ignore */ }
         playBtn.textContent = '▶ تشغيل البث المباشر';
-        status.textContent = 'أوقف مؤقّت النوم البث بعد انتهاء المدة المختارة — اضغط «تشغيل البث المباشر» متى أردت الاستئناف.';
+        setState('stopped', 'حالة البث: متوقف — أوقف مؤقّت النوم البث بعد انتهاء المدة ' +
+          'المختارة، اضغط «تشغيل البث المباشر» متى أردت الاستئناف.');
         sleepStatus.textContent = 'انتهى مؤقّت النوم وأُوقف البث.';
         return;
       }
@@ -419,12 +467,17 @@
     if (isNaN(v)) return 1;
     return Math.max(1, Math.min(100, v));
   }
+  function timesLabel(n) {
+    n = Number(n);
+    if (n === 1) return 'مرة واحدة';
+    if (n === 2) return 'مرتين';
+    if (n >= 3 && n <= 10) return num(n) + ' مرات';
+    return num(n) + ' مرة';
+  }
   function repeatLabel() {
     var r = repeatRounds();
     if (r === Infinity) return 'تكرار مستمر حتى توقفه';
-    if (r === 1) return 'مرة واحدة';
-    if (r === 2) return 'مرتين';
-    return num(r) + ' مرات';
+    return timesLabel(r);
   }
   function roundText() {
     return 'التكرار ' + num(play.round) + (play.rounds === Infinity ? ' (مستمر)' : ' من ' + num(play.rounds));
@@ -432,6 +485,7 @@
   function ayahCountLabel(n) {
     if (n === 1) return 'آية واحدة';
     if (n === 2) return 'آيتان';
+    if (n >= 3 && n <= 10) return num(n) + ' آيات';
     return num(n) + ' آية';
   }
   function currentKey() {
@@ -473,8 +527,8 @@
     if (to < from) { var t = from; from = to; to = t; note = 'صُحّح النطاق تلقائياً: «من آية» لا تتجاوز «إلى آية».'; }
     fromEl.value = String(from); fromEl.dataset.want = String(from);
     toEl.value = String(to); toEl.dataset.want = String(to);
-    $('mBoundsHint').textContent = 'سورة ' + plainName(meta[1]) + ' عدد آياتها ' + num(count) +
-      ' آية — اختر من ١ إلى ' + num(count) + '.';
+    $('mBoundsHint').textContent = 'سورة ' + plainName(meta[1]) + ' عدد آياتها ' +
+      ayahCountLabel(count) + ' — اختر من ١ إلى ' + num(count) + '.';
     $('mSelectedCount').textContent = juz ? 'جزء كامل' :
       'المختار: ' + ayahCountLabel(to - from + 1) + ' (من ' + num(from) + ' إلى ' + num(to) + ')';
     $('mRangeNote').textContent = note;
@@ -894,7 +948,7 @@
       '<div class="qa-plain">' +
       '<section class="qa-plain-head">' +
       '<h2>المصحف المعلم</h2>' +
-      '<p>اختر الشيخ من خمسين قارئاً، ثم السورة من السور الـ114، ثم الآيات من وإلى، ' +
+      '<p>اختر الشيخ من خمسين خيار تلاوة، ثم السورة من السور الـ114، ثم الآيات من وإلى، ' +
       'ثم عدد مرات التكرار، واضغط تشغيل. تُظلَّل الآية الجارية، ولكل آية مصدران للصوت ' +
       'يُجرَّب الثاني تلقائياً عند فشل الأول، ويُحفظ اختيارك وآخر آية على جهازك.</p></section>' +
 
@@ -905,8 +959,8 @@
 
       '<div class="qa-step"><div class="qa-step-head"><span class="qa-step-num">١</span>' +
       '<span class="qa-step-title">اختيار الشيخ</span></div>' +
-      '<div class="field"><label for="mReciter">الشيخ / القارئ (50)</label><select id="mReciter"></select></div>' +
-      '<p class="qa-hint" id="mReciterCount">خمسون قارئاً في قائمة واحدة</p></div>' +
+      '<div class="field"><label for="mReciter">الشيخ / خيار التلاوة (٥٠ خياراً)</label><select id="mReciter"></select></div>' +
+      '<p class="qa-hint" id="mReciterCount">خمسون خيار تلاوة في قائمة واحدة</p></div>' +
 
       '<div class="qa-step"><div class="qa-step-head"><span class="qa-step-num">٢</span>' +
       '<span class="qa-step-title">اختيار السورة</span></div>' +
@@ -1009,7 +1063,7 @@
     /* تعبئة القوائم */
     $('mSurah').innerHTML = SURAHS.map(function (s) {
       return '<option value="' + s[0] + '"' + (s[0] === 112 ? ' selected' : '') + '>' +
-        num(s[0]) + '. سورة ' + esc(plainName(s[1])) + ' (' + num(s[2]) + ' آية)</option>';
+        num(s[0]) + '. سورة ' + esc(plainName(s[1])) + ' (' + ayahCountLabel(s[2]) + ')</option>';
     }).join('');
     $('mJuz').innerHTML = Array.from({ length: 30 }, function (_, i) {
       return '<option value="' + (i + 1) + '">الجزء ' + num(i + 1) + '</option>';
@@ -1017,7 +1071,7 @@
     $('mReciter').innerHTML = RECITERS.map(function (r) {
       return '<option value="' + esc(r[1]) + '">' + esc(r[0]) + '</option>';
     }).join('');
-    $('mReciterCount').textContent = 'خمسون قارئاً في قائمة واحدة — اختر الشيخ';
+    $('mReciterCount').textContent = 'خمسون خيار تلاوة في قائمة واحدة — اختر الشيخ';
     track($('mAudio'));
     wireAllVolumes(app);
 
@@ -1184,6 +1238,7 @@
     /* للاختبار المنطقي */
     _reciters: RECITERS, _editions: EDITIONS, _radioSources: RADIO_SOURCES,
     _surahs: SURAHS, _audioSources: audioSources, _shareSection: shareSection,
+    _radioTimeoutMs: RADIO_TIMEOUT_MS, _timesLabel: timesLabel,
     _keys: { teacher: TEACHER_KEY, progress: PROGRESS_KEY, bookmarks: BOOKMARKS_KEY },
     _sleepTimer: sleepTimer, _readProgress: readProgress, _readBookmarks: readBookmarks
   };

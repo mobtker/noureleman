@@ -229,40 +229,21 @@
   var local = store('localStorage') ||
     { getItem: function () { return null; }, setItem: function () {} };
 
+  /* تقليل البيانات (تقرير الفحص 2026-12-18): لا يُربط اسم المتسابق
+     بسجل الزيارات إطلاقاً، ويُمسح أي اسم محفوظ من تسجيل سابق. */
   api.knownName = function () {
-    try {
-      var saved = local.getItem(NAME_KEY);
-      if (saved) return saved;
-      var sess = JSON.parse(local.getItem('nurquiz:session') || 'null');
-      return (typeof sess === 'string') ? sess : '';
-    } catch (e) { return ''; }
+    try { local.removeItem(NAME_KEY); } catch (e) { /* ignore */ }
+    return '';
   };
 
-  /* اسم سجّله المستخدم فعلاً: يُحفظ محلياً، ويُرفق بسجل زيارة الجلسة
-     الحالية إن وُجد، وبكل زياراته اللاحقة. */
-  api.rememberName = function (name) {
-    name = String(name || '').trim().slice(0, 80);
-    if (!name) return;
-    try { local.setItem(NAME_KEY, name); } catch (e) { /* ignore */ }
-    var key = null;
-    try { key = session.getItem(SESSION_REC_KEY); } catch (e) { key = null; }
-    if (!key || typeof fetch === 'undefined') return;
-    if (isLocalHost(root.location ? root.location.hostname : '')) return;
-    timed(fetch, DB_BASE + '/' + LOG_NODE + '/' + encodeURIComponent(key) + '.json', {
-      method: 'PATCH',
-      cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name })
-    }, 6000).catch(function () { /* الاسم محفوظ محلياً للزيارات اللاحقة */ });
-  };
+  api.rememberName = function () { /* معطّلة عمداً: لا ربط للاسم بالزيارات */ };
 
   function init() {
     /* التسجيل في صفحة المنصة فقط (فيها شارة العداد العلوية)،
        لا في لوحة الإدارة حتى لا تُعدّ زيارات الإدارة زواراً. */
     if (!document.getElementById('visitorCountTop')) return;
     if (typeof fetch === 'undefined') return;
-    var existing = api.knownName();
-    if (existing) { try { local.setItem(NAME_KEY, existing); } catch (e) { /* ignore */ } }
+    api.knownName(); /* مسح أي اسم قديم دون إرفاقه بالسجل */
     createLogger({
       fetch: fetch,
       session: session,

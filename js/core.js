@@ -39,7 +39,10 @@
       reference: q.reference || '',
       sourceUrl: q.sourceUrl || '',
       topic: q.topic || '',
-      lessonId: q.lessonId || ''
+      lessonId: q.lessonId || '',
+      surah: q.surah || '', ayah: q.ayah || '', juz: q.juz || '',
+      book: q.book || '', hadithNumber: q.hadithNumber || '',
+      grade: q.grade || '', chapter: q.chapter || ''
     };
   }
 
@@ -118,28 +121,167 @@
     return clampFontScale(clampFontScale(current) + (dir > 0 ? FONT_SCALE_STEP : -FONT_SCALE_STEP));
   }
 
-  /* ---------- news ticker items from catalog (pure) ---------- */
+  /* ---------- Arabic count forms (pure) ----------
+     1: مستوى واحد / سؤال واحد / محطة واحدة · 2: مستويان / سؤالان / محطتان
+     3-10: مستويات / أسئلة / محطات · 11-99: مستوى / سؤالاً / محطة
+     100+: بحسب آخر رقمين (209 مستويات، 76,500 سؤال، 100 مستوى). */
+  var COUNT_FORMS = {
+    level:       { one: 'مستوى واحد', two: 'مستويان', few: 'مستويات', many: 'مستوى' },
+    question:    { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤال' },
+    station:     { one: 'محطة واحدة', two: 'محطتان', few: 'محطات', many: 'محطة' },
+    lesson:      { one: 'درس واحد', two: 'درسان', few: 'دروس', many: 'درساً' },
+    competition: { one: 'مسابقة واحدة', two: 'مسابقتان', few: 'مسابقات', many: 'مسابقة' },
+    round:       { one: 'جولة واحدة', two: 'جولتان', few: 'جولات', many: 'جولة' },
+    certificate: { one: 'شهادة واحدة', two: 'شهادتان', few: 'شهادات', many: 'شهادة' }
+  };
+  function countWord(n, kind) {
+    var f = COUNT_FORMS[kind] || COUNT_FORMS.question;
+    n = Math.abs(Math.floor(Number(n) || 0));
+    if (n === 1) return f.one.replace(/ (واحد|واحدة)$/, '');
+    if (n === 2) return f.two;
+    var tail = n % 100;
+    if ((n >= 3 && n <= 10) || (n > 100 && tail >= 3 && tail <= 10)) return f.few;
+    return f.many;
+  }
+  /* Full label with number: «٥ مستويات» / «مستويان» / «مستوى واحد». */
+  function countLabel(n, kind, formatNum) {
+    var f = COUNT_FORMS[kind] || COUNT_FORMS.question;
+    n = Math.floor(Number(n) || 0);
+    if (n === 1) return f.one;
+    if (n === 2) return f.two;
+    var shown = formatNum ? formatNum(n) : String(n);
+    return shown + ' ' + countWord(n, kind);
+  }
+
+  /* ---------- stable question id + reference detail (pure) ----------
+     الرقم ثابت: من حقل id في بيانات السؤال مسبوقاً بمسابقته، وإن غاب
+     رُكّب من المسابقة والمستوى وفهرس السؤال في بنكه. المرجع المفصّل
+     يُستخرج من حقول السؤال ونص مرجعه فقط، بلا اختلاق. */
+  function questionRefId(compSlug, levelId, q, poolIndex) {
+    if (q && q.id) return compSlug + ':' + q.id;
+    return compSlug + ':' + levelId + ':' + (typeof poolIndex === 'number' ? poolIndex : 0);
+  }
+  function referenceDetail(q) {
+    q = q || {};
+    var ref = String(q.reference || '');
+    var parts = [];
+    var surah = q.surah, ayah = q.ayah;
+    if (!surah) {
+      var plain = ref.replace(/[\u064B-\u0652\u0640]/g, '');
+      var m = plain.match(/سورة\s+([^\s،؛:]+(?:\s+[^\s،؛:]+)?)\s*[،؛]?\s*(?:الآية|اية|آية)\s*([0-9٠-٩]+)/);
+      if (m) { surah = m[1].trim(); ayah = ayah || m[2]; }
+    }
+    if (surah) parts.push({ label: 'السورة', text: String(surah) });
+    if (ayah) parts.push({ label: 'الآية', text: String(ayah) });
+    if (q.juz) parts.push({ label: 'الجزء', text: String(q.juz) });
+    else {
+      var jm = ref.match(/الجزء\s*([0-9٠-٩]+)/);
+      if (jm && surah) parts.push({ label: 'الجزء', text: jm[1] });
+    }
+    var book = q.book, num = q.hadithNumber;
+    if (!book) {
+      var hm = ref.match(/(صحيح البخاري|صحيح مسلم|الأربعون النووية|سنن أبي داود|سنن الترمذي|سنن النسائي|سنن ابن ماجه|مسند أحمد|موطأ مالك|رياض الصالحين)\s*[،؛]?\s*(?:الحديث\s*)?([0-9٠-٩]+)?/);
+      if (hm) { book = hm[1]; num = num || hm[2] || ''; }
+    }
+    if (book) parts.push({ label: 'الكتاب', text: String(book) });
+    if (num) parts.push({ label: 'رقم الحديث', text: String(num) });
+    var grade = q.grade;
+    if (!grade) {
+      var gm = ref.match(/(متفق عليه|حسن لغيره|حسن|ضعيف)/) ||
+        ref.match(/(?:درجته|درجة الحديث)[:：]?\s*(صحيح|حسن|ضعيف)/);
+      if (gm) grade = gm[1];
+    }
+    if (grade) parts.push({ label: 'درجة الحديث', text: String(grade) });
+    if (q.chapter) parts.push({ label: 'الباب / الموضع', text: String(q.chapter) });
+    if (ref) parts.push({ label: 'المرجع كما في بيانات السؤال', text: ref });
+    return parts;
+  }
+
+  /* ---------- platform highlights ticker items (pure) ----------
+     اثنا عشر بنداً بروابط حقيقية، والأرقام من catalog لا نصوص جامدة. */
   function tickerItems(catalog) {
-    var comps = ((catalog && catalog.competitions) || []).filter(function (c) { return c.visible !== false; })
-      .slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    var comps = ((catalog && catalog.competitions) || []).filter(function (c) { return c.visible !== false; });
     var totalLevels = comps.reduce(function (a, c) { return a + (c.levelsCount || 0); }, 0);
-    var items = [{
-      name: 'منصة اختبر معلوماتك — نور الإيمان والمعرفة',
-      info: comps.length + ' مسابقة · ' + Number(catalog.totalQuestions || 0).toLocaleString('en-US') +
-        ' سؤال · ' + totalLevels + ' مستوى ومحطة · اجتز كل مستوى بنسبة 70٪ فأكثر ليُفتح التالي وتحصل على شهادة إنجاز'
-    }];
-    comps.forEach(function (c) {
-      var info = Number(c.questions || 0).toLocaleString('en-US') + ' سؤال · ' +
-        (c.levelsCount || 0) + ' مستوى · تصنيف: ' + (c.category || '');
-      if (c.hasLessons) info += ' · شرح مبسط وأمثلة قبل أسئلة كل مستوى (' + (c.lessonsCount || 0) + ' درساً)';
-      items.push({ name: c.name, info: info, slug: c.slug });
+    function firstLevel(slug) {
+      var c = comps.filter(function (x) { return x.slug === slug; })[0];
+      return (c && c.levels && c.levels[0]) ? c.levels[0].id : '';
+    }
+    function play(slug, levelId) {
+      var id = levelId || firstLevel(slug);
+      return id ? '#/play/' + slug + '/' + encodeURIComponent(id) : '#/comp/' + slug;
+    }
+    return [
+      { text: countLabel(comps.length, 'competition') + ' تعليمية', href: '#/' },
+      { text: Number(catalog.totalQuestions || 0).toLocaleString('en-US') + ' ' +
+          countWord(catalog.totalQuestions || 0, 'question') + ' و' +
+          countLabel(totalLevels, 'level') + ' و' + countWord(totalLevels, 'station'),
+        href: 'competitions/index.html' },
+      { text: 'جرّب مراجعة جزء عمّ كضيف', href: play('quran', 'part_30') },
+      { text: 'ابدأ بالأربعين النووية', href: play('hadith', 'nawawi_40') },
+      { text: 'اقرأ القاعدة الإنجليزية ثم تدرّب', href: play('english_grammar') },
+      { text: 'مسابقة الأرقام للأطفال', href: play('kids_numbers') },
+      { text: 'المصحف المعلم: اختر التلاوة وكرّر الآيات', href: '#/mushaf' },
+      { text: 'افتح مشغّل إذاعة القرآن الكريم المصرية', href: '#/radio' },
+      { text: 'تذكير: اقرأ طريقة عملية لحفظ القرآن', href: '#/learn/quran-memorize' },
+      { text: 'حضّر خطة مراجعة أسبوعية', href: '#/tools/plan' },
+      { text: 'ابدأ كضيف أو احفظ تقدمك بملف محلي', href: '#/login' },
+      { text: 'تحقق من شهادتك على جهاز إصدارها', href: '#/verify' }
+    ];
+  }
+
+  /* ---------- best-path recommendation (pure) ----------
+     اقتراحات من مسابقات catalog الفعلية فقط، بأول مستوى لكل مسابقة. */
+  function recommendPath(catalog, goal, audience, minutes) {
+    var comps = ((catalog && catalog.competitions) || []).filter(function (c) { return c.visible !== false; });
+    function bySlug(slug) { return comps.filter(function (c) { return c.slug === slug; })[0]; }
+    var plan = {
+      quran: ['quran', 'quran_understanding', 'tajweed'],
+      hadith: ['hadith', 'seerah', 'adhkar'],
+      arabic: ['arabic_grammar', 'arabic', 'arabic_masterpieces'],
+      english: ['english_grammar', 'english_adults'],
+      kids: ['kids_numbers', 'kids_arabic', 'kids_english', 'iq_children'],
+      general: ['general_knowledge', 'islamic_history', 'world_geography', 'science'],
+      iq: ['iq_adults', 'mental_math', 'iq_youth']
+    };
+    var slugs = (plan[goal] || plan.general).slice();
+    if (audience === 'child') slugs = ['kids_numbers', 'kids_arabic', 'kids_english', 'iq_children'];
+    if (audience === 'youth' && goal === 'iq') slugs = ['iq_youth', 'mental_math'];
+    var limit = Number(minutes) >= 20 ? 3 : (Number(minutes) >= 10 ? 2 : 1);
+    var out = [];
+    slugs.forEach(function (slug) {
+      var c = bySlug(slug);
+      if (!c || out.length >= limit) return;
+      var lvl = (c.levels && c.levels[0]) ? c.levels[0].id : (slug === 'quran' ? 'part_30' : '');
+      out.push({ slug: c.slug, name: c.name, category: c.category,
+        hasLessons: !!c.hasLessons, levelId: lvl,
+        href: lvl ? '#/play/' + c.slug + '/' + encodeURIComponent(lvl) : '#/comp/' + c.slug });
     });
-    items.push({ name: 'إذاعة القرآن الكريم المصرية', info: 'البث المباشر لتلاوات وبرامج إذاعة القرآن الكريم من القاهرة داخل المنصة، يعمل من أول ضغطة مع تحكم كامل في مستوى الصوت — من بطاقتها في الرئيسية أو قائمة التنقل' });
-    items.push({ name: 'المصحف المعلم', info: '٥٠ قارئاً في قائمة واحدة، اختيار السورة والآيات وعدد مرات التكرار والتسميع، ومصدران لصوت كل آية يتبدل بينهما تلقائياً — من بطاقته في الرئيسية أو قائمة التنقل' });
-    items.push({ name: 'أدوات مفيدة', info: 'إذاعة القرآن الكريم المصرية والمصحف المعلم، وأذكار الصباح والمساء واتجاه القبلة وحاسبة نسبة النجاح والتقدير ومؤقّت مذاكرة وخطة مراجعة وحاسبة زكاة وتحويل هجري وميلادي وعدّاد تسبيح ومواقيت صلاة وحاسبة عمر ومحوّل وحدات وآلة حاسبة علمية — من قائمة التنقل' });
-    items.push({ name: 'شروح تعليمية', info: 'مقالات قصيرة موثوقة بمصادرها في فضل القرآن وحفظه وأركان الإسلام والإيمان وفضل الذكر وآداب طلب العلم والسيرة النبوية، مع بحث فوري — من قائمة التنقل' });
-    items.push({ name: 'مسابقات جديدة', info: 'أسماء الله الحسنى شرحاً وتدريباً والأذكار والأدعية المأثورة ومعالم ومدن إسلامية، خمسمئة سؤال في كل مسابقة، ليصل مجموع المنصة إلى أربع وثلاثين مسابقة وستة وسبعين ألفاً وخمسمئة سؤال' });
-    return items;
+    return out;
+  }
+
+  /* ---------- mistakes review grouping (pure) ---------- */
+  function groupMistakes(records) {
+    var order = [], map = {};
+    (records || []).forEach(function (r) {
+      var topic = (r.q && r.q.topic) || 'موضوعات عامة';
+      if (!map[topic]) { map[topic] = []; order.push(topic); }
+      map[topic].push(r);
+    });
+    return order.map(function (t) { return { topic: t, items: map[t] }; });
+  }
+  /* تمرين مشابه: سؤال آخر من الموضوع نفسه، فإن لم يوجد فمن المستوى نفسه. */
+  function similarQuestion(pool, q, excludeIds) {
+    var ex = {};
+    (excludeIds || []).forEach(function (id) { ex[id] = true; });
+    if (q && q.id) ex[q.id] = true;
+    var sameTopic = (pool || []).filter(function (x) {
+      return x && !ex[x.id] && q && q.topic && x.topic === q.topic;
+    });
+    if (sameTopic.length) return sameTopic[0];
+    var sameLevel = (pool || []).filter(function (x) {
+      return x && !ex[x.id] && q && x.levelId === q.levelId;
+    });
+    return sameLevel.length ? sameLevel[0] : null;
   }
 
   /* ---------- lessons (pure) ---------- */
@@ -273,7 +415,9 @@
     makeSalt: makeSalt, hashPassword: hashPassword, makeVerifyCode: makeVerifyCode,
     FONT_SCALE_MIN: FONT_SCALE_MIN, FONT_SCALE_MAX: FONT_SCALE_MAX,
     clampFontScale: clampFontScale, stepFontScale: stepFontScale,
-    tickerItems: tickerItems, lessonsForLevel: lessonsForLevel, isLatinText: isLatinText,
+    tickerItems: tickerItems, countWord: countWord, countLabel: countLabel,
+    questionRefId: questionRefId, referenceDetail: referenceDetail,
+    recommendPath: recommendPath, groupMistakes: groupMistakes, similarQuestion: similarQuestion, lessonsForLevel: lessonsForLevel, isLatinText: isLatinText,
     scorePercent: scorePercent, neededForPass: neededForPass, zakat: zakat,
     gregorianToHijri: gregorianToHijri, hijriToGregorian: hijriToGregorian,
     reviewPlan: reviewPlan, prayerTimes: prayerTimes, formatMinutes: formatMinutes

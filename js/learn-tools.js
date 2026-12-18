@@ -71,6 +71,42 @@
       maximumFractionDigits: digits == null ? 2 : digits
     });
   }
+  /* صيغ عدد عربية سليمة: مرة واحدة/مرتين/٣ مرات/١١ مرة… */
+  function timesLabel(n) {
+    n = Number(n);
+    if (n === 1) return 'مرة واحدة';
+    if (n === 2) return 'مرتين';
+    if (n >= 3 && n <= 10) return num(n) + ' مرات';
+    return num(n) + ' مرة';
+  }
+  /* معدود عام: واحد/اثنان/٣–١٠ جمع/١١+ مفرد منصوب بحسب الصيغ الممررة */
+  function unitLabel(n, one, two, few, many) {
+    n = Number(n);
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return num(n) + ' ' + few;
+    return num(n) + ' ' + many;
+  }
+  /* السنة بلا فاصل آلاف أبداً: ٢٠٢٦ لا ٢٬٠٢٦ (أرقام عربية مشرقية كالمنصة) */
+  function formatYear(y) {
+    return String(Math.trunc(Number(y))).replace(/\d/g, function (d) {
+      return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d));
+    });
+  }
+  /* حذف فاصل الآلاف (٬ أو ,) الواقع بين رقمين في نص مخرجات جاهز */
+  function stripYearSeparators(text) {
+    var out = String(text == null ? '' : text), prev;
+    do {
+      prev = out;
+      out = out.replace(/([٠-٩0-9])[٬,]([٠-٩0-9])/g, '$1$2');
+    } while (out !== prev);
+    return out;
+  }
+  /* حدود استخدام موجزة تظهر بعد نموذج كل أداة لا في مقدمة الصفحة */
+  function limitsHTML(text) {
+    return '<p class="muted lt-note" data-lt-limits style="text-align:justify;' +
+      'text-align-last:right;margin-top:10px"><b>حدود الاستخدام:</b> ' + esc(text) + '</p>';
+  }
   /* حقل بمسمّى موسّط (قاعدة صلاح: المسميات في المنتصف) */
   function fieldHTML(id, label, controlHTML) {
     return '<div class="field lt-field"><label for="' + id +
@@ -923,7 +959,7 @@
       return '<div class="lesson-example lt-adhkar-item" data-lt-dhikr="' + esc(d.id) + '">' +
         '<p class="lt-adhkar-text">' + esc(text) + '</p>' +
         '<p class="muted lt-adhkar-src">المصدر: ' + esc(d.source) +
-        ' · يُقال ' + num(d.count) + (d.count === 1 ? ' مرة' : ' مرات') + '</p>' +
+        ' · يُقال ' + timesLabel(d.count) + '</p>' +
         '<div class="progress-bar" aria-hidden="true"><div data-lt-bar style="width:0%"></div></div>' +
         '<p class="row" style="justify-content:center;align-items:center">' +
         '<button type="button" class="btn primary lt-count-btn" data-lt-count-btn ' +
@@ -948,7 +984,10 @@
       '<p class="row" style="justify-content:center">' +
       '<button type="button" class="btn" data-lt-adhkar-reset style="min-height:48px">' +
       'تصفير أذكار هذه الفترة</button></p>' +
-      '<div class="tool-out" data-lt-adhkar-out aria-live="polite"></div></section>';
+      '<div class="tool-out" data-lt-adhkar-out aria-live="polite"></div>' +
+      limitsHTML('مختارات ثابتة بمصادرها لا تستوعب كل أذكار اليوم والليلة، والعدّاد ' +
+        'وسيلة تذكير وحفظ للتقدم على جهازك فقط، والمقصود حضور القلب وفهم المعنى لا العدد وحده.') +
+      '</section>';
   }
 
   function qiblaHTML() {
@@ -985,7 +1024,11 @@
       '<span class="lt-dial-arrow" data-lt-arrow style="position:absolute;inset:0;display:grid;' +
       'place-items:center;font-size:64px;line-height:1;transition:transform .5s ease">▲</span>' +
       '</div>' +
-      '<div class="tool-out" data-lt-qibla-out aria-live="polite"></div></section>';
+      '<div class="tool-out" data-lt-qibla-out aria-live="polite"></div>' +
+      limitsHTML('نتيجة حسابية تقريبية من إحداثيات مركز المدينة أو ما تدخله، وقد تختلف ' +
+        'بدرجات يسيرة عن موضعك الدقيق وبوصلة هاتفك؛ اعتمد اتجاه مسجد منطقتك للصلاة، ' +
+        'وهذه الأداة استرشادية وليست فتوى.') +
+      '</section>';
   }
 
   function ageHTML(todayISO) {
@@ -1001,7 +1044,10 @@
       '<p class="row" style="justify-content:center">' +
       '<button type="button" class="btn primary" data-lt-age-btn style="min-height:48px">' +
       'احسب العمر</button></p>' +
-      '<div class="tool-out" data-lt-age-out aria-live="polite"></div></section>';
+      '<div class="tool-out" data-lt-age-out aria-live="polite"></div>' +
+      limitsHTML('حساب ميلادي تقويمي من التاريخين المدخلين فقط، ولا يثبت السن القانوني ' +
+        'ولا يغني عن المستندات الرسمية عند الحاجة إليها.') +
+      '</section>';
   }
 
   function unitsHTML() {
@@ -1032,7 +1078,10 @@
       '<p class="row" style="justify-content:center">' +
       '<button type="button" class="btn" data-lt-unit-swap style="min-height:48px">' +
       'بدّل الاتجاه ⇄</button></p>' +
-      '<div class="tool-out" data-lt-unit-out aria-live="polite"></div></section>';
+      '<div class="tool-out" data-lt-unit-out aria-live="polite"></div>' +
+      limitsHTML('تحويل حسابي بالعوامل القياسية المعروفة، وقد تُقرَّب النتيجة في العرض؛ ' +
+        'راجع الدقة المطلوبة قبل الاعتماد عليها في قياس أو معاملة.') +
+      '</section>';
   }
 
   function calcHTML() {
@@ -1064,17 +1113,57 @@
           '" aria-label="' + esc(k[2]) + '" style="min-height:48px;padding:4px 2px">' +
           esc(k[0]) + '</button>';
       }).join('') + '</div>' +
-      '<div class="tool-out" data-lt-calc-out aria-live="polite"></div></section>';
+      '<div class="tool-out" data-lt-calc-out aria-live="polite"></div>' +
+      limitsHTML('آلة مبسطة للعمليات والدوال المعروضة فقط، والدوال المثلثية بالدرجات؛ ' +
+        'تحقق من الأقواس وترتيب العمليات، ولا تعتمد عليها وحدها في حساب مالي أو هندسي دقيق.') +
+      '</section>';
   }
 
+  /* أقسام الأدوات القابلة للطي: الدراسة أولاً لمن يبدأ مسابقة، ثم العبادات،
+     ثم الحساب والتحويل. مدخلا المصحف والإذاعة يبقيان قبلها كما هما في app.js.
+     بطاقات app.js (نجاح/مؤقت/خطة/زكاة/تسبيح/مواقيت/تاريخ) تُنقل إلى أقسامها
+     عند الربط في wireTools دون تعديل ملفها. */
+  var TOOL_GROUPS = [
+    { id: 'study', title: 'الدراسة',
+      desc: 'ابدأ من هنا إن كنت داخلاً مسابقة: نسبة النجاح ومؤقّت المذاكرة وخطة المراجعة.' },
+    { id: 'worship', title: 'العبادات',
+      desc: 'الأذكار واتجاه القبلة والزكاة والتسبيح ومواقيت الصلاة، بحدود استخدام بعد كل أداة.' },
+    { id: 'calc', title: 'الحساب والتحويل',
+      desc: 'حاسبة العمر ومحوّل الوحدات والآلة الحاسبة وتحويل التاريخ الهجري والميلادي.' }
+  ];
+  function toolSectionHTML(group, innerHTML, open) {
+    return '<section class="lt-acc" data-lt-acc="' + group.id + '" ' +
+      'style="grid-column:1/-1;margin-top:14px">' +
+      '<h3 style="margin:0"><button type="button" class="btn' + (open ? ' primary active' : '') +
+      '" data-lt-acc-btn="' + group.id + '" aria-expanded="' + (open ? 'true' : 'false') +
+      '" aria-controls="lt-acc-body-' + group.id + '" ' +
+      'style="width:100%;min-height:52px;text-align:center;font-size:19px">' +
+      '۞ ' + esc(group.title) + ' <span aria-hidden="true" data-lt-acc-arrow>' +
+      (open ? '▲' : '▼') + '</span></button></h3>' +
+      '<div id="lt-acc-body-' + group.id + '" data-lt-acc-body="' + group.id + '"' +
+      (open ? '' : ' hidden') + '>' +
+      '<p class="muted center">' + esc(group.desc) + '</p>' +
+      '<div class="tools-grid" data-lt-group-grid="' + group.id + '">' + innerHTML +
+      '</div></div></section>';
+  }
   function toolsHTML() {
     var now = new Date();
     var todayISO = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) +
       '-' + ('0' + now.getDate()).slice(-2);
     var period = now.getHours() < 12 ? 'morning' : 'evening';
-    return '<div class="lt-wrap" dir="rtl"><div class="tools-grid">' +
-      adhkarHTML(period) + qiblaHTML() + ageHTML(todayISO) + unitsHTML() + calcHTML() +
-      '</div></div>';
+    var studyInner =
+      '<section class="tool-card"><h3>۞ ابدأ مسابقة</h3>' +
+      '<p class="muted">اختر مسابقة من الصفحة الرئيسية وابدأ من مستواها الأول، ' +
+      'ثم عد إلى أدوات الدراسة هنا لحساب نسبتك وتنظيم مذاكرتك ومراجعتك.</p>' +
+      '<a class="btn primary" href="#/">كل المسابقات</a>' +
+      limitsHTML('مدخل للمسابقات فقط؛ تقدمك ونتائجك تُحفظ بحسب ملفك على جهازك، ' +
+        'وأدوات الدراسة بالأسفل مساعدة تنظيمية لا تغني عن المذاكرة نفسها.') +
+      '</section>';
+    return '<div class="lt-wrap" dir="rtl" style="grid-column:1/-1">' +
+      toolSectionHTML(TOOL_GROUPS[0], studyInner, true) +
+      toolSectionHTML(TOOL_GROUPS[1], adhkarHTML(period) + qiblaHTML(), false) +
+      toolSectionHTML(TOOL_GROUPS[2], ageHTML(todayISO) + unitsHTML() + calcHTML(), false) +
+      '</div>';
   }
 
   /* ==========================================================================
@@ -1219,12 +1308,17 @@
           'الحساب ليس قبل تاريخ الميلاد.</p>';
         return;
       }
-      out.innerHTML = '<p class="tool-big">' + num(r.years) + ' سنة و' +
-        num(r.months) + ' شهر و' + num(r.days) + ' يوم</p>' +
-        '<p class="center">مجموع الأيام: <b>' + num(r.totalDays) + '</b> يوماً (' +
-        num(r.totalWeeks) + ' أسبوعاً كاملاً)</p>' +
+      out.innerHTML = '<p class="tool-big">' +
+        unitLabel(r.years, 'سنة واحدة', 'سنتان', 'سنوات', 'سنة') + ' و' +
+        unitLabel(r.months, 'شهر واحد', 'شهران', 'أشهر', 'شهراً') + ' و' +
+        unitLabel(r.days, 'يوم واحد', 'يومان', 'أيام', 'يوماً') + '</p>' +
+        '<p class="center">مجموع الأيام: <b>' + num(r.totalDays) + '</b> ' +
+        unitLabel(r.totalDays, 'يوم', 'يومان', 'أيام', 'يوماً').replace(/^[^ ]+ /, '') +
+        ' (' + unitLabel(r.totalWeeks, 'أسبوع كامل', 'أسبوعان كاملان',
+          'أسابيع كاملة', 'أسبوعاً كاملاً') + ')</p>' +
         '<p class="center muted">ذكرى الميلاد التالية بعد ' +
-        num(r.daysToNextBirthday) + ' يوماً بإذن الله.</p>';
+        unitLabel(r.daysToNextBirthday, 'يوم واحد', 'يومان', 'أيام', 'يوماً') +
+        ' بإذن الله.</p>';
     });
   }
 
@@ -1302,8 +1396,113 @@
     });
   }
 
+  /* أكورديون حصري: نقر قسم يقفل المفتوح ويفتح المضغوط، ونقر المفتوح يقفله.
+     الحالة معروفة بالنص والسهم وaria-expanded وكلاس active لا باللون وحده. */
+  function wireAccordion(rootEl) {
+    Array.prototype.forEach.call(rootEl.querySelectorAll('[data-lt-acc-btn]'), function (btn) {
+      if (btn.getAttribute('data-lt-acc-wired')) return;
+      btn.setAttribute('data-lt-acc-wired', '1');
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-lt-acc-btn');
+        var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+        Array.prototype.forEach.call(rootEl.querySelectorAll('[data-lt-acc-btn]'), function (b) {
+          var open = !wasOpen && b.getAttribute('data-lt-acc-btn') === id;
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          b.classList.toggle('active', open);
+          b.classList.toggle('primary', open);
+          var arrow = b.querySelector('[data-lt-acc-arrow]');
+          if (arrow) arrow.textContent = open ? '▲' : '▼';
+          var body = rootEl.querySelector('[data-lt-acc-body="' +
+            b.getAttribute('data-lt-acc-btn') + '"]');
+          if (body) body.hidden = !open;
+        });
+      });
+    });
+  }
+
+  /* بطاقات الأدوات الموجودة في app.js تُنقل بلا تعديل ملفها إلى أقسامها:
+     دراسة أولاً، ثم عبادات، ثم حساب وتحويل. مدخلا الإذاعة والمصحف لا يُمسان
+     فيبقيان أولاً كما هما. وحدود استخدام موجزة تُلحق بعد نموذج كل بطاقة. */
+  var EXTERNAL_TOOLS = [
+    { marker: 'toolScoreBtn', group: 'study',
+      limits: 'نسبة وتقدير حسابيان من الأعداد المدخلة وحد النجاح المختار، ' +
+        'ولا يمثلان نتيجة رسمية من جهة تعليمية.' },
+    { marker: 'focusStart', group: 'study',
+      limits: 'مؤقّت جلسة واحدة يعمل في متصفحك؛ إغلاق الصفحة أو نوم الجهاز قد ' +
+        'يوقف العد، فلا تعتمد عليه وحده في موعد امتحان.' },
+    { marker: 'planBtn', group: 'study',
+      limits: 'خطة تنظيمية مقترحة من موضوعاتك وأيامك، عدّلها بحسب صعوبة كل موضوع ' +
+        'وطاقتك، وليست منهجاً رسمياً ملزماً.' },
+    { marker: 'zakatBtn', group: 'worship',
+      limits: 'حساب تقريبي للاسترشاد على افتراض بلوغ النصاب وحولان الحول وسعر الذهب ' +
+        'المدخل، وليس فتوى؛ راجع أهل العلم في الديون والأموال المختلطة والحالات الخاصة.' },
+    { marker: 'tasbihBtn', group: 'worship',
+      limits: 'عدّاد مساعد يُحفظ على جهازك، والمقصود حضور القلب وفهم الذكر لا العدد وحده.' },
+    { marker: 'prayerBtn', group: 'worship',
+      limits: 'مواقيت حسابية فلكية تقريبية قد تختلف دقائق عن تقويم مدينتك ومسجدك، ' +
+        'فاعتمد التقويم المحلي للصلاة والصوم، وهذه الأداة استرشادية وليست فتوى.' },
+    { marker: 'gregBtn', group: 'calc',
+      limits: 'تحويل حسابي تقريبي بالتقويم الهجري الحسابي؛ قد يختلف يوماً أو يومين ' +
+        'عن رؤية الهلال أو التقويم الرسمي في بلدك، فاعتمد الجهة الرسمية للمناسبات ' +
+        'والعبادات، وليس هذا فتوى.' }
+  ];
+  function regroupExternalTools(rootEl) {
+    var grids = {};
+    TOOL_GROUPS.forEach(function (g) {
+      grids[g.id] = rootEl.querySelector('[data-lt-group-grid="' + g.id + '"]');
+    });
+    if (!grids.study || !grids.worship || !grids.calc) return;
+    EXTERNAL_TOOLS.forEach(function (t) {
+      var marker = rootEl.querySelector('#' + t.marker);
+      var card = marker && marker.closest ? marker.closest('.tool-card') : null;
+      if (!card) return;
+      if (card.parentNode !== grids[t.group]) grids[t.group].appendChild(card);
+      if (!card.querySelector('[data-lt-limits]')) {
+        var note = (rootEl.ownerDocument || root.document).createElement('p');
+        note.className = 'muted lt-note';
+        note.setAttribute('data-lt-limits', '');
+        note.style.cssText = 'text-align:justify;text-align-last:right;margin-top:10px';
+        note.innerHTML = '<b>حدود الاستخدام:</b> ' + esc(t.limits);
+        card.appendChild(note);
+      }
+    });
+    /* عناوين المجموعات القديمة في app.js لم تعد لازمة بعد الأكورديون */
+    Array.prototype.forEach.call(rootEl.querySelectorAll('.tools-group-title'), function (h) {
+      if (h.parentNode) h.parentNode.removeChild(h);
+    });
+  }
+
+  /* محوّل التاريخ في app.js: إزالة فاصل الآلاف من السنوات في مخرجاته
+     (٢٠٢٦ لا ٢٬٠٢٦) في الاتجاهين، مع بقاء تنبيه اختلاف الرؤية.
+     مستمع مفوّض على الجذر يعمل بعد معالج الزر نفسه في ترتيب الفقاعة. */
+  function fixDateOutputs(rootEl) {
+    ['gregOut', 'hijriOut'].forEach(function (id) {
+      var out = rootEl.querySelector('#' + id);
+      if (!out || !out.innerHTML) return;
+      var fixed = stripYearSeparators(out.innerHTML);
+      if (fixed !== out.innerHTML) out.innerHTML = fixed;
+      if (out.textContent && out.textContent.indexOf('الرؤية') === -1 &&
+          !out.querySelector('.error')) {
+        out.innerHTML += '<p class="muted">تقريبي بالتقويم الحسابي، وقد يختلف ' +
+          'يوماً أو يومين عن رؤية الهلال.</p>';
+      }
+    });
+  }
+  function wireDateFix(rootEl) {
+    if (rootEl.getAttribute && rootEl.getAttribute('data-lt-date-wired')) return;
+    if (rootEl.setAttribute) rootEl.setAttribute('data-lt-date-wired', '1');
+    rootEl.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('#gregBtn, #hijriBtn')) fixDateOutputs(rootEl);
+    });
+    fixDateOutputs(rootEl);
+  }
+
   function wireTools(rootEl) {
     if (!rootEl || !rootEl.querySelector) return;
+    wireAccordion(rootEl);
+    regroupExternalTools(rootEl);
+    wireDateFix(rootEl);
     var wirers = { adhkar: wireAdhkar, qibla: wireQibla, age: wireAge,
                    units: wireUnits, calc: wireCalc };
     Array.prototype.forEach.call(rootEl.querySelectorAll('[data-lt-tool]'), function (card) {
@@ -1349,7 +1548,10 @@
       compassName: compassName,
       ageBetween: ageBetween,
       convertUnit: convertUnit,
-      evaluateExpression: evaluateExpression
+      evaluateExpression: evaluateExpression,
+      formatYear: formatYear,
+      stripYearSeparators: stripYearSeparators,
+      timesLabel: timesLabel
     }
   };
   root.NourLearn = api;

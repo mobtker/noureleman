@@ -1595,3 +1595,616 @@ nav.main a.qa-nav-link:hover { background: linear-gradient(180deg, #fff8e1, #e8c
   .acc-panel, .acc-btn { animation: none; transition: none; }
 }
 .btn.active { background: var(--emerald); color: #fff8e1; border-color: var(--gold-bright); }
+
+/* ============================================================
+   هوية التقرير (2026-12-18): لوحة حرفية، بطاقات بيضاء هادئة،
+   زمردي/ذهبي بلا تدرجات براقة ولا ظلال ثقيلة ولا زخارف حول
+   كل عنصر. هذه الطبقة تتقدم على ما قبلها في التتالي.
+   الخطوط: Noto Kufi Arabic للعناوين، Noto Sans Arabic للنص،
+   Noto Naskh Arabic للآيات (Google Fonts display=swap، وزنان
+   لكل خط) وبديلها ae-almateen المحلي ثم خطوط النظام.
+   ============================================================ */
+:root {
+  --primary: #0B4335;
+  --secondary: #2B6253;
+  --gold-dark: #8A5A17;
+  --success: #176141;
+  --warning: #9A4E0D;
+  --error: #A12C33;
+  --text: #21302B;
+  --text-2: #56645D;
+  --sand: #F4F1E7;
+  --card-bg: #FFFFFF;
+  --border: #DDD6C4;
+  --gold-light: #E3B95C; /* للومضة والتركيز على الداكن فقط، لا نصاً على أبيض */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 16px; --sp-4: 24px; --sp-5: 32px;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(33, 48, 43, .08);
+  /* ربط المتغيرات القديمة باللوحة الجديدة */
+  --ink: #21302B; --ink-soft: #56645D; --bg: #F4F1E7; --card: #FFFFFF;
+  --line: #DDD6C4; --emerald: #0B4335; --emerald-deep: #0B4335;
+  --emerald-mid: #2B6253; --green-light: #E4EFE8; --turquoise: #2B6253;
+  --gold: #8A5A17; --gold-bright: #8A5A17; --gold-pale: #F4F1E7;
+  --gold-text: #8A5A17; --danger: #A12C33; --muted: #56645D;
+  --font-head: 'Noto Kufi Arabic', 'ae-almateen', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'Noto Sans Arabic', 'ae-almateen', 'Segoe UI', Tahoma, sans-serif;
+  --font-verse: 'Noto Naskh Arabic', 'ae-almateen', serif;
+}
+body {
+  font-family: var(--font-body);
+  background-color: var(--sand);
+  color: var(--text);
+  font-size: 16px; line-height: 28px;
+  max-width: 100%;
+}
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--primary); }
+main > h2, .panel > h2, .quiz-box > h2 { font-size: 22px; line-height: 34px; }
+main > h2::after, .panel > h2::after, .quiz-box > h2::after { content: none; }
+p { text-align: justify; text-align-last: right; }
+.lang-ltr p, p.lang-ltr { text-align: left; text-align-last: left; }
+a { color: var(--secondary); }
+.muted, .card .meta, .q-meta, .feedback .ref, .lt-count, .lt-note { color: var(--text-2); }
+small, .helper, .hint { font-size: 14px; line-height: 24px; color: var(--text-2); }
+.wrap { padding-inline: max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-left)); }
+::selection { background: #E4EFE8; }
+:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 2px; border-radius: 4px; }
+header.site :focus-visible, footer.site :focus-visible { outline-color: var(--gold-light); }
+
+/* بطاقات بيضاء: حافة 1px وزوايا 12px وظل خفيف، بلا زوايا مزخرفة */
+.card, .panel, .quiz-box, .cat-section, .tool-card, .lesson-card,
+.qa-panel, .level, .empty, .feedback, .lt-adhkar-item, .acc-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  outline: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.card::before, .panel::before, .quiz-box::before, .hero::before,
+.cat-section::before, .tool-card::before, .lesson-card::before,
+.qa-panel::before, .qa-entry-card::before, .qa-hero::before,
+.frame-corners::before { content: none; }
+.cat-section::after, .hero::after { content: none; }
+.card:hover, .level:hover { transform: none; box-shadow: 0 2px 8px rgba(33,48,43,.10); }
+.card-band { height: 4px; background-image: none; border-bottom: none; border-radius: 12px 12px 0 0; }
+.card .icon, .cat-star, .level .num, .lesson-num, .qa-step-num {
+  clip-path: none; border-radius: 50%; filter: none;
+  background: var(--sand); color: var(--primary); border: 1px solid var(--border);
+}
+.level .num { background: var(--primary); color: #fff; border-color: var(--primary); }
+.card h3 { font-size: 20px; line-height: 32px; color: var(--primary); }
+.card h3::after { content: none; }
+.badge {
+  background: var(--sand); color: var(--primary);
+  border: 1px solid var(--border); border-radius: 999px;
+  box-shadow: none; font-size: 14px; line-height: 24px; padding: 0 12px;
+}
+.badge-new { background: var(--error); color: #fff; border-color: var(--error); }
+.badge-lessons { background: #E4EFE8; }
+.cat-head, .lesson-head, .tool-card h3 {
+  background: var(--primary); color: #fff; border: 1px solid var(--primary);
+  outline: none; border-radius: 12px; box-shadow: none; padding: 10px 16px;
+}
+.cat-head h2, .lesson-head h3, .tool-card h3 { color: #fff; font-size: 22px; line-height: 34px; text-shadow: none; }
+.cat-count { background: #fff; color: var(--primary); border: 1px solid var(--border); border-radius: 999px; box-shadow: none; }
+.cat-section { padding: 16px; margin-top: 24px; animation: none; }
+.grid { gap: 16px; }
+
+/* أزرار: أساسي واحد ممتلئ، والباقي أبيض بحافة، لمس ≥44px */
+.btn {
+  min-height: 48px; padding: 10px 20px;
+  font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 700;
+  background: #fff; color: var(--primary);
+  border: 1px solid var(--secondary); border-radius: 12px;
+  box-shadow: none; text-align: center;
+}
+.btn::before, .btn::after { content: none; }
+.btn:hover { transform: none; filter: none; background: #E4EFE8; box-shadow: none; }
+.btn:active { transform: none; box-shadow: none; }
+.btn.primary, .btn.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.btn.primary:hover { background: var(--secondary); }
+.btn.danger { background: #fff; color: var(--error); border-color: var(--error); box-shadow: none; }
+.btn.small { min-height: 44px; padding: 8px 16px; font-size: 16px; }
+.btn:disabled { opacity: .6; }
+.chip {
+  min-height: 44px; font-size: 16px; line-height: 24px; font-weight: 600;
+  background: #fff; color: var(--primary);
+  border: 1px solid var(--border); border-radius: 999px; box-shadow: none; padding: 8px 16px;
+}
+.chip:hover { transform: none; border-color: var(--secondary); }
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: none; }
+
+/* حقول وكومبوبوكس: المسميات موسطة بلون مميز، الحقل بعرض كامل */
+.field label, .lt-field label {
+  text-align: center; color: var(--primary);
+  font-size: 16px; line-height: 24px; font-weight: 700;
+}
+.field label::before { content: none; }
+.field input, .field select, .field textarea,
+input.orderInput, input.visInput, .tool-inline > input,
+.lt-topic-select, .lt-calc-display {
+  min-height: 48px; font-size: 16px; line-height: 24px; color: var(--text);
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: none;
+}
+.field select, .lt-topic-select { text-align: center; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--primary); outline: 3px solid rgba(138, 90, 23, .45); outline-offset: 1px; box-shadow: none;
+}
+.error { color: var(--error); }
+.ok, .best { color: var(--success); }
+.best::before { content: none; }
+.timer { color: var(--warning); }
+.timer::before { content: none; }
+th { background: var(--primary); color: #fff; border-bottom: 2px solid var(--gold-dark); }
+tbody tr:nth-child(even) td { background: var(--sand); }
+
+/* ---------- الترويسة المختصرة ---------- */
+.visitor-topbar {
+  min-height: 32px; padding: 2px 16px;
+  background: var(--primary); color: #fff;
+  border-bottom: 1px solid var(--gold-dark); box-shadow: none;
+  font-size: 14px; line-height: 24px;
+}
+.visitor-topbar b { color: #fff; font-size: 15px; }
+header.site {
+  background: var(--primary); color: #fff;
+  padding: 12px 0; border-bottom: 2px solid var(--gold-dark); box-shadow: none;
+}
+header.site::before, header.site::after { content: none; }
+.brand { gap: 12px; flex-wrap: nowrap; min-height: 56px; }
+.brand .mark {
+  width: 48px; height: 48px; clip-path: none; filter: none;
+  background: transparent; border-radius: 12px; overflow: hidden;
+}
+.brand .mark img { width: 48px; height: 48px; display: block; }
+.brand-text { flex: 1 1 auto; min-width: 0; }
+.brand h1 { font-size: 26px; line-height: 38px; color: #fff; text-shadow: none; margin: 0; }
+.brand-name-short { display: none; }
+.brand .sub { color: #E9EFEA; font-size: 14px; line-height: 24px; }
+.brand .sub::before, .brand .sub::after { content: none; }
+.brand-slogan { color: var(--gold-light); font-weight: 700; }
+nav.main { gap: 8px; margin-top: 10px; }
+nav.main a, nav.main button {
+  min-height: 44px; padding: 8px 16px;
+  font-size: 16px; line-height: 24px; font-weight: 600;
+  color: #fff; background: transparent;
+  border: 1px solid rgba(255,255,255,.45); border-radius: 999px; box-shadow: none;
+}
+nav.main a:hover, nav.main button:hover { background: var(--secondary); transform: none; }
+nav.main a.qa-nav-link { background: #fff; color: var(--primary); border-color: #fff; font-weight: 700; }
+nav.main a.qa-nav-link:hover { background: var(--sand); }
+nav.main > span:not(.spacer) { color: #E9EFEA; font-size: 14px; }
+.orn-strip { height: 12px; margin: 16px auto 0; opacity: .45; }
+footer.site {
+  background: var(--primary); color: #E9EFEA;
+  border-top: 2px solid var(--gold-dark); box-shadow: none;
+  margin-top: 32px; padding: 24px 0;
+}
+footer.site::before, footer.site::after { content: none; }
+footer.site strong { color: #fff; font-family: var(--font-head); }
+footer.site .muted { color: #C9D6CC; }
+footer.site a { color: var(--gold-light); }
+.visitor-counter { background: var(--secondary); color: #fff; border: 1px solid rgba(255,255,255,.4); box-shadow: none; border-radius: 999px; }
+
+/* ---------- البطل والبحث: وصول سريع في أول عرض ---------- */
+.hero {
+  margin-top: 16px; padding: 24px;
+  background: var(--primary); color: #fff; text-align: center;
+  border: 1px solid var(--primary); outline: none; border-radius: 12px; box-shadow: var(--shadow);
+}
+.hero h2 { font-size: 32px; line-height: 46px; color: #fff; text-shadow: none; margin: 0 0 8px; }
+.hero h2::before, .hero h2::after { content: none; }
+.hero p {
+  color: #E9EFEA; font-size: 16px; line-height: 28px;
+  max-width: 760px; margin: 0 auto; text-align: justify; text-align-last: center;
+}
+.hero p a { color: var(--gold-light); font-weight: 700; }
+.stats-strip { gap: 8px; margin: 16px 0 0; }
+.stat-chip, .stat-chip:nth-child(2), .stat-chip:nth-child(3),
+.stat-chip:nth-child(4), .stat-chip:nth-child(5) {
+  background: #fff; color: var(--text);
+  border: 1px solid var(--border); outline: none; border-radius: 12px;
+  box-shadow: none; padding: 8px 16px; font-size: 14px; line-height: 24px;
+}
+.stat-chip b { color: var(--primary); font-size: 24px; line-height: 32px; }
+.stat-chip b::before, .stat-chip b::after { content: none; }
+.toolbar { gap: 8px; margin: 16px 0 0; }
+.toolbar input[type="search"] {
+  min-height: 48px; font-size: 16px; line-height: 24px; color: var(--text);
+  background: #fff; border: 1px solid var(--secondary); border-radius: 12px; box-shadow: none;
+  padding: 10px 16px;
+}
+.toolbar input[type="search"]:focus { border-color: var(--primary); outline: 3px solid rgba(138,90,23,.45); outline-offset: 1px; }
+.qa-entry-grid { gap: 16px; margin-top: 16px; }
+.qa-entry-card, .qa-hero {
+  background: var(--primary); color: #fff;
+  border: 1px solid var(--primary); outline: none; border-radius: 12px; box-shadow: var(--shadow);
+}
+.qa-entry-card:hover { transform: none; background: var(--secondary); }
+.qa-entry-card h3, .qa-hero h2 { color: #fff; text-shadow: none; }
+.qa-entry-card h3 { font-size: 22px; line-height: 34px; }
+.qa-entry-star, .qa-hero-star { color: var(--gold-light); font-size: 28px; }
+.qa-entry-cta {
+  background: #fff; color: var(--primary); border: 1px solid #fff;
+  border-radius: 12px; box-shadow: none; min-height: 48px;
+  font-size: 16px; line-height: 24px; font-weight: 700;
+}
+.learn-entry {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 16px; margin-top: 16px;
+}
+.learn-entry h3 { color: var(--primary); font-size: 22px; line-height: 34px; }
+
+/* ---------- السؤال والخيارات والنتيجة ---------- */
+.quiz-box, .panel { padding: 24px; margin-top: 16px; animation: none; }
+.progress-bar {
+  height: 8px; border-radius: 999px; overflow: hidden; direction: rtl;
+  background: #E7E0CC; border: none; box-shadow: none;
+}
+.progress-bar > div { height: 100%; background: var(--primary); transition: width .3s ease; }
+.q-text {
+  font-size: 22px; line-height: 36px; color: var(--text);
+  background: var(--sand); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: none; padding: 16px; margin: 16px 0;
+  text-align: justify; text-align-last: right;
+}
+.q-text::before { content: none; }
+.options { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 760px) { .options { grid-template-columns: 1fr; } }
+.option {
+  width: 100%; min-height: 56px; padding: 12px 16px;
+  font-size: 18px; line-height: 30px; color: var(--text); text-align: right;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: none;
+}
+.option::before { content: none; }
+.option:hover:not(:disabled) { transform: none; background: #E4EFE8; border-color: var(--secondary); }
+.option.selected, .option[aria-pressed="true"], .option[aria-checked="true"] {
+  border: 2px solid var(--primary); background: #E4EFE8; font-weight: 700;
+}
+.option.correct { border: 2px solid var(--success); background: #E4EFE8; box-shadow: none; }
+.option.correct::after {
+  content: '✓ إجابة صحيحة'; display: block; margin-top: 4px;
+  color: var(--success); font-size: 14px; line-height: 24px; font-weight: 700;
+}
+.option.wrong { border: 2px solid var(--error); background: #F9E9EA; box-shadow: none; }
+.option.wrong::after {
+  content: '✕ إجابة غير صحيحة'; display: block; margin-top: 4px;
+  color: var(--error); font-size: 14px; line-height: 24px; font-weight: 700;
+}
+.option.lang-ltr { text-align: left; padding: 12px 16px; border-radius: 12px; }
+.feedback { border-inline-start: 4px solid var(--success); background: #EFF6F1; padding: 16px; }
+.feedback.bad { border-inline-start-color: var(--error); background: #F9E9EA; }
+.result-score { color: var(--primary); text-shadow: none; }
+.result-score::before { content: none; }
+.level { padding: 16px; animation: none; }
+.level.locked { opacity: .75; filter: none; }
+.empty::before, .loading::before { color: var(--gold-dark); }
+.loading::before { animation: none; }
+.certificate { border: 2px solid var(--gold-dark); outline-color: var(--primary); box-shadow: var(--shadow); }
+.certificate h2 { color: var(--primary); }
+.certificate .seal { clip-path: none; border-radius: 50%; filter: none; background: var(--sand); color: var(--primary); border: 1px solid var(--gold-dark); }
+
+/* آيات وشروح وأدوات */
+.qa-quran-text, .lt-adhkar-text {
+  font-family: var(--font-verse); font-size: 24px; line-height: 42px; color: var(--text);
+}
+.qa-ayah.playing { background: #E4EFE8; box-shadow: 0 0 0 2px var(--success); }
+.qa-anum { color: var(--secondary); }
+.lesson-example, .qa-step, .vol-box, .prayer-cell {
+  background: var(--sand); border: 1px solid var(--border); border-radius: 12px; box-shadow: none;
+}
+.lesson-body h4 { color: var(--primary); }
+.lesson-body h4::before { content: none; }
+.acc-btn { background: var(--sand); color: var(--primary); min-height: 48px; }
+.acc-btn.active, .lesson-card .acc-btn.active { background: var(--primary); color: #fff; }
+.lesson-card .acc-btn { border: 1px solid var(--border); border-radius: 12px; background: var(--sand); }
+.acc-item.open { border-color: var(--secondary); box-shadow: none; }
+.tasbih-btn {
+  background: var(--primary); color: #fff; border: 2px solid var(--gold-dark);
+  outline: none; box-shadow: var(--shadow);
+}
+.lt-dial { border: 2px solid var(--gold-dark); background: var(--sand); }
+.lt-dial-arrow { color: var(--error); }
+.tool-big, .focus-display { color: var(--primary); text-shadow: none; }
+.vol-box button, .vol-pct {
+  min-height: 48px; background: #fff; color: var(--primary);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.vol-box button[aria-pressed="true"] { background: #F9E9EA; border-color: var(--error); color: var(--error); }
+.qa-count-chip { min-height: 44px; background: #E4EFE8; border: 1px solid var(--secondary); border-radius: 999px; color: var(--primary); }
+.qa-summary { background: #E4EFE8; border: 1px solid var(--secondary); border-radius: 12px; color: var(--primary); }
+.qa-sel-head p { color: var(--gold-dark); }
+.qa-range-sep { color: var(--gold-dark); }
+.font-toolbar {
+  background: var(--primary); border: 1px solid var(--gold-dark);
+  outline: none; border-radius: 12px; box-shadow: var(--shadow); padding: 6px;
+}
+.font-toolbar button { background: transparent; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; color: #fff; }
+.font-toolbar button:hover:not(:disabled) { background: var(--secondary); }
+.font-toolbar .ft-val { color: #E9EFEA; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb { background: var(--secondary); border: 2px solid var(--sand); }
+
+/* المصحف المعلم: مساحة عمل سادة كما هي، بلا أي زخرفة مضافة */
+.qa-plain .qa-panel, .qa-plain .qa-tasmee, .qa-plain .qa-quran-box {
+  background: #fff; border: 1px solid #d8d8ce; border-radius: 12px; box-shadow: none;
+}
+.qa-plain .btn::before, .qa-plain .btn::after { content: none; }
+
+/* ---------- شريط «لمحات المنصة» ----------
+   مرة واحدة في تدفق الرئيسية (لا ثابت ولا عائم)، ارتفاع ~48px
+   مكتب و44px هاتف ويتمدد مع تكبير الخط (min-height لا height). */
+.platform-ticker {
+  display: flex; align-items: stretch; gap: 0;
+  width: 100%; max-width: 100%; min-height: 48px;
+  margin: 16px 0 0; overflow: hidden;
+  background: #F4F1E7; color: #0B4335;
+  border: 1px solid var(--border); border-radius: 12px;
+  font-size: 14px; line-height: 24px; font-weight: 600;
+}
+.platform-ticker[hidden], .platform-ticker.ticker-hidden { display: none; }
+.ticker-track {
+  display: flex; flex: 1 1 auto; align-items: center; min-width: 0;
+  width: max-content; white-space: nowrap;
+  animation: ticker-scroll var(--ticker-duration, 45s) linear infinite;
+  will-change: transform;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 4px;
+  color: #0B4335; font-size: 14px; line-height: 24px; font-weight: 600;
+  white-space: nowrap;
+}
+a.ticker-item, .ticker-item a {
+  min-height: 44px; padding: 8px 12px; border-radius: 8px;
+  color: #0B4335; text-decoration: underline; text-underline-offset: 3px;
+}
+a.ticker-item:hover, .ticker-item a:hover { background: #E4EFE8; }
+.ticker-sep {
+  flex: none; align-self: center;
+  width: 8px; height: 8px; margin: 0 14px;
+  background: #8A5A17; transform: rotate(45deg); /* معيّن ذهبي */
+  font-size: 0; color: transparent;
+}
+.ticker-hide {
+  flex: none; align-self: stretch;
+  min-width: 44px; min-height: 44px; padding: 8px 12px;
+  font: inherit; font-size: 14px; line-height: 24px; font-weight: 700;
+  color: #0B4335; background: #fff;
+  border: none; border-inline-start: 1px solid var(--border);
+  cursor: pointer;
+}
+.ticker-hide:hover { background: #E4EFE8; }
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); } /* RTL: يتحرك يميناً ليُقرأ من اليمين */
+}
+/* حالات الإيقاف بصرياً: تمرير/تركيز/إيقاف صريح من المنطق */
+.platform-ticker:hover .ticker-track,
+.platform-ticker:focus-within .ticker-track,
+.platform-ticker.is-paused .ticker-track,
+.platform-ticker[data-paused="true"] .ticker-track { animation-play-state: paused; }
+.platform-ticker.is-paused, .platform-ticker[data-paused="true"] { opacity: .88; }
+.platform-ticker.is-paused .ticker-hide,
+.platform-ticker[data-paused="true"] .ticker-hide { background: #E4EFE8; color: var(--primary); }
+/* الشريط القديم إن بقي في الصفحة يأخذ الهوية نفسها */
+.news-ticker {
+  background: #F4F1E7; color: #0B4335;
+  border-bottom: 1px solid var(--border); box-shadow: none; min-height: 44px;
+}
+.tick-label { background: var(--primary); color: #fff; border-inline-end: 1px solid var(--gold-dark); }
+.tick-name { color: #0B4335; font-weight: 700; }
+.tick-info { color: #21302B; }
+.tick-sep { color: #8A5A17; }
+.tick-close { background: #fff; color: #0B4335; border-inline-start: 1px solid var(--border); min-width: 44px; min-height: 44px; }
+.tick-close:hover { background: #E4EFE8; }
+
+/* إخفاء الشريط والزخارف في شاشات السؤال/النتيجة/النماذج:
+   بكلاسات body إن أضافها المنطق، أو بكشف محتوى الشاشة :has دون JS */
+body.screen-quiz .platform-ticker, body.screen-result .platform-ticker,
+body.screen-form .platform-ticker, body.quiz-screen .platform-ticker,
+body.result-screen .platform-ticker, body.form-screen .platform-ticker,
+body.screen-quiz .news-ticker, body.screen-result .news-ticker,
+body.screen-form .news-ticker,
+body.screen-quiz .orn-strip, body.screen-result .orn-strip,
+body.screen-form .orn-strip,
+body:has(main .quiz-box) .platform-ticker,
+body:has(main .quiz-box) .news-ticker,
+body:has(main .quiz-box) .orn-strip,
+body:has(main .result-score) .platform-ticker,
+body:has(main .result-score) .news-ticker,
+body:has(main .result-score) .orn-strip,
+body:has(main .certificate) .platform-ticker,
+body:has(main form) .platform-ticker,
+body:has(main form) .news-ticker,
+body:has(main form) .orn-strip { display: none; }
+
+/* ---------- كلاسات عناصر جديدة (يضيفها منطق JS) ---------- */
+.mistake-review, .report-question, .path-finder,
+.challenge-share, .privacy-note {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 16px; margin-top: 16px;
+  color: var(--text); font-size: 16px; line-height: 28px;
+  text-align: justify; text-align-last: right;
+}
+.mistake-review h3, .report-question h3, .path-finder h3,
+.challenge-share h3, .privacy-note h3 {
+  font-size: 20px; line-height: 32px; color: var(--primary);
+  text-align: center; margin: 0 0 8px;
+}
+.mistake-review ul, .mistake-review ol { display: grid; gap: 8px; padding-inline-start: 1.4em; margin: 8px 0; }
+.mistake-review li {
+  background: var(--sand); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--error); border-radius: 12px; padding: 12px 16px;
+}
+.mistake-review .correct-answer { color: var(--success); font-weight: 700; }
+.mistake-review .your-answer { color: var(--error); font-weight: 700; }
+.report-question { border-inline-start: 4px solid var(--warning); }
+.report-question label { display: block; text-align: center; color: var(--primary); font-weight: 700; margin-bottom: 8px; }
+.report-question select, .report-question textarea, .report-question input {
+  width: 100%; min-height: 48px; font: inherit; font-size: 16px; line-height: 24px;
+  color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px;
+}
+.report-question select { text-align: center; }
+.report-question .btn, .report-question button[type="submit"] { min-height: 48px; margin-top: 8px; }
+.path-finder { background: var(--sand); }
+.path-finder label { display: block; text-align: center; color: var(--primary); font-weight: 700; margin-bottom: 8px; }
+.path-finder select {
+  display: block; width: 100%; max-width: 520px; margin: 0 auto;
+  min-height: 48px; font: inherit; font-size: 16px; line-height: 24px; text-align: center;
+  color: var(--text); background: #fff; border: 1px solid var(--secondary); border-radius: 12px; padding: 10px 16px;
+}
+.path-finder .btn { display: flex; width: 100%; max-width: 520px; margin: 12px auto 0; }
+.training-entry { display: flex; width: 100%; min-height: 52px; margin-top: 16px; }
+.challenge-share { text-align: center; text-align-last: center; }
+.challenge-share input[readonly], .challenge-share .share-link {
+  width: 100%; min-height: 48px; font: inherit; font-size: 14px; line-height: 24px;
+  direction: ltr; text-align: left; color: var(--text);
+  background: var(--sand); border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px;
+}
+.challenge-share .row { justify-content: center; margin-top: 8px; }
+.challenge-share .btn, .challenge-share a.btn { min-height: 48px; flex: 1 1 150px; }
+.local-badge, .mode-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 28px; padding: 2px 12px; border-radius: 999px;
+  font-size: 14px; line-height: 24px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--sand); color: var(--primary);
+}
+.local-badge { background: #E4EFE8; border-color: var(--secondary); color: var(--primary); }
+.mode-badge--training, .mode-badge[data-mode="training"] {
+  background: #E4EFE8; border-color: var(--success); color: var(--success);
+}
+.mode-badge--exam, .mode-badge[data-mode="exam"] {
+  background: #FBF0E2; border-color: var(--warning); color: var(--warning);
+}
+.privacy-note {
+  background: var(--sand); border-inline-start: 4px solid var(--secondary);
+  font-size: 14px; line-height: 24px; color: var(--text-2); box-shadow: none;
+}
+.privacy-note strong { color: var(--primary); }
+
+/* ---------- الهاتف: ترويسة 56–64px وبحث في أول عرض ---------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 28px; }
+  .wrap { padding-inline: max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-left)); padding-bottom: 32px; }
+  header.site { padding: 0; }
+  header.site .wrap { padding-bottom: 0; }
+  .brand { min-height: 60px; height: 60px; gap: 10px; }
+  .brand .mark, .brand .mark img { width: 40px; height: 40px; }
+  .brand h1 { font-size: 20px; line-height: 30px; white-space: nowrap; }
+  .brand-name-full, .brand-center { display: none; }
+  .brand-name-short { display: inline; }
+  .brand .sub { font-size: 14px; line-height: 22px; white-space: nowrap; }
+  nav.main {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    gap: 8px; margin: 0 -16px; padding: 6px 16px 10px;
+  }
+  nav.main::-webkit-scrollbar { display: none; }
+  nav.main a, nav.main button { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; font-size: 15px; }
+  nav.main .spacer { display: none; }
+  nav.main > span:not(.spacer) { flex: 0 0 auto; align-self: center; }
+  .orn-strip { display: none; }
+  .hero { margin-top: 12px; padding: 16px; }
+  .hero h2 { font-size: 26px; line-height: 38px; margin-bottom: 4px; }
+  .hero p {
+    font-size: 15px; line-height: 26px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .stats-strip { flex-wrap: nowrap; gap: 8px; margin-top: 12px; }
+  .stat-chip { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: 13px; line-height: 22px; }
+  .stat-chip b { font-size: 20px; line-height: 28px; }
+  .toolbar { margin-top: 12px; }
+  .toolbar input[type="search"] { flex: 1 1 100%; }
+  .toolbar .chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .toolbar .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; }
+  .platform-ticker { min-height: 44px; margin-top: 12px; }
+  .ticker-item { min-height: 44px; }
+  main > h2, .panel > h2, .quiz-box > h2,
+  .cat-head h2, .lesson-head h3, .tool-card h3,
+  .qa-entry-card h3, .learn-entry h3 { font-size: 20px; line-height: 32px; }
+  .q-text { font-size: 20px; line-height: 34px; padding: 14px; }
+  .option { font-size: 17px; line-height: 28px; }
+  .quiz-box, .panel { padding: 16px; border-radius: 12px; }
+  .card, .cat-section, .tool-card, .lesson-card, .qa-panel { border-radius: 12px; }
+  .cat-section { padding: 12px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card { padding: 16px 10px 12px; }
+  .card .icon { width: 48px; height: 48px; font-size: 22px; }
+  .card h3 { font-size: 17px; line-height: 28px; }
+  .card .meta { font-size: 14px; line-height: 24px; }
+  .card .btn { padding-inline: 8px; font-size: 15px; }
+  .row > .btn { flex: 1 1 140px; }
+  .qa-quran-text, .lt-adhkar-text { font-size: 24px; line-height: 42px; }
+  .mistake-review, .report-question, .path-finder,
+  .challenge-share, .privacy-note { padding: 14px; }
+  .challenge-share .btn, .challenge-share a.btn { flex-basis: 100%; }
+  .font-toolbar button { min-width: 48px; min-height: 48px; }
+}
+@media (max-width: 380px) {
+  .wrap { padding-inline: max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-left)); }
+  .grid { gap: 10px; }
+  .card { padding-inline: 8px; }
+  .card h3 { font-size: 16px; }
+  .brand h1 { font-size: 19px; }
+  .stat-chip b { font-size: 18px; }
+}
+/* تكبير خط المستخدم يبقى عاملاً فوق الأحجام الجديدة */
+html.font-scaled body { font-size: calc(16px * var(--font-scale, 1)); line-height: 1.75; }
+html.font-scaled .q-text { font-size: calc(20px * var(--font-scale, 1)); }
+html.font-scaled .btn, html.font-scaled nav.main a, html.font-scaled nav.main button {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .tick-track { animation: none !important; }
+  .platform-ticker { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ticker-track { width: auto; flex-wrap: wrap; white-space: normal; }
+  .progress-bar > div { transition: none; }
+}
+@media print {
+  .platform-ticker, .news-ticker, .ticker-hide { display: none !important; }
+  .card, .panel, .quiz-box { box-shadow: none; }
+}
+
+/* ===== مراجعة مركزية لتقرير الفحص: كلاسات عناصر app.js الجديدة ===== */
+.platform-slogan{font-weight:700;color:var(--secondary,#2B6253);text-align:center;margin:.25rem 0 .75rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.hero-actions a,.hero-actions button{min-height:48px}
+.home-intro{max-width:72ch;margin-inline:auto}
+.path-fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.path-label{display:block;text-align:center;font-weight:700;color:var(--primary,#0B4335);margin-bottom:6px}
+.path-picks{display:grid;gap:12px;margin-top:12px}
+.badge-local,.badge-direct{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid var(--secondary,#2B6253);color:var(--primary,#0B4335);background:var(--sand,#F4F1E7)}
+.storage-notice,.pre-round,.guest-limit-note,.privacy-panel,.result-panel{background:#fff;border:1px solid #d8d2c2;border-radius:12px;padding:16px;margin:16px 0}
+.guest-limit-note{border-inline-start:4px solid var(--warning,#9A4E0D)}
+.challenge-card{background:var(--sand,#F4F1E7);border:1px solid #d8d2c2;border-radius:12px;padding:16px;margin:12px 0}
+.challenge-status,.report-status{font-weight:700;color:var(--secondary,#2B6253);min-height:1.5em}
+.mistake-group{margin:20px 0}
+.mistake-item{background:#fff;border:1px solid #d8d2c2;border-radius:12px;padding:16px;margin:12px 0}
+.similar-exercise{background:var(--sand,#F4F1E7);border-radius:12px;padding:12px;margin-top:12px}
+.similar-options{margin:8px 0;padding-inline-start:1.4em}
+.similar-reveal{min-height:44px}
+.similar-answer{font-weight:700;color:var(--success,#176141)}
+.question-report{margin-top:12px}
+.report-toggle{min-height:44px}
+.report-form{display:grid;gap:12px;margin-top:12px}
+.report-reason,.report-fix{width:100%;min-height:48px}
+.report-save,.report-copy,.report-whatsapp{min-height:48px;margin-inline-end:8px}
+.reference-detail{color:var(--text-2,#56645D);font-size:14px}
+body.focus-view .orn-strip,body.focus-view .platform-ticker,body.focus-view .news-ticker{display:none!important}
+/* شريط لمحات المنصة: ميكانيكا العرض */
+.platform-ticker{display:flex;align-items:stretch;gap:0;overflow:hidden}
+.ticker-label{flex:0 0 auto;display:flex;align-items:center;font-weight:700;padding-inline:12px;color:var(--primary,#0B4335)}
+.ticker-viewport{flex:1 1 auto;overflow:hidden;min-width:0}
+.ticker-viewport.ticker-manual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ticker-track{display:flex;align-items:center;width:max-content;min-height:inherit}
+.ticker-half{display:flex;align-items:center}
+.ticker-item{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;white-space:nowrap}
+.ticker-sep{color:var(--gold-dark,#8A5A17);padding-inline:6px}
+.ticker-mobile .ticker-item{display:none}
+.ticker-mobile .ticker-item.is-current{display:inline-flex}
+.ticker-enter{animation:ticker-enter .5s ease both}
+@keyframes ticker-enter{from{transform:translateX(12px);opacity:0}to{transform:translateX(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ticker-enter{animation:none}.ticker-track{transition:none}}
