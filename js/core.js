@@ -124,7 +124,7 @@
   /* ---------- Arabic count forms (pure) ----------
      1: مستوى واحد / سؤال واحد / محطة واحدة · 2: مستويان / سؤالان / محطتان
      3-10: مستويات / أسئلة / محطات · 11-99: مستوى / سؤالاً / محطة
-     100+: بحسب آخر رقمين (209 مستويات، 76,500 سؤال، 100 مستوى). */
+     100+: بحسب آخر رقمين (216 مستوى، 80,000 سؤال، 100 مستوى). */
   var COUNT_FORMS = {
     level:       { one: 'مستوى واحد', two: 'مستويان', few: 'مستويات', many: 'مستوى' },
     question:    { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤال' },
@@ -198,7 +198,7 @@
   }
 
   /* ---------- platform highlights ticker items (pure) ----------
-     اثنا عشر بنداً بروابط حقيقية، والأرقام من catalog لا نصوص جامدة. */
+     أربعة عشر بنداً بروابط حقيقية، والأرقام من catalog لا نصوص جامدة. */
   function tickerItems(catalog) {
     var comps = ((catalog && catalog.competitions) || []).filter(function (c) { return c.visible !== false; });
     var totalLevels = comps.reduce(function (a, c) { return a + (c.levelsCount || 0); }, 0);
@@ -219,6 +219,7 @@
       { text: 'جرّب مراجعة جزء عمّ كضيف', href: play('quran', 'part_30') },
       { text: 'ابدأ بالأربعين النووية', href: play('hadith', 'nawawi_40') },
       { text: 'اقرأ القاعدة الإنجليزية ثم تدرّب', href: play('english_grammar') },
+      { text: 'جديد: مسابقة الكمبيوتر والإنترنت', href: play('computer_internet') },
       { text: 'مسابقة الأرقام للأطفال', href: play('kids_numbers') },
       { text: 'المصحف المعلم: اختر التلاوة وكرّر الآيات', href: '#/mushaf' },
       { text: 'افتح مشغّل إذاعة القرآن الكريم المصرية', href: '#/radio' },

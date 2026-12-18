@@ -25,6 +25,284 @@
     email: 'mobtker@gmail.com'
   };
 
+
+  /* ============================================================
+     أيقونات SVG خطية بهوية المنصة (زمردي/ذهبي، currentColor)
+     خريطة واحدة لكل مسابقة وتصنيف وأداة وقسم وزر رئيسي.
+     بلا صور ذوات أرواح وبلا صليب ولا هلال ولا رموز ماسونية.
+     الحجم موحد من CSS (.ic) والتباين يتبع لون النص (AA).
+     ============================================================ */
+  function txt(t, size) {
+    return '<text x="12" y="16.5" text-anchor="middle" font-size="' + (size || 12) +
+      '" font-weight="700" fill="currentColor" stroke="none">' + t + '</text>';
+  }
+  var ARCH = '<path d="M5 21v-9a7 7 0 0 1 14 0v9"/><path d="M3 21h18"/>';
+  var BOOK = '<path d="M12 6.5C10 5 7.4 4.5 4 4.5v14c3.4 0 6 .5 8 2 2-1.5 4.6-2 8-2v-14c-3.4 0-6 .5-8 2z"/><path d="M12 6.5v14"/>';
+  var SPARK = '<polygon points="12,2 13.4,8.6 20,10 13.4,11.4 12,18 10.6,11.4 4,10 10.6,8.6" fill="currentColor" stroke="none"/>';
+  var BEADS = '<circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<circle cx="17.2" cy="6.8" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<circle cx="19.4" cy="12" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<circle cx="17.2" cy="17.2" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<circle cx="6.8" cy="17.2" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<circle cx="4.6" cy="12" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<circle cx="6.8" cy="6.8" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<path d="M12 19.4v2.1M9.8 21.5h4.4"/>';
+  var ICONS = {
+    star8: '<rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/>',
+    spark: SPARK,
+    book: BOOK,
+    bookStar: '<path d="M12 9.5C10.2 8.2 7.8 7.7 5 7.7V19c2.8 0 5.2.5 7 1.8 1.8-1.3 4.2-1.8 7-1.8V7.7c-2.8 0-5.2.5-7 1.8z"/><path d="M12 9.5v11.3"/>' +
+      '<polygon points="12,1.6 13.1,4.9 16.4,6 13.1,7.1 12,10.4 10.9,7.1 7.6,6 10.9,4.9" fill="currentColor" stroke="none"/>',
+    mushaf: BOOK + '<path d="M16.5 4.6v6l-2-1.6-2 1.6v-6"/>',
+    scroll: '<path d="M8 3.5h8.5a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H8"/><path d="M8 3.5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3"/><path d="M9 8.5h6.5M9 12.5h6.5"/>',
+    scrollQuote: '<path d="M8 3.5h8.5a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H8"/><path d="M8 3.5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3"/>' +
+      '<path d="M10.2 8.2c-.9.3-1.5 1-1.5 2v1.6h2.4V9.4H9.9c.1-.5.4-.8.9-1zM15.4 8.2c-.9.3-1.5 1-1.5 2v1.6h2.4V9.4h-1.2c.1-.5.4-.8.9-1z" fill="currentColor" stroke="none"/><path d="M9 15.5h6.5"/>',
+    route: '<path d="M5 20c6.5 0 2.5-6.5 7.5-8.5" stroke-dasharray="3 3"/><circle cx="5" cy="20" r="2"/>' +
+      '<path d="M16.5 11.5V3"/><path d="M16.5 3.5h4.5l-1.8 2.2 1.8 2.3h-4.5"/>',
+    scales: '<path d="M12 4v13M7.5 20.5h9M12 6.5H5m7 0h7"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/>' +
+      '<path d="M5 6.5L2.6 11.5a3.4 3.4 0 0 0 4.8 0zM19 6.5l-2.4 5a3.4 3.4 0 0 0 4.8 0z"/><path d="M9.5 17h5l1 3.5h-7z"/>',
+    soundText: '<path d="M3.5 7h9M3.5 12h6.5M3.5 17h9"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+    mirrorPages: '<path d="M12 5v14"/><path d="M12 5C10 3.8 7.5 3.5 5 4v13c2.5-.5 5-.2 7 1"/><path d="M12 5c2-1.2 4.5-1.5 7-1v13c-2.5-.5-5-.2-7 1"/><path d="M7.2 9h2.4M14.4 9h2.4M7.2 12.5h2.4M14.4 12.5h2.4"/>',
+    bookSearch: '<path d="M11 7C9.2 5.7 6.8 5.2 4 5.2v13c2.8 0 5.2.5 7 1.8 1.8-1.3 4.2-1.8 7-1.8V5.2c-2.8 0-5.2.5-7 1.8z"/><path d="M11 7v12.8"/>' +
+      '<circle cx="16.8" cy="16.8" r="3.6"/><path d="M19.4 19.4L21.5 21.5"/>',
+    rings: '<circle cx="9" cy="12" r="5.6"/><circle cx="15" cy="12" r="5.6"/>',
+    quill: '<path d="M20 4c-6.2 0-12 5-13.6 12L5 20l4-1.4C16 17 20 11 20 4z"/><path d="M5 20C8 14 12 10 17 7"/>',
+    quillSpark: '<path d="M19 7c-5.4.4-10.4 4.6-12 11L5.6 20l2.4-1C14.6 17.4 18.4 12.6 19 7z"/><path d="M5.6 20C8.2 14.6 11.6 11 16 8.4"/>' +
+      '<polygon points="19.5,1.8 20.3,4.2 22.7,5 20.3,5.8 19.5,8.2 18.7,5.8 16.3,5 18.7,4.2" fill="currentColor" stroke="none"/>',
+    trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5a2.8 2.8 0 0 0 2.9 4.4M17 5.5h2.5a2.8 2.8 0 0 1-2.9 4.4"/><path d="M12 14v3.5M8.5 20.5h7M10 17.5h4l.7 3H9.3z"/>',
+    arabic: ARCH + txt('ع', 13),
+    english: ARCH + txt('A', 13),
+    arabicGrammar: '<path d="M8 4H5v16h3M16 4h3v16h-3"/>' + txt('ع', 12),
+    englishGrammar: '<path d="M8 4H5v16h3M16 4h3v16h-3"/>' + txt('A', 12),
+    globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.2 9h17.6M3.2 15h17.6"/>',
+    bulb: '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.6-1.1 1.2-1.1 2.2h-5c0-1-.4-1.6-1.1-2.2A6 6 0 0 1 12 3z"/><path d="M12 7v4M10 9h4"/>',
+    quote: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/>' +
+      '<path d="M9.6 8.4c-1 .3-1.6 1.1-1.6 2.2v1.8h2.6V9.8H9.4c.1-.6.5-.9 1-1.1zM15.2 8.4c-1 .3-1.6 1.1-1.6 2.2v1.8h2.6V9.8H15c.1-.6.5-.9 1-1.1z" fill="currentColor" stroke="none"/>',
+    signpost: '<path d="M12 21V9"/><path d="M12 4.5H5L7 7 5 9.5h7zM12 11.5h7L17 14l2 2.5h-7z"/><path d="M8.5 21h7"/>',
+    dome: '<path d="M5 20.5v-5.5a7 7 0 0 1 14 0v5.5"/><path d="M3 20.5h18M12 8V5"/><circle cx="12" cy="3.8" r="1.3" fill="currentColor" stroke="none"/><path d="M10 20.5v-3.8a2 2 0 0 1 4 0v3.8"/>',
+    globePin: '<circle cx="10.5" cy="13.5" r="7.5"/><ellipse cx="10.5" cy="13.5" rx="3.2" ry="7.5"/><path d="M3.2 10.5h14.6M3.4 16.5h14.2"/>' +
+      '<path d="M18.5 2.5a3.4 3.4 0 0 1 3.4 3.4c0 2.5-3.4 5.6-3.4 5.6s-3.4-3.1-3.4-5.6a3.4 3.4 0 0 1 3.4-3.4z"/><circle cx="18.5" cy="5.9" r="1.2" fill="currentColor" stroke="none"/>',
+    atom: '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
+    flask: '<path d="M10 3h4M10.5 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18L13.5 8.5V3"/><path d="M7.5 14.5h9"/><circle cx="10.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="16" r=".8" fill="currentColor" stroke="none"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/>' +
+      '<path d="M9.5 7V3.5M14.5 7V3.5M9.5 20.5V17M14.5 20.5V17M7 9.5H3.5M7 14.5H3.5M20.5 9.5H17M20.5 14.5H17"/>',
+    computer: '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>' +
+      '<circle cx="12" cy="10.2" r="3.4"/><ellipse cx="12" cy="10.2" rx="1.6" ry="3.4"/><path d="M8.7 8.8h6.6M8.7 11.6h6.6"/>',
+    apple: '<path d="M12 8c-1.2-1.6-3.4-2.2-5.2-1.2C4.4 8.1 4 12 5.6 15.6c1.2 2.8 3 5 4.6 5 1 0 1.4-.5 1.8-.5s.8.5 1.8.5c1.6 0 3.4-2.2 4.6-5C20 12 19.6 8.1 17.2 6.8 15.4 5.8 13.2 6.4 12 8z"/>' +
+      '<path d="M12 8c0-2.2 1.2-3.8 3.2-4.5.3 2.2-1 4-3.2 4.5z"/>',
+    puzzle: '<path d="M9 4.5A2.3 2.3 0 1 1 13.6 4.5H19v5.4a2.3 2.3 0 1 0 0 4.6V20h-5.4a2.3 2.3 0 1 0-4.6 0H4v-5.5a2.3 2.3 0 1 1 0-4.6V4.5z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>',
+    calculator: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7.5h6"/>' +
+      '<circle cx="9.3" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12" r="1" fill="currentColor" stroke="none"/>' +
+      '<circle cx="9.3" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="15.5" r="1" fill="currentColor" stroke="none"/>',
+    blocks: '<rect x="3.5" y="13" width="8" height="8" rx="1"/><rect x="12.5" y="13" width="8" height="8" rx="1"/><path d="M12 3.5l4.5 7h-9z"/>',
+    kidsArabic: '<rect x="4" y="9" width="10" height="11" rx="1.5"/><rect x="14" y="13" width="6.5" height="7" rx="1.5"/>' +
+      '<text x="9" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">أ</text>',
+    kidsEnglish: '<rect x="4" y="9" width="10" height="11" rx="1.5"/><rect x="14" y="13" width="6.5" height="7" rx="1.5"/>' +
+      '<text x="9" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">A</text>',
+    abacus: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16"/>' +
+      '<circle cx="8" cy="6.7" r="1.6"/><circle cx="12" cy="6.7" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/><circle cx="8" cy="17.3" r="1.6"/><circle cx="12" cy="17.3" r="1.6"/>',
+    medallion99: '<rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/>' + txt('٩٩', 9),
+    beads: BEADS,
+    city: '<path d="M4 21V10.5h6V21M10 21V4.5h7V21M17 21v-7.5h3.5V21M2.5 21h19"/>' +
+      '<path d="M12.6 8h.01M14.8 8h.01M12.6 11h.01M14.8 11h.01M6.2 14h.01" stroke-width="2.4"/><path d="M12.3 21v-3a1.2 1.2 0 0 1 2.4 0v3"/>',
+    library: '<path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 10 5v15.5M10 20.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 15 5v15.5"/>' +
+      '<path d="M15.8 5.4l3.6 1-3.9 14-3.6-1"/><path d="M3 20.5h18"/>',
+    radio: '<path d="M12 21l-3.5-9m3.5 9l3.5-9"/><circle cx="12" cy="11" r="1.8" fill="currentColor" stroke="none"/>' +
+      '<path d="M8.2 7.2a5.4 5.4 0 0 1 7.6 0M5.6 4.6a9.2 9.2 0 0 1 12.8 0"/><path d="M7.5 21h9"/>',
+    tools: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',
+    guide: '<path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/><circle cx="12" cy="11" r="2"/>',
+    noor: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/>' +
+      '<polygon points="12,6.2 13,9 15.8,10 13,11 12,13.8 11,11 8.2,10 11,9" fill="currentColor" stroke="none"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+    inheritance: '<circle cx="12" cy="5" r="2.6"/><path d="M12 7.6v3.9M5 14.5v-2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2"/>' +
+      '<circle cx="5" cy="17.5" r="2.6"/><circle cx="12" cy="17.5" r="2.6"/><circle cx="19" cy="17.5" r="2.6"/>',
+    calendarCheck: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M9 15.5l2.2 2.2L15.5 13.4"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" stroke-width="2.4"/>',
+    textCount: '<path d="M4 6h13M4 10.5h13M4 15h8"/><circle cx="17.5" cy="17" r="3.8"/><path d="M16.2 15.6l2.6 2.8M18.8 15.6l-2.6 2.8"/>',
+    hourglass: '<path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 4.5 5.5 4.5 8.5s-4.5 3.5-4.5 8.5M16.5 3.5c0 5-4.5 5.5-4.5 8.5s4.5 3.5 4.5 8.5"/>',
+    ruler: '<rect x="2.5" y="9" width="19" height="7" rx="1.5" transform="rotate(-18 12 12)"/>' +
+      '<path d="M7 8.2l1 2.6M11 7l1 2.6M15 5.8l1 2.6"/>',
+    numerals: '<path d="M4 8.5h11M12.5 5.5L15.5 8.5l-3 3M20 15.5H9M11.5 12.5L8.5 15.5l3 3"/>' +
+      '<text x="6.5" y="7" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">123</text>',
+    percent: '<circle cx="12" cy="12" r="9"/>' + txt('٪', 13),
+    plan: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0"/>' +
+      '<path d="M8.5 11l1.6 1.6L13 9.8M8.5 16l1.6 1.6L13 14.8M15 11h1.5M15 16h1.5"/>',
+    coins: '<circle cx="9.5" cy="9.5" r="6"/><circle cx="15.5" cy="15.5" r="6"/>' +
+      '<text x="9.5" y="12.8" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">٪</text>',
+    dateConvert: '<rect x="3" y="6" width="10" height="9" rx="1.5"/><path d="M3 9.5h10"/>' +
+      '<rect x="11" y="12" width="10" height="9" rx="1.5"/><path d="M11 15.5h10"/>' +
+      '<path d="M15.5 5.5h4M17.8 3.8L19.5 5.5l-1.7 1.7M8.5 18.5h-4M6.2 16.8L4.5 18.5l1.7 1.7"/>',
+    prayerSun: '<path d="M6.5 17a5.5 5.5 0 0 1 11 0"/><path d="M12 6.5V3.5M5.8 9L3.7 6.9M18.2 9l2.1-2.1M3 17h18M5.5 20.5h13"/>',
+    timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 2M9.5 3h5M12 3v3"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20.5 20.5"/>',
+    play: '<circle cx="12" cy="12" r="9"/><polygon points="10,8.2 16,12 10,15.8" fill="currentColor" stroke="none"/>',
+    print: '<path d="M7 8V3.5h10V8"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/><path d="M9.5 17.5h5"/>',
+    share: '<circle cx="6" cy="12" r="2.8"/><circle cx="17.5" cy="5.5" r="2.8"/><circle cx="17.5" cy="18.5" r="2.8"/><path d="M8.5 10.6l6.5-3.8M8.5 13.4l6.5 3.8"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/>',
+    lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.5" fill="currentColor" stroke="none"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/>',
+    phone: '<circle cx="12" cy="12" r="9.5"/><path d="M8.6 7.2c.3-.3.8-.3 1.1 0l1.2 1.4c.3.3.3.8 0 1.1l-.7.8a8.6 8.6 0 0 0 3.3 3.3l.8-.7c.3-.3.8-.3 1.1 0l1.4 1.2c.3.3.3.8 0 1.1l-.9 1c-.3.4-.8.6-1.3.5-3.9-.7-7.9-4.7-8.6-8.6-.1-.5.1-1 .5-1.3z"/>',
+    chevDown: '<path d="M5.5 9.5L12 16l6.5-6.5"/>',
+    arrowNext: '<path d="M20 12H5M10.5 6L4.5 12l6 6"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 3.5v4.5H16"/>',
+    review: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v13.5H5.5A1.5 1.5 0 0 0 4 19z"/><path d="M4 19a1.5 1.5 0 0 1 1.5-1.5H20V21H5.5A1.5 1.5 0 0 1 4 19z"/><path d="M8.5 9l2.2 2.2L15.5 6.6"/>',
+    cert: '<rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M7 9.5h10M7 13h6"/><circle cx="16.8" cy="17.8" r="2.6"/><path d="M15.6 20l-.8 2 2-1.1 2 1.1-.8-2"/>',
+    user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+    shield: '<path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="M9 11.6l2.2 2.2 4-4.4"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor" stroke="none"/>',
+    heart: '<path d="M12 20S4 15.2 4 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.2 12 20 12 20z"/>',
+    download: '<path d="M12 4v10.5M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>',
+    external: '<path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/><path d="M14.5 4H20v5.5M19.5 4.5L11 13"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    sprout: '<path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-6.5-5.5 0 4 2.3 6 6.5 5.5zM12 11c0-3.5 2.5-5.5 6.5-5.5 0 4-2.3 6-6.5 5.5z"/>',
+    column: '<path d="M4 4.5h16M5.5 7.5h13M7 7.5v9M10.3 7.5v9M13.7 7.5v9M17 7.5v9M5.5 19.5h13M4 16.5h16"/>',
+    dict: BOOK + '<text x="8" y="13.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">ع</text><text x="16" y="13.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">A</text>'
+  };
+  function ic(name, cls) {
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      (ICONS[name] || ICONS.star8) + '</svg>';
+  }
+  function icLabel(name, label, cls) {
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" role="img" aria-label="' +
+      esc(label) + '" focusable="false">' + (ICONS[name] || ICONS.star8) + '</svg>';
+  }
+  /* أيقونة كل مسابقة (٣٥ مع «الكمبيوتر والإنترنت» القادمة) */
+  var COMP_ICONS = {
+    quran: 'bookStar', hadith: 'scrollQuote', seerah: 'route', fiqh: 'scales',
+    tajweed: 'soundText', quran_mutashabihat: 'mirrorPages', quran_understanding: 'bookSearch',
+    prophets_stories: 'scroll', companions_stories: 'rings', scholars_stories: 'quill',
+    success_stories: 'trophy', arabic: 'arabic', arabic_masterpieces: 'quillSpark',
+    english_adults: 'english', english_grammar: 'englishGrammar', arabic_grammar: 'arabicGrammar',
+    general_knowledge: 'bulb', proverbs: 'quote', what_would_you_do: 'signpost',
+    islamic_history: 'dome', world_geography: 'globePin', science: 'atom',
+    technology_ai: 'chip', computer_internet: 'computer', health_nutrition: 'apple',
+    iq_adults: 'puzzle', iq_youth: 'target', mental_math: 'calculator',
+    iq_children: 'blocks', kids_arabic: 'kidsArabic', kids_english: 'kidsEnglish',
+    kids_numbers: 'abacus', asma_allah: 'medallion99', adhkar: 'beads', islamic_cities: 'city'
+  };
+  function compIconName(c) { return COMP_ICONS[c && c.slug] || 'star8'; }
+  var CAT_ICONS = {
+    'الكل': 'grid', 'قرآن وعلوم شرعية': 'bookStar', 'سيرة وقصص': 'route',
+    'لغات للكبار': 'dict', 'لغة ومعرفة': 'bulb', 'تاريخ وجغرافيا': 'globePin',
+    'علوم وحياة': 'flask', 'ذكاء': 'puzzle', 'أطفال': 'blocks'
+  };
+  /* أيقونات تصنيفات المكتبة الخمسة عشر */
+  var LIB_ICONS = {
+    'قرآن وتفسير': 'bookSearch', 'حديث وشروحه': 'scrollQuote', 'فقه وأصوله': 'scales',
+    'لغة عربية وأدب': 'quill', 'تاريخ إسلامي وتراجم': 'dome', 'سيرة نبوية': 'route',
+    'عقيدة': 'shield', 'تزكية وأخلاق': 'sprout', 'تجويد وقراءات': 'soundText',
+    'علوم وطب وفلك': 'atom', 'أذكار وأدعية': 'beads', 'تاريخ وجغرافيا': 'globePin',
+    'فلسفة ومنطق': 'column', 'تربية وأطفال': 'blocks', 'معاجم وموسوعات': 'dict'
+  };
+  /* أيقونة الأداة من عنوان بطاقتها (١٦ أداة + مداخل الإذاعة والمصحف والمكتبة) */
+  var TOOL_TITLE_ICONS = [
+    ['إذاعة القرآن', 'radio'], ['المصحف المعلم', 'mushaf'], ['المكتبة', 'library'],
+    ['أذكار', 'beads'], ['القبلة', 'compass'], ['مواريث', 'inheritance'],
+    ['ختمة', 'calendarCheck'], ['عدّاد النصوص', 'textCount'], ['آلة حاسبة', 'calculator'],
+    ['العمر', 'hourglass'], ['الوحدات', 'ruler'], ['الأرقام', 'numerals'],
+    ['نسبة النجاح', 'percent'], ['مؤقّت', 'timer'], ['خطة المراجعة', 'plan'],
+    ['زكاة', 'coins'], ['التاريخ الهجري', 'dateConvert'], ['عدّاد التسبيح', 'beads'],
+    ['مواقيت الصلاة', 'prayerSun']
+  ];
+  function toolIconForTitle(title) {
+    for (var i = 0; i < TOOL_TITLE_ICONS.length; i++) {
+      if (title.indexOf(TOOL_TITLE_ICONS[i][0]) !== -1) return TOOL_TITLE_ICONS[i][1];
+    }
+    return null;
+  }
+  /* تزيين عناوين وأزرار تصل من وحدات أخرى (أدوات/مكتبة/مصحف/إذاعة)
+     بأيقونات SVG بدل الرموز النصية، دون تعديل ملفاتها أو بياناتها. */
+  function decorateIcons(root) {
+    if (!root || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll(
+      '.tool-card > h3, .qa-panel h3, .lib-hero h2, main > h2, .panel > h2'), function (h) {
+      if (h.getAttribute('data-ic-done')) return;
+      var title = h.textContent.replace(/[۞◆▶]/g, '').trim();
+      var name = toolIconForTitle(title) ||
+        (title.indexOf('أدوات') !== -1 ? 'tools' : null) ||
+        (title.indexOf('اختر تلاوتك') !== -1 ? 'mushaf' : null) ||
+        (title.indexOf('التسميع') !== -1 ? 'soundText' : null);
+      if (!name) return;
+      h.setAttribute('data-ic-done', '1');
+      h.innerHTML = ic(name, 'ic-head') + '<span>' + esc(title) + '</span>';
+      h.classList.add('has-ic');
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-lt-acc-btn]'), function (b) {
+      if (b.getAttribute('data-ic-done')) return;
+      var g = b.getAttribute('data-lt-acc-btn');
+      var name = g === 'worship' ? 'beads' : (g === 'study' ? 'plan' : 'calculator');
+      b.setAttribute('data-ic-done', '1');
+      b.innerHTML = b.innerHTML.replace('۞', ic(name, 'ic-head'));
+      b.classList.add('has-ic');
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.lib-cat-count, .lib-chip'), function (b) {
+      if (b.getAttribute('data-ic-done')) return;
+      var t = b.textContent;
+      for (var cat in LIB_ICONS) {
+        if (t.indexOf(cat) !== -1) {
+          b.setAttribute('data-ic-done', '1');
+          b.insertAdjacentHTML('afterbegin', ic(LIB_ICONS[cat], 'ic-chip'));
+          b.classList.add('has-ic');
+          break;
+        }
+      }
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(
+      '.lib-cover-star, .qa-entry-star, .qa-hero-star'), function (el) {
+      if (el.getAttribute('data-ic-done')) return;
+      el.setAttribute('data-ic-done', '1');
+      el.innerHTML = ic(el.classList.contains('lib-cover-star') ? 'bookStar' : 'spark', 'ic-star');
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.btn, button, a'), function (b) {
+      if (b.getAttribute('data-ic-done') || b.children.length) return;
+      var t = b.textContent.trim();
+      if (t.indexOf('▶') === 0) {
+        b.setAttribute('data-ic-done', '1');
+        b.innerHTML = ic('play') + '<span>' + esc(t.replace('▶', '').trim()) + '</span>';
+        b.classList.add('has-ic');
+      }
+    });
+  }
+  /* لوجو التذييل وأيقونة العين بدل الإيموجي (الهيدر يحمل اللوجو من assets) */
+  function decorateChrome() {
+    Array.prototype.forEach.call(document.querySelectorAll(
+      '.visitor-topbar > span[aria-hidden], .visitor-counter > span[aria-hidden]'), function (sp) {
+      if (sp.getAttribute('data-ic-done')) return;
+      sp.setAttribute('data-ic-done', '1');
+      sp.innerHTML = ic('eye', 'ic-eye');
+    });
+    var foot = document.querySelector('footer.site .wrap');
+    if (foot && !foot.querySelector('.footer-brand')) {
+      foot.insertAdjacentHTML('afterbegin',
+        '<div class="footer-brand"><img src="assets/logo-inverse.svg" alt="لوجو نور الإيمان والمعرفة: كتاب مفتوح تعلوه ومضة نور" width="56" height="56">' +
+        '<div><strong>نور الإيمان والمعرفة</strong><span>افهم، تدرّب، وارتقِ</span></div></div>');
+    }
+    var links = document.querySelectorAll('.footer-links a');
+    var footIcons = { '#/login': 'user', '#/dashboard': 'grid', '#/verify': 'cert',
+      '#/guide': 'guide', '#/privacy': 'shield', '#/sources': 'scroll', '#/about': 'info' };
+    Array.prototype.forEach.call(links, function (a) {
+      if (a.getAttribute('data-ic-done')) return;
+      var name = footIcons[a.getAttribute('href')];
+      if (!name) return;
+      a.setAttribute('data-ic-done', '1');
+      a.innerHTML = ic(name) + '<span>' + esc(a.textContent.trim()) + '</span>';
+      a.classList.add('has-ic');
+    });
+  }
+  var decorateQueued = false;
+  function queueDecorate() {
+    if (decorateQueued) return;
+    decorateQueued = true;
+    var run = function () { decorateQueued = false; decorateIcons(app); };
+    if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 0);
+  }
+  if (window.MutationObserver && app) {
+    new MutationObserver(queueDecorate).observe(app, { childList: true, subtree: true });
+  }
+  decorateChrome();
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -70,24 +348,28 @@
      في تذييل الصفحة حتى لا يزدحم التنقل. */
   function renderNav() {
     var route0 = (location.hash || '#/').replace(/^#\//, '').split('/')[0];
-    function item(href, label, key) {
+    function item(href, label, key, icon) {
       var active = route0 === key;
       return '<a href="' + href + '"' + (active ? ' class="active" aria-current="page"' : '') +
-        '>' + label + '</a>';
+        '>' + ic(icon, 'ic-nav') + '<span>' + label + '</span></a>';
     }
+    /* ترتيب منطقي: تدريب، قراءة، تلاوة، استماع، أدوات، دليل، مساعد */
     nav.innerHTML =
-      item('#/', 'المسابقات', '') +
-      item('#/library', 'المكتبة', 'library') +
-      item('#/mushaf', 'المصحف المعلم', 'mushaf') +
-      item('#/radio', 'إذاعة القرآن', 'radio') +
-      item('#/tools', 'الأدوات', 'tools') +
-      item('#/guide', 'الدليل', 'guide') +
-      '<button type="button" data-noor-open>اسأل نور</button>';
+      item('#/', 'المسابقات', '', 'trophy') +
+      item('#/library', 'المكتبة', 'library', 'library') +
+      item('#/mushaf', 'المصحف المعلم', 'mushaf', 'mushaf') +
+      item('#/radio', 'إذاعة القرآن', 'radio', 'radio') +
+      item('#/tools', 'الأدوات', 'tools', 'tools') +
+      item('#/guide', 'الدليل', 'guide', 'guide') +
+      '<button type="button" data-noor-open>' + ic('noor', 'ic-nav') + '<span>اسأل نور</span></button>';
     wireNoorButtons(nav);
   }
 
   var NEW_COMP_NAMES = ['أسماء الله الحسنى شرحاً وتدريباً', 'الأذكار والأدعية المأثورة', 'معالم ومدن إسلامية'];
-  function isNewComp(c) { return c.isNew === true || NEW_COMP_NAMES.indexOf(c.name) !== -1; }
+  function isNewComp(c) { return c.isNew === true || c.slug === 'computer_internet' || NEW_COMP_NAMES.indexOf(c.name) !== -1; }
+  /* موضع «الكمبيوتر والإنترنت» في العرض بعد «التقنية والذكاء الاصطناعي»
+     مباشرة داخل «علوم وحياة» بصرف النظر عن order في الكتالوج */
+  function compOrder(c) { return c.slug === 'computer_internet' ? 22.5 : (c.order || 0); }
   function normAr(t) {
     return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '')
       .replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
@@ -187,19 +469,20 @@
   function viewHome() {
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
-    function sectionCard(inner, attrs) {
+    function sectionCard(inner, attrs, icon) {
       return '<' + attrs + ' class="section-card">' +
-        '<span class="section-star" aria-hidden="true">۞</span>' + inner + '</' +
+        '<span class="section-icon" aria-hidden="true">' + ic(icon, 'ic-section') + '</span>' + inner + '</' +
         attrs.split(' ')[0] + '>';
     }
     var html = platformTickerHTML() +
       '<section class="hero hero-compact"><h2>نور الإيمان والمعرفة</h2>' +
       '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
       '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
-      '<a class="btn primary home-train-btn" href="#/play/quran/part_30">جرّب جولة كضيف</a></div>' +
+      '<a class="btn primary home-train-btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span>جرّب جولة كضيف</span></a></div>' +
       '<div class="chips home-chips">' + CATEGORIES.map(function (c) {
         return '<button type="button" class="chip' + (homeState.cat === c ? ' active' : '') +
-          '" data-cat="' + esc(c) + '" aria-pressed="' + (homeState.cat === c ? 'true' : 'false') + '">' + esc(c) + '</button>';
+          '" data-cat="' + esc(c) + '" aria-pressed="' + (homeState.cat === c ? 'true' : 'false') + '">' +
+          ic(CAT_ICONS[c] || 'star8', 'ic-chip') + '<span>' + esc(c) + '</span></button>';
       }).join('') + '</div>' +
       '<p class="home-stats">' + cnt(visible.length, 'competition') + ' · ' +
       cnt(catalog.totalQuestions, 'question') + ' · ' + cnt(totalLevels, 'level') +
@@ -207,14 +490,14 @@
       /* بطاقات الأقسام: جملة واحدة قصيرة لكل بطاقة */
       '<nav class="section-grid" aria-label="أقسام المنصة">' +
       sectionCard('<h3>المسابقات</h3><p>اختر مسابقة ومستوى وابدأ.</p>',
-        'button type="button" data-scroll-comps') +
-      sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"') +
-      sectionCard('<h3>المصحف المعلم</h3><p>اختر تلاوة وسورة وكرّر الآيات.</p>', 'a href="#/mushaf"') +
-      sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"') +
-      sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"') +
-      sectionCard('<h3>الدليل</h3><p>خطوات قصيرة وفيديو تعريفي.</p>', 'a href="#/guide"') +
+        'button type="button" data-scroll-comps', 'trophy') +
+      sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library') +
+      sectionCard('<h3>المصحف المعلم</h3><p>اختر تلاوة وسورة وكرّر الآيات.</p>', 'a href="#/mushaf"', 'mushaf') +
+      sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
+      sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools') +
+      sectionCard('<h3>الدليل</h3><p>خطوات قصيرة وفيديو تعريفي.</p>', 'a href="#/guide"', 'guide') +
       sectionCard('<h3>اسأل نور</h3><p>اسأل عن أي قسم في المنصة.</p>',
-        'button type="button" data-noor-open') +
+        'button type="button" data-noor-open', 'noor') +
       '</nav>' +
       /* المسار الأنسب: مختصر، قبل بطاقات المسابقات */
       '<section class="path-finder panel" aria-labelledby="pathFinderTitle">' +
@@ -247,7 +530,7 @@
     function compCard(c) {
       return '<article class="card" style="--comp-color:' + esc(c.color) + '">' +
         '<div class="card-band" aria-hidden="true"></div>' +
-        '<div class="icon" aria-hidden="true">' + esc(c.icon) + '</div>' +
+        '<div class="icon">' + icLabel(compIconName(c), 'أيقونة ' + c.name, 'ic-comp') + '</div>' +
         '<h3>' + esc(c.name) + '</h3>' +
         '<div class="meta"><span class="badge">' + esc(c.category) + '</span>' +
         (isNewComp(c) ? ' <span class="badge badge-new">جديد</span>' : '') +
@@ -256,7 +539,8 @@
           : ' <span class="badge badge-direct">اختبار مباشر</span>') + '</div>' +
         '<div class="meta">' + cnt(c.questions, 'question') + ' · ' + cnt(c.levelsCount, 'level') + '</div>' +
         '<div class="grow"></div>' +
-        '<a class="btn" href="#/comp/' + esc(c.slug) + '" aria-label="ابدأ مسابقة ' + esc(c.name) + '">ابدأ المسابقة</a></article>';
+        '<a class="btn has-ic" href="#/comp/' + esc(c.slug) + '" aria-label="ابدأ مسابقة ' + esc(c.name) + '">' +
+        ic('play') + '<span>ابدأ المسابقة</span></a></article>';
     }
     function countLabel(n) { return cnt(n, 'competition'); }
     /* البطاقات مجمعة: كل تصنيف قسم متقارب تحت عنوانه، بترتيب التصنيفات
@@ -278,11 +562,11 @@
       });
       document.getElementById('compGrid').innerHTML = order.map(function (cat) {
         var items = list.filter(function (c) { return c.category === cat; })
-          .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+          .sort(function (a, b) { return compOrder(a) - compOrder(b); });
         if (!items.length) return '';
         return '<section class="cat-section" style="--cat-color:' +
           esc(CATEGORY_COLORS[cat] || '#0e5a3c') + '">' +
-          '<header class="cat-head"><span class="cat-star" aria-hidden="true">۞</span>' +
+          '<header class="cat-head"><span class="cat-star" aria-hidden="true">' + ic(CAT_ICONS[cat] || 'star8', 'ic-cat') + '</span>' +
           '<h2>' + esc(cat) + '</h2>' +
           '<span class="cat-count">' + countLabel(items.length) + '</span></header>' +
           '<div class="grid">' + items.map(compCard).join('') + '</div></section>';
@@ -330,17 +614,17 @@
     var unlocked = Core.isUnlocked(index, best, levelIds, pass);
     var b = best[level.id];
     var html = '<div class="level' + (unlocked ? '' : ' locked') + '">' +
-      '<div class="num">' + (unlocked ? num(index + 1) : '🔒') + '</div>' +
+      '<div class="num">' + (unlocked ? num(index + 1) : icLabel('lock', 'مستوى مقفل', 'ic-lock')) + '</div>' +
       '<div class="info"><h3>' + esc(level.title) + '</h3>' +
       (level.subtitle ? '<p>' + esc(level.subtitle) + '</p>' : '') +
       (level.questionCount ? '<p>' + cnt(level.questionCount, 'question') + ' في هذا المستوى</p>' : '') +
       (typeof b === 'number' ? '<p class="best">أفضل نتيجة: ' + num(b) + '٪ — ' + esc(Core.gradeFor(b)) + '</p>' : '') +
       '</div>';
     if (unlocked) {
-      html += '<a class="btn" href="#/play/' + esc(comp.slug) + '/' + encodeURIComponent(level.id) + '">' +
+      html += '<a class="btn has-ic" href="#/play/' + esc(comp.slug) + '/' + encodeURIComponent(level.id) + '">' + ic('play') + '<span>' +
         (comp.hasLessons
           ? (typeof b === 'number' ? 'الشرح واللعب من جديد' : 'الشرح ثم الجولة')
-          : (typeof b === 'number' ? 'العب من جديد' : 'ابدأ الجولة')) + '</a>';
+          : (typeof b === 'number' ? 'العب من جديد' : 'ابدأ الجولة')) + '</span></a>';
     } else {
       html += '<span class="muted">اجتز المستوى السابق بنسبة ' + num(pass) + '٪ ليُفتح</span>';
     }
@@ -352,7 +636,7 @@
     if (!comp) { app.innerHTML = '<p class="error">المسابقة غير موجودة.</p>'; return; }
     var user = Store.currentUser();
     var best = user ? Store.bestByLevel(user, slug) : {};
-    var head = '<h2>' + esc(comp.icon) + ' ' + esc(comp.name) + '</h2>' +
+    var head = '<h2 class="has-ic comp-head">' + ic(compIconName(comp), 'ic-head-lg') + '<span>' + esc(comp.name) + '</span></h2>' +
       (comp.hasLessons
         ? '<p class="panel center">شرح وتدريب: اقرأ دروس القاعدة أولاً، ثم أجب؛ ويمكنك مراجعة الشرح أثناء الجولة.</p>' : '') +
       '<p class="muted">' + cnt(comp.questions, 'question') + ' · ' + cnt(comp.levelsCount, 'level') + ' · ' +
@@ -445,7 +729,7 @@
           cnt(Math.min(settings().roundSize, data.questions.length), 'question') + '</p>' +
           preRoundNotice(user) +
           '<p class="row" style="justify-content:center">' +
-          '<button type="button" class="btn primary" id="startRoundBtn">ابدأ التدريب</button>' +
+          '<button type="button" class="btn primary has-ic" id="startRoundBtn">' + ic('play') + '<span>ابدأ التدريب</span></button>' +
           '<a class="btn" href="#/comp/' + esc(comp.slug) + '">عودة إلى المستويات</a></p></div>';
         document.getElementById('startRoundBtn').addEventListener('click', beginRound);
       }
@@ -503,7 +787,7 @@
         (round.comp.type === 'quran'
           ? 'سمّع الآية أو الإجابة في نفسك أولاً، ثم اكشف الخيارات.'
           : 'فكّر في الإجابة أولاً، ثم اكشف الخيارات.') + '</p>' +
-        '<button type="button" class="btn primary" id="revealBtn">كشف الخيارات</button>';
+        '<button type="button" class="btn primary has-ic" id="revealBtn">' + ic('eye') + '<span>كشف الخيارات</span></button>';
       document.getElementById('revealBtn').addEventListener('click', function () {
         round.revealed = true; drawOptions();
       });
@@ -531,7 +815,7 @@
       '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + pid + '">' +
       '<span class="acc-title">' + esc(title) + '</span>' +
       '<span class="acc-state">' + (open ? 'إخفاء الشرح' : 'إظهار الشرح') + '</span>' +
-      '<span class="acc-arrow" aria-hidden="true">' + (open ? '▲' : '▼') + '</span></button>' +
+      '<span class="acc-arrow' + (open ? ' open' : '') + '" aria-hidden="true">' + ic('chevDown') + '</span></button>' +
       '<div class="acc-panel" id="' + pid + '" role="region" aria-labelledby="' + bid + '"' +
       (open ? '' : ' hidden') + '>' + bodyHTML + '</div></div>';
   }
@@ -553,14 +837,14 @@
         var b = it.querySelector('.acc-btn'), p = it.querySelector('.acc-panel');
         if (b) { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false');
           var st = b.querySelector('.acc-state'); if (st) st.textContent = 'إظهار الشرح';
-          var ar = b.querySelector('.acc-arrow'); if (ar) ar.textContent = '▼'; }
+          var ar = b.querySelector('.acc-arrow'); if (ar) ar.classList.remove('open'); }
         if (p) p.hidden = true;
       });
       if (!wasOpen) {
         item.classList.add('open');
         btn.classList.add('active'); btn.setAttribute('aria-expanded', 'true');
         var st2 = btn.querySelector('.acc-state'); if (st2) st2.textContent = 'إخفاء الشرح';
-        var ar2 = btn.querySelector('.acc-arrow'); if (ar2) ar2.textContent = '▲';
+        var ar2 = btn.querySelector('.acc-arrow'); if (ar2) ar2.classList.add('open');
         var panel = item.querySelector('.acc-panel');
         if (panel) panel.hidden = false;
         /* مرّر الشرح المفتوح لموضع ظاهر بهدوء دون قفز مزعج */
@@ -710,8 +994,8 @@
       '<p><strong>' + (isCorrect ? 'أحسنت، إجابة صحيحة.' :
         (choice === -1 ? 'انتهى الوقت. الإجابة الصحيحة مظللة بالأخضر.' : 'ليست الإجابة الصحيحة، والصحيحة مظللة بالأخضر.')) + '</strong></p>' +
       explanationHTML(q, choice, isCorrect) +
-      '<p class="row"><button type="button" class="btn primary" id="nextBtn">' +
-      (last ? 'عرض النتيجة' : 'السؤال التالي') + '</button>' +
+      '<p class="row"><button type="button" class="btn primary has-ic" id="nextBtn">' +
+      ic(last ? 'trophy' : 'arrowNext') + '<span>' + (last ? 'عرض النتيجة' : 'السؤال التالي') + '</span></button>' +
       (round.comp.type === 'quran' && !isCorrect
         ? '<button type="button" class="btn" id="retryBtn">إعادة محاولة التسميع</button>' : '') +
       '</p></div>';
@@ -860,12 +1144,12 @@
       '<div class="result-score">' + num(percent) + '٪</div>' +
       '<p>أجبت عن ' + num(round.correct) + ' من ' + cnt(total, 'question') + ' إجابة صحيحة.</p>' +
       verdict +
-      '<p class="row" style="justify-content:center">' +
-      '<a class="btn primary" href="#/review">مراجعة أخطائي</a>' +
-      '<a class="btn" href="#/play/' + esc(round.comp.slug) + '/' + encodeURIComponent(round.levelId) + '">جولة جديدة</a>' +
-      '<a class="btn" href="#/comp/' + esc(round.comp.slug) + '">مستويات المسابقة</a>' +
-      (cert ? '<a class="btn primary" href="#/cert/' + esc(cert.code) + '">عرض شهادة التدريب المحلية</a>' : '') +
-      '<a class="btn" href="#/">كل المسابقات</a></p>' +
+      '<p class="row result-actions">' +
+      '<a class="btn primary has-ic" href="#/review">' + ic('review') + '<span>مراجعة أخطائي</span></a>' +
+      (cert ? '<a class="btn primary has-ic" href="#/cert/' + esc(cert.code) + '">' + ic('cert') + '<span>عرض شهادة التدريب المحلية</span></a>' : '') +
+      '<a class="btn has-ic" href="#/play/' + esc(round.comp.slug) + '/' + encodeURIComponent(round.levelId) + '">' + ic('refresh') + '<span>جولة جديدة</span></a>' +
+      '<a class="btn has-ic" href="#/comp/' + esc(round.comp.slug) + '">' + ic('grid') + '<span>مستويات المسابقة</span></a>' +
+      '<a class="btn has-ic" href="#/">' + ic('trophy') + '<span>كل المسابقات</span></a></p>' +
       (isGuest
         ? '<section class="challenge-share"><h3>شارك تحدّياً</h3>' +
           '<p class="muted">سؤال واحد بلا جواب ورابط مباشر للمسابقة، بلا اسمك ولا درجتك.</p>' +
@@ -874,8 +1158,8 @@
           challengeQ.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') +
           '</ol><p dir="ltr">' + esc(challengeUrl) + '</p></div>' +
           '<p class="row" style="justify-content:center">' +
-          '<button type="button" class="btn" id="challengeCopy">نسخ التحدي</button>' +
-          '<button type="button" class="btn" id="challengeShare">مشاركة التحدي</button></p>' +
+          '<button type="button" class="btn has-ic" id="challengeCopy">' + ic('copy') + '<span>نسخ التحدي</span></button>' +
+          '<button type="button" class="btn has-ic" id="challengeShare">' + ic('share') + '<span>مشاركة التحدي</span></button></p>' +
           '<p class="challenge-status ok" aria-live="polite"></p></section>'
         : '') +
       '</div>';
@@ -977,9 +1261,9 @@
             '<td><a class="btn small" href="#/cert/' + esc(c.code) + '">عرض وطباعة</a></td></tr>';
         }).join('') + '</tbody></table></div>';
     }
-    html += '<p class="row"><a class="btn" href="#/review">مراجعة أخطائي</a>' +
-      '<a class="btn" href="#/verify">التحقق من شهادة</a>' +
-      '<button type="button" class="btn" id="logoutBtn">تسجيل الخروج</button></p>';
+    html += '<p class="row"><a class="btn has-ic" href="#/review">' + ic('review') + '<span>مراجعة أخطائي</span></a>' +
+      '<a class="btn has-ic" href="#/verify">' + ic('cert') + '<span>التحقق من شهادة</span></a>' +
+      '<button type="button" class="btn has-ic" id="logoutBtn">' + ic('arrowNext') + '<span>تسجيل الخروج</span></button></p>';
     app.innerHTML = html;
     document.getElementById('logoutBtn').addEventListener('click', function () {
       Store.logout(); renderNav(); location.hash = '#/';
@@ -1046,7 +1330,7 @@
     app.innerHTML = privacyHTML() + '<h2>المصادر والتراخيص والتنبيهات</h2>' +
       '<p class="muted">حُفظت المصادر والتراخيص والتنبيهات كما وردت في ملفات البنوك الأصلية.</p>' +
       catalog.competitions.map(function (c) {
-        var html = '<div class="panel"><h3>' + esc(c.icon) + ' ' + esc(c.name) + '</h3>';
+        var html = '<div class="panel"><h3 class="has-ic">' + ic(compIconName(c), 'ic-head') + '<span>' + esc(c.name) + '</span></h3>';
         if (c.notice) html += '<p>' + esc(c.notice) + '</p>';
         if (c.sources && c.sources.length) {
           html += '<ul>' + c.sources.map(function (s) {
@@ -1080,18 +1364,29 @@
 
   /* ---------------- certificate + verify ---------------- */
   function certificateHTML(cert, userName) {
-    return '<div class="certificate"><div class="seal" aria-hidden="true">۞</div>' +
-      '<p class="muted">' + esc(CENTER.name) + '</p>' +
+    return '<div class="certificate">' +
+      '<div class="cert-brand">' +
+      '<img class="cert-logo" src="assets/logo.svg" width="92" height="92" ' +
+      'alt="لوجو نور الإيمان والمعرفة: كتاب مفتوح تعلوه ومضة نور داخل نجمة ثمانية خفيفة">' +
+      '<div class="cert-brand-text"><p class="cert-platform">نور الإيمان والمعرفة</p>' +
+      '<p class="cert-slogan">افهم، تدرّب، وارتقِ</p></div>' +
+      '<span class="cert-badge">' + ic('cert') + '<span>شهادة تدريب محلية</span></span></div>' +
       '<h2>شهادة تدريب محلية</h2>' +
       '<p>تشهد منصة «اختبر معلوماتك — نور الإيمان والمعرفة» بأن</p>' +
       '<p class="name">' + esc(userName) + '</p>' +
       '<p>قد اجتاز مستوى «' + esc(cert.levelTitle) + '» في ' + esc(cert.compName) + '<br>' +
       'بنتيجة ' + num(cert.percent) + '٪ وتقدير: <strong>' + esc(cert.grade) + '</strong></p>' +
       '<p>بتاريخ ' + esc(cert.date) + ' · رقم التحقق: <strong dir="ltr">' + esc(cert.code) + '</strong></p>' +
-      '<p class="muted">تصميم وإعداد وترجمة المسابقات: ' + esc(CENTER.designer) + '<br>' +
-      esc(CENTER.address) + ' · ' + esc(CENTER.phones) + ' · ' + esc(CENTER.email) + '</p>' +
-      '<p class="muted">شهادة تدريب محلية تعليمية صادرة عن المسابقة ومركز المبتكرون، وليست اعتماداً حكومياً أو أكاديمياً رسمياً، والتحقق منها على جهاز إصدارها.</p></div>' +
-      '<p class="center no-print"><button type="button" class="btn primary" onclick="window.print()">طباعة / حفظ PDF</button></p>';
+      '<div class="cert-seal" aria-hidden="true"><img src="assets/logo.svg" alt="" width="64" height="64"></div>' +
+      '<p class="cert-center"><strong>' + esc(CENTER.name) + '</strong><br>' +
+      'تصميم وإعداد وترجمة المسابقات: ' + esc(CENTER.designer) + '<br>' +
+      esc(CENTER.address) + '<br>واتساب: <strong dir="ltr">01152673101</strong> · ' +
+      '<span dir="ltr">01096494219</span> · ' + esc(CENTER.email) + '</p>' +
+      '<p class="muted cert-note">شهادة تدريب محلية تعليمية صادرة عن المسابقة ومركز المبتكرون، وليست اعتماداً حكومياً أو أكاديمياً رسمياً، والتحقق منها على جهاز إصدارها.</p></div>' +
+      '<p class="row cert-actions no-print">' +
+      '<button type="button" class="btn primary has-ic" onclick="window.print()">' + ic('print') + '<span>طباعة / حفظ PDF</span></button>' +
+      '<a class="btn has-ic" href="#/dashboard">' + ic('user') + '<span>ملفي وشهاداتي</span></a>' +
+      '<a class="btn has-ic" href="#/">' + ic('trophy') + '<span>كل المسابقات</span></a></p>';
   }
   function viewCert(code) {
     var user = Store.currentUser();
@@ -1159,7 +1454,7 @@
   }
 
   function viewLessons(comp, levelId, levelTitle, lessons, questionCount, startRound, user) {
-    app.innerHTML = '<h2>' + esc(comp.icon) + ' ' + esc(comp.name) + '</h2>' +
+    app.innerHTML = '<h2 class="has-ic comp-head">' + ic(compIconName(comp), 'ic-head-lg') + '<span>' + esc(comp.name) + '</span></h2>' +
       '<p class="muted center">' + esc(levelTitle) + ' · ' + cnt(questionCount, 'question') + ' في هذا المستوى · ' +
       cnt(lessons.length, 'lesson') + ' شرح قبل التدريب</p>' +
       preRoundNotice(user) +
@@ -1168,7 +1463,7 @@
       (user ? '، واجتز المستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي.' : '.') + '</p>' +
       lessonsHTML(lessons) +
       '<p class="row lessons-actions">' +
-      '<button type="button" class="btn primary" id="startRoundBtn">ابدأ أسئلة القاعدة / المستوى</button>' +
+      '<button type="button" class="btn primary has-ic" id="startRoundBtn">' + ic('play') + '<span>ابدأ أسئلة القاعدة / المستوى</span></button>' +
       '<a class="btn" href="#/comp/' + esc(comp.slug) + '">عودة إلى المستويات</a></p>';
     wireAccordion(app);
     document.getElementById('startRoundBtn').addEventListener('click', startRound);
@@ -1245,26 +1540,26 @@
     var todayISO = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) +
       '-' + ('0' + today.getDate()).slice(-2);
     var pass = settings().passMark;
-    app.innerHTML = '<h2>أدوات مفيدة</h2>' +
+    app.innerHTML = '<h2 class="has-ic">' + ic('tools', 'ic-head-lg') + '<span>أدوات مفيدة</span></h2>' +
       '<p class="muted center">أدوات تعمل مباشرة في متصفحك، بلا حساب.</p>' +
       '<div class="tools-grid">' +
 
       /* مدخلا إذاعة القرآن الكريم المصرية والمصحف المعلم قبل بقية الأدوات */
-      '<section class="tool-card"><h3>۞ إذاعة القرآن الكريم المصرية</h3>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('radio', 'ic-head') + '<span>إذاعة القرآن الكريم المصرية</span></h3>' +
       '<p class="muted">البث المباشر من القاهرة داخل المنصة.</p>' +
-      '<a class="btn primary" href="#/radio">▶ استمع للبث المباشر</a></section>' +
-      '<section class="tool-card"><h3>۞ المصحف المعلم</h3>' +
+      '<a class="btn primary has-ic" href="#/radio">' + ic('play') + '<span>استمع للبث المباشر</span></a></section>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('mushaf', 'ic-head') + '<span>المصحف المعلم</span></h3>' +
       '<p class="muted">اختر التلاوة والسورة والآيات وكرّر وسمّع.</p>' +
-      '<a class="btn primary" href="#/mushaf">▶ ابدأ التلاوة والتكرار</a></section>' +
-      '<section class="tool-card"><h3>۞ المكتبة الإسلامية الشاملة</h3>' +
+      '<a class="btn primary has-ic" href="#/mushaf">' + ic('play') + '<span>ابدأ التلاوة والتكرار</span></a></section>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>المكتبة الإسلامية الشاملة</span></h3>' +
       '<p class="muted">كتب مرتبة بموضوعها، مع بحث وتصفية.</p>' +
-      '<a class="btn primary" href="#/library">تصفح المكتبة</a></section>' +
+      '<a class="btn primary has-ic" href="#/library">' + ic('library') + '<span>تصفح المكتبة</span></a></section>' +
       '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
       (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
 
       '<h3 class="tools-group-title">أدوات دراسية</h3>' +
       /* 1 — نسبة النجاح والتقدير */
-      '<section class="tool-card"><h3>۞ حاسبة نسبة النجاح والتقدير</h3>' +
+      '<section class="tool-card"><h3 class="has-ic">' + ic('percent', 'ic-head') + '<span>حاسبة نسبة النجاح والتقدير</span></h3>' +
       '<p class="muted">احسب نسبتك وتقديرك، وكم إجابة صحيحة تحتاج لاجتياز حد النجاح.</p>' +
       '<div class="field"><label for="toolCorrect">الإجابات الصحيحة</label>' +
       '<input id="toolCorrect" type="number" min="0" inputmode="numeric" value="17"></div>' +
@@ -1276,7 +1571,7 @@
       '<div class="tool-out" id="toolScoreOut" aria-live="polite"></div></section>' +
 
       /* 2 — مؤقّت مذاكرة */
-      '<section class="tool-card"><h3>۞ مؤقّت المذاكرة والتركيز</h3>' +
+      '<section class="tool-card"><h3 class="has-ic">' + ic('timer', 'ic-head') + '<span>مؤقّت المذاكرة والتركيز</span></h3>' +
       '<p class="muted">جلسة تركيز واحدة بهدوء، مع تنبيه صوتي خفيف عند الانتهاء.</p>' +
       '<div class="chips tool-presets">' +
       [15, 25, 50].map(function (m) {
@@ -1292,7 +1587,7 @@
       '<div class="tool-out" id="focusOut" aria-live="polite"></div></section>' +
 
       /* 3 — خطة مراجعة */
-      '<section class="tool-card tool-wide" id="reviewPlanTool"><h3>۞ مولّد خطة المراجعة الأسبوعية</h3>' +
+      '<section class="tool-card tool-wide" id="reviewPlanTool"><h3 class="has-ic">' + ic('plan', 'ic-head') + '<span>مولّد خطة المراجعة الأسبوعية</span></h3>' +
       '<p class="muted">اكتب موضوعاتك (كل موضوع في سطر) وعدد الأيام ودقائق كل يوم، وتُبنى لك خطة بيوم مراجعة شاملة كل أسبوع.</p>' +
       '<div class="field"><label for="planTopics">الموضوعات</label>' +
       '<textarea id="planTopics" rows="4">قواعد اللغة العربية\nقواعد اللغة الإنجليزية\nالحديث النبوي\nالتاريخ والحضارة الإسلامية</textarea></div>' +
@@ -1305,7 +1600,7 @@
       '<div class="tool-out" id="planOut" aria-live="polite"></div></section>' +
 
       /* 4 — زكاة */
-      '<section class="tool-card"><h3>۞ حاسبة زكاة المال</h3>' +
+      '<section class="tool-card"><h3 class="has-ic">' + ic('coins', 'ic-head') + '<span>حاسبة زكاة المال</span></h3>' +
       '<p class="muted">الزكاة ربع العشر (٢٫٥٪) إذا بلغ المال النصاب وحال عليه الحول. أدخل سعر جرام الذهب اليوم لحساب النصاب (٨٥ جراماً).</p>' +
       '<div class="field"><label for="zakatAmount">المال الخاضع للزكاة</label>' +
       '<input id="zakatAmount" type="number" min="0" inputmode="decimal" placeholder="مثال: 200000"></div>' +
@@ -1316,7 +1611,7 @@
       '<p class="muted">حساب تقريبي للاسترشاد، ولا يغني عن سؤال أهل العلم في الحالات الخاصة.</p></section>' +
 
       /* 5 — هجري / ميلادي */
-      '<section class="tool-card"><h3>۞ تحويل التاريخ الهجري والميلادي</h3>' +
+      '<section class="tool-card"><h3 class="has-ic">' + ic('dateConvert', 'ic-head') + '<span>تحويل التاريخ الهجري والميلادي</span></h3>' +
       '<p class="muted">تحويل حسابي تقريبي بالتقويم الهجري الحسابي، وقد يختلف عن رؤية الهلال أو تقويم أم القرى بيوم أو يومين.</p>' +
       '<div class="field"><label for="gregDate">من الميلادي إلى الهجري</label>' +
       '<input id="gregDate" type="date" value="' + todayISO + '"></div>' +
@@ -1331,7 +1626,7 @@
       '<div class="tool-out" id="hijriOut" aria-live="polite"></div></section>' +
 
       /* 6 — عدّاد تسبيح */
-      '<section class="tool-card"><h3>۞ عدّاد التسبيح</h3>' +
+      '<section class="tool-card"><h3 class="has-ic">' + ic('beads', 'ic-head') + '<span>عدّاد التسبيح</span></h3>' +
       '<p class="muted">اضغط الزر الكبير مع كل تسبيحة، ويُحفظ عدّك على جهازك.</p>' +
       '<div class="field"><label for="tasbihPhrase">الذكر</label><select id="tasbihPhrase">' +
       ['سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'أستغفر الله',
@@ -1347,7 +1642,7 @@
       '<div class="tool-out" id="tasbihOut" aria-live="polite"></div></section>' +
 
       /* 7 — مواقيت الصلاة */
-      '<section class="tool-card tool-wide"><h3>۞ مواقيت الصلاة الحسابية</h3>' +
+      '<section class="tool-card tool-wide"><h3 class="has-ic">' + ic('prayerSun', 'ic-head') + '<span>مواقيت الصلاة الحسابية</span></h3>' +
       '<p class="muted">حساب فلكي داخل متصفحك بلا أي خدمة خارجية، بزوايا الهيئة المصرية العامة للمساحة افتراضياً. ' +
       'المواقيت تقريبية في حدود دقائق، فراجع تقويم مدينتك المحلي للاعتماد، وعدّل فرق التوقيت عند التوقيت الصيفي.</p>' +
       '<div class="field"><label for="prayerCity">المدينة</label><select id="prayerCity">' +
@@ -1616,26 +1911,29 @@
         null, 'اسأل نور']
     ];
     var welcome = '<aside class="guide-welcome" aria-label="تنبيه ترحيبي لضيوف المنصة">' +
-      '<span class="guide-welcome-star" aria-hidden="true">۞</span>' +
+      '<span class="guide-welcome-star" aria-hidden="true">' + ic('noor', 'ic-star') + '</span>' +
       '<p>نتمنى لضيوف المنصة الفائدة والمتعة، ويسعدنا تلقي مقترحاتكم وتساؤلاتكم على الواتساب ' +
       '<span dir="ltr">01152673101</span>.</p>' +
       '<a class="btn guide-whatsapp" target="_blank" rel="noopener" ' +
       'href="https://wa.me/201152673101?text=' +
       encodeURIComponent('السلام عليكم، لدي مقترح/تساؤل عن منصة نور الإيمان والمعرفة: ') +
-      '">مقترحاتكم وتساؤلاتكم على واتساب <span dir="ltr">01152673101</span></a></aside>';
-    app.innerHTML = '<section class="guide panel"><h2>الدليل</h2>' +
+      '">' + ic('phone') + '<span>مقترحاتكم وتساؤلاتكم على واتساب <span dir="ltr">01152673101</span></span></a></aside>';
+    app.innerHTML = '<section class="guide panel"><h2 class="has-ic">' + ic('guide', 'ic-head-lg') + '<span>الدليل</span></h2>' +
       '<p class="muted center">عشر خطوات قصيرة، وفيديو تعريفي.</p>' + welcome +
       '<div class="guide-video-wrap">' +
       '<video class="guide-video" controls preload="metadata" poster="assets/og-image.png" ' +
       'src="assets/guide-video.mp4" aria-label="فيديو تعريفي بالمنصة">' +
       'متصفحك لا يدعم تشغيل الفيديو؛ اقرأ الخطوات أسفل.</video>' +
-      '<button type="button" class="guide-play" id="guidePlayBtn" aria-label="تشغيل الفيديو التعريفي">▶ تشغيل الفيديو</button>' +
+      '<button type="button" class="guide-play has-ic" id="guidePlayBtn" aria-label="تشغيل الفيديو التعريفي">' + ic('play') + '<span>تشغيل الفيديو</span></button>' +
       '</div>' +
-      '<ol class="guide-steps">' + steps.map(function (st) {
-        return '<li class="guide-step"><h3>' + esc(st[0]) + '</h3><p>' + esc(st[1]) + '</p>' +
+      '<ol class="guide-steps">' + steps.map(function (st, i) {
+        var stepIcons = ['play', 'trophy', 'review', 'refresh', 'library',
+          'mushaf', 'radio', 'tools', 'cert', 'noor'];
+        return '<li class="guide-step"><h3 class="has-ic">' + ic(stepIcons[i] || 'guide', 'ic-head') +
+          '<span>' + esc(st[0]) + '</span></h3><p>' + esc(st[1]) + '</p>' +
           (st[2]
-            ? '<a class="btn" href="' + esc(st[2]) + '">' + esc(st[3]) + '</a>'
-            : '<button type="button" class="btn primary" data-noor-open>' + esc(st[3]) + '</button>') +
+            ? '<a class="btn has-ic" href="' + esc(st[2]) + '">' + ic(stepIcons[i] || 'arrowNext') + '<span>' + esc(st[3]) + '</span></a>'
+            : '<button type="button" class="btn primary has-ic" data-noor-open>' + ic('noor') + '<span>' + esc(st[3]) + '</span></button>') +
           '</li>';
       }).join('') + '</ol>' + welcome + '</section>';
     wireNoorButtons(app);
@@ -1700,6 +1998,7 @@
     else if (parts[0] === 'cert') viewCert(parts[1]);
     else if (parts[0] === 'verify') viewVerify();
     else viewHome();
+    queueDecorate(); /* أيقونات عناوين الوحدات الأخرى بعد كل عرض */
   }
 
   Store.loadCatalog().then(function (data) {

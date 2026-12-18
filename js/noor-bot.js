@@ -79,7 +79,7 @@
     if (DATA) return Promise.resolve(DATA);
     if (dataPromise) return dataPromise;
     try {
-      var cached = sessionStorage.getItem('noor-bot:data:v1');
+      var cached = sessionStorage.getItem('noor-bot:data:v2');
       if (cached) { DATA = JSON.parse(cached); return Promise.resolve(DATA); }
     } catch (e) { /* التخزين اختياري */ }
     dataPromise = Promise.all([
@@ -93,7 +93,7 @@
           comps.reduce(function (a, c) { return a + (c.questions || 0); }, 0),
         books: res[1].books || []
       };
-      try { sessionStorage.setItem('noor-bot:data:v1', JSON.stringify(DATA)); } catch (e) { /* حجم/خصوصية */ }
+      try { sessionStorage.setItem('noor-bot:data:v2', JSON.stringify(DATA)); } catch (e) { /* حجم/خصوصية */ }
       return DATA;
     }).catch(function () { dataPromise = null; return null; });
     return dataPromise;
@@ -124,6 +124,8 @@
       var r = scoreText(qTokens, [
         { norm: norm(c.name), weight: 4 },
         { norm: norm(c.category), weight: 2 },
+        { norm: norm(c.keywords || ''), weight: 3 },
+        { norm: norm((c.levels || []).map(function (l) { return l.title; }).join(' ')), weight: 2 },
         { norm: norm(String(c.slug || '').replace(/_/g, ' ')), weight: 2 }
       ]);
       return { comp: c, score: r.score - norm(c.name).length / 200, matched: r.matched };
@@ -164,9 +166,18 @@
   function waAct(label) { return { label: label || 'واتساب مركز المبتكرون', href: WA, external: true }; }
 
   function compAnswer(c) {
+    var extra = '';
+    if (c.isNew) {
+      extra = ' وهي من أحدث مسابقات المنصة' +
+        ((c.levels && c.levels.length)
+          ? '، ومستوياتها: ' + c.levels.map(function (l) {
+              return l.title.replace(/^المستوى [^·]+·\s*/, '');
+            }).join('، ') + '.'
+          : '.');
+    }
     return ans('«' + c.name + '» — تصنيفها: ' + (c.category || '—') + '، وفيها ' +
       quesWord(c.questions) + ' موزعة على ' + lvlWord(c.levelsCount) +
-      ' متدرجة تُفتح تباعاً باجتياز السابق. تبدأ كضيف من أول مستوى، ' +
+      ' متدرجة تُفتح تباعاً باجتياز السابق.' + extra + ' تبدأ كضيف من أول مستوى، ' +
       'وبملف محلي تحفظ تقدمك وشهادتك على جهازك.',
       [act('افتح ' + c.name, '#/comp/' + c.slug), act('كل المسابقات', '#/')]);
   }
@@ -517,6 +528,7 @@
 
   var SUGGESTED = [
     'كم عدد المسابقات والأسئلة؟',
+    'أخبرني عن مسابقة الكمبيوتر والإنترنت',
     'أخبرني عن مسابقة الحديث النبوي',
     'هل يوجد كتاب صحيح البخاري؟',
     'كيف أستخدم المصحف المعلم؟',

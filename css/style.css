@@ -2662,3 +2662,213 @@ nav.main button[data-noor-open]:hover { background: #fff8e1; }
 @media (max-width: 640px) {
   .lt-inh-table { min-width: 480px; font-size: .95rem; }
 }
+
+/* ============================================================
+   ترتيب الأزرار والأيقونات واللوجو والشهادة (2026-12-19)
+   أزرار متناسقة الارتفاع والعرض وموسطة النص، لمس ≥44px،
+   أيقونات SVG خطية موحدة الحجم تتبع لون النص (تباين AA).
+   ============================================================ */
+.ic {
+  width: 1.2em; height: 1.2em; flex: none; display: inline-block;
+  vertical-align: -0.22em; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.ic-nav { width: 21px; height: 21px; }
+.ic-chip { width: 19px; height: 19px; }
+.ic-head { width: 26px; height: 26px; }
+.ic-head-lg { width: 34px; height: 34px; color: #0b4335; }
+.ic-comp { width: 40px; height: 40px; }
+.ic-cat { width: 30px; height: 30px; }
+.ic-section { width: 36px; height: 36px; }
+.ic-star { width: 34px; height: 34px; }
+.ic-lock { width: 26px; height: 26px; }
+.ic-eye { width: 18px; height: 18px; vertical-align: -0.3em; }
+.has-ic { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+h2.has-ic, h3.has-ic { display: flex; text-align: center; }
+.tool-card > h3.has-ic { display: flex; }
+
+/* كل زر: ارتفاع موحد ونص متوسط ومساحة لمس كافية */
+.btn { min-height: 50px; gap: 8px; padding-inline: 26px; }
+.btn.small { min-height: 44px; padding-inline: 22px; }
+.chip { min-height: 46px; gap: 7px; }
+button, a.btn, .chip, nav.main a, nav.main button { -webkit-tap-highlight-color: rgba(138, 90, 23, .25); }
+
+/* التنقل السباعي: بنود متساوية العرض والارتفاع في صف واحد حاسوباً */
+nav.main { align-items: stretch; }
+nav.main a, nav.main button {
+  flex: 1 1 0; min-width: 0; min-height: 56px; gap: 8px;
+  padding: 7px 8px; text-align: center;
+}
+nav.main a span, nav.main button span { min-width: 0; overflow-wrap: break-word; }
+
+/* الرئيسية: البحث والتدريب أول عرض، بعرضين متناسقين */
+.home-toolbar { align-items: stretch; }
+.home-toolbar input[type="search"] { flex: 2 1 280px; min-height: 54px; }
+.home-train-btn { flex: 1 1 200px; min-height: 54px; font-size: 18px; }
+.home-chips .chip { flex: 0 1 auto; }
+
+/* بطاقات الأقسام السبعة: صف متناسق حاسوباً، وأيقونة في نجمة ثمانية */
+.section-grid { grid-auto-rows: 1fr; }
+.section-card { height: 100%; min-height: 142px; }
+.section-icon {
+  width: 62px; height: 62px; display: grid; place-items: center; flex: none;
+  color: #0b4335; background: #f3e5c3; clip-path: var(--star-clip);
+  filter: drop-shadow(0 3px 5px rgba(11, 67, 53, .3));
+}
+@media (min-width: 1024px) {
+  .section-grid { grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  .section-card { padding: 14px 6px; }
+  .section-card h3 { font-size: 19px; }
+  .section-card p { font-size: 15px; line-height: 1.65; }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+  .section-grid { grid-template-columns: repeat(4, 1fr); }
+  .section-card:last-child { grid-column: span 2; }
+}
+
+/* بطاقة المسابقة وعنوان التصنيف: أيقونة بيضاء/زمردية واضحة */
+.card .icon { color: #fff; }
+.cat-star { color: var(--cat-color, #083d28); }
+.comp-head { color: #0b4335; }
+.level .num .ic { color: #fff8e1; }
+
+/* صفوف الأزرار: تتقاسم العرض بالتساوي وتتوسط، بلا تداخل */
+.row { justify-content: center; align-items: stretch; }
+.row > .btn { flex: 1 1 170px; max-width: 330px; }
+.row.tool-inline, .row.lessons-review-row { justify-content: flex-start; align-items: center; }
+.result-actions > .btn, .cert-actions > .btn { flex: 1 1 200px; }
+.guide-step .btn { min-width: min(240px, 100%); min-height: 50px; }
+.path-fields { align-items: end; }
+.path-picks .btn { min-height: 44px; }
+
+/* الأدوات: بطاقات ممتدة وزر المدخل أسفل البطاقة دائماً */
+.tools-grid { align-items: stretch; }
+.tool-card { display: flex; flex-direction: column; }
+.tool-card > .btn { margin-top: auto; width: 100%; min-height: 52px; }
+.tool-entry { text-align: center; }
+.tool-entry p { flex: 1; }
+.tools-group-title { grid-column: 1 / -1; text-align: center; color: #0b4335; margin: 6px 0 0; }
+[data-lt-acc-btn] { gap: 8px; }
+.acc-arrow { display: inline-grid; place-items: center; transition: transform .18s ease; }
+.acc-arrow .ic { width: 20px; height: 20px; }
+.acc-arrow.open { transform: rotate(180deg); }
+
+/* المكتبة والمصحف والإذاعة: أزرار متساوية موسطة */
+.lib-cat-count { min-height: 48px; gap: 7px; justify-content: center; text-align: center; }
+.lib-card-actions { align-items: stretch; }
+.lib-card-actions .btn, .lib-card-actions button { flex: 1 1 130px; min-height: 48px; }
+.lib-sources .btn, .lib-source { flex: 1 1 200px; max-width: 330px; min-height: 52px; }
+.lib-featured-item { justify-content: center; }
+.qa-play-row, .qa-crosslinks, .qa-ext { justify-content: center; align-items: stretch; }
+.qa-play-row .btn, .qa-crosslinks .btn, .qa-ext .btn { min-height: 54px; }
+.qa-entry-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; }
+
+/* التذييل: لوجو وشعار وروابط على هيئة أزرار متناسقة */
+.footer-brand {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 0 auto 14px; text-align: right;
+}
+.footer-brand img { width: 56px; height: 56px; flex: none; }
+.footer-brand strong { display: block; line-height: 1.5; }
+.footer-brand span { display: block; color: #f3e5c3; font-size: 15.5px; line-height: 1.6; }
+.footer-links { gap: 10px; }
+.footer-links a {
+  min-height: 46px; padding: 6px 16px; gap: 7px; justify-content: center;
+  border: 1.5px solid rgba(212, 175, 55, .75); border-radius: 999px 999px 12px 12px;
+  background: rgba(255, 255, 255, .1); text-decoration: none;
+}
+.footer-links a:hover { background: rgba(212, 175, 55, .32); }
+.visitor-topbar .ic-eye, .visitor-counter .ic-eye { color: #e3b95c; }
+
+/* بطل الرئيسية ونتيجة الجولة: اللوجو بدل الرمز النصي */
+.hero h2::before {
+  content: ''; width: 58px; height: 58px; margin: 0 auto 4px;
+  background: url('../assets/logo-inverse.svg') center / contain no-repeat;
+}
+.result-score::before {
+  content: ''; width: 46px; height: 46px; margin: 0 auto 2px;
+  background: url('../assets/logo.svg') center / contain no-repeat;
+}
+.guide-welcome-star { color: #8a5a17; }
+.guide-play { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+
+/* الشهادة: لوجو بارز واسم المنصة وشعارها ووسم محلي وبيانات المركز */
+.certificate h2::before { content: none; }
+.cert-brand {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 6px; text-align: center;
+}
+.cert-logo { width: 92px; height: 92px; flex: none; }
+.cert-brand-text { min-width: 0; }
+.cert-platform {
+  margin: 0; font-size: clamp(26px, 5.5vw, 36px); font-weight: 700;
+  color: #0b4335; line-height: 1.45;
+}
+.cert-slogan { margin: 0; font-size: clamp(17px, 3.4vw, 21px); font-weight: 700; color: #8a5a17; }
+.cert-badge {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  padding: 5px 18px; font-weight: 700; color: #fff8e1; background: #0b4335;
+  border: 2px solid #c9a227; border-radius: 999px 999px 12px 12px;
+}
+.certificate .cert-seal {
+  width: 84px; height: 84px; margin: 14px auto 4px; display: grid; place-items: center;
+  background: #f3e5c3; clip-path: var(--star-clip);
+}
+.certificate .cert-seal img { width: 62px; height: 62px; }
+.cert-center { position: relative; z-index: 1; line-height: 1.9; }
+.cert-note { position: relative; z-index: 1; }
+.cert-actions { margin-top: 18px; }
+
+/* هاتف: تنقل ٤+٣ بأيقونة فوق النص وارتفاع موحد، بحث ثم تدريب */
+@media (max-width: 640px) {
+  nav.main a, nav.main button {
+    flex: 1 1 22%; flex-direction: column; gap: 2px;
+    min-height: 62px; padding: 6px 3px; font-size: 14.5px; line-height: 1.4;
+  }
+  .ic-nav { width: 20px; height: 20px; }
+  .home-toolbar input[type="search"] { flex: 1 1 100%; }
+  .home-train-btn { flex: 1 1 100%; }
+  .section-card { min-height: 132px; }
+  .section-icon { width: 54px; height: 54px; }
+  .ic-section { width: 31px; height: 31px; }
+  .row > .btn { flex: 1 1 150px; max-width: none; }
+  .cert-brand { flex-direction: column; gap: 8px; }
+  .cert-logo { width: 80px; height: 80px; }
+  .footer-brand { flex-direction: column; text-align: center; gap: 6px; }
+  .footer-links a { flex: 1 1 42%; }
+}
+@media (max-width: 380px) {
+  nav.main a, nav.main button { font-size: 13.5px; }
+  .ic-comp { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc-arrow { transition: none; }
+}
+
+/* الطباعة: شهادة واحدة نظيفة ملونة، وتظل مقروءة أبيض وأسود
+   لأن اللوجو والإطارات بخطوط داكنة عالية التباين لا تعتمد على اللون */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  header.site, footer.site, nav.main, .no-print, .orn-strip,
+  .visitor-topbar, .news-ticker, .font-toolbar, .platform-ticker { display: none !important; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .certificate {
+    margin: 0; width: 100%; box-shadow: none; break-inside: avoid;
+    border: 3.5px solid #0b4335; outline: 2px solid #8a5a17; outline-offset: -12px;
+    background: #fffdf4; padding: 30px 44px 26px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .certificate::before, .certificate::after { opacity: .55; }
+  .cert-logo { width: 84px; height: 84px; }
+  .cert-badge { border-color: #0b4335; }
+  .cert-platform, .certificate h2, .certificate .name { color: #0b4335; }
+  .cert-slogan { color: #6d4510; }
+}
+@media print and (monochrome) {
+  .certificate { border-color: #000; outline-color: #444; background: #fff; }
+  .cert-platform, .certificate h2, .certificate .name, .cert-slogan { color: #000; }
+  .cert-badge { background: #fff; color: #000; border-color: #000; }
+  .certificate .cert-seal { background: #eee; }
+}
