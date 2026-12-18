@@ -18,7 +18,8 @@
     'https://radio.xecod.com/station/quran-cairo'
   ];
 
-  /* ---------- القراء: 27 قارئاً في 30 تلاوة مرتلة ومجودة (كما في المصدر) ---------- */
+  /* ---------- القراء: 50 خياراً في كومبوبوكس واحد (بالأشهر أولاً) ----------
+     44 تلاوة آية بآية من EveryAyah و6 قراء من MP3Quran بتوقيتات آياتهم الرسمية. */
   var RECITERS = [
     ['عبد الباسط عبد الصمد — مرتل', 'Abdul_Basit_Murattal_192kbps'],
     ['عبد الباسط عبد الصمد — مجود', 'Abdul_Basit_Mujawwad_128kbps'],
@@ -49,8 +50,39 @@
     ['محمود علي البنا', 'Mahmoud_Ali_Al_Banna_32kbps'],
     ['أحمد نعينع', 'Ahmed_Neana_128kbps'],
     ['أكرم العلاقمي', 'Akram_AlAlaqimy_128kbps'],
-    ['سهل ياسين', 'Sahl_Yassin_128kbps']
+    ['سهل ياسين', 'Sahl_Yassin_128kbps'],
+    ['سعد الغامدي', 'Ghamadi_40kbps'],
+    ['محمد الطبلاوي', 'Mohammad_al_Tablaway_128kbps'],
+    ['محمود خليل الحصري — معلم', 'Husary_Muallim_128kbps'],
+    ['عبد الله عواد الجهني', 'Abdullaah_3awwaad_Al-Juhaynee_128kbps'],
+    ['عبد المحسن القاسم', 'Muhsin_Al_Qasim_192kbps'],
+    ['خالد عبد الله القحطاني', 'Khaalid_Abdullaah_al-Qahtaanee_192kbps'],
+    ['صلاح بو خاطر', 'Salaah_AbdulRahman_Bukhatir_128kbps'],
+    ['علي جابر', 'Ali_Jaber_64kbps'],
+    ['علي حجاج السويسي', 'Ali_Hajjaj_AlSuesy_128kbps'],
+    ['محمد عبد الكريم', 'Muhammad_AbdulKareem_128kbps'],
+    ['خليفة الطنيجي', 'khalefa_al_tunaiji_64kbps'],
+    ['ياسر سلامة', 'Yaser_Salamah_128kbps'],
+    ['عزيز عليلي', 'aziz_alili_128kbps'],
+    ['كريم منصوري', 'Karim_Mansoori_40kbps'],
+    ['خالد الجليل', 'mp3quran-khalid-jalil'],
+    ['إدريس أبكر', 'mp3quran-idrees-abkar'],
+    ['محمد اللحيدان', 'mp3quran-muhammad-luhaidan'],
+    ['منصور السالمي', 'mp3quran-mansour-salimi'],
+    ['أحمد النفيس', 'mp3quran-ahmad-nufais'],
+    ['نبيل الرفاعي', 'mp3quran-nabil-rifai']
   ];
+  /* قراء MP3Quran: ملف سورة كامل وتوقيت كل آية من واجهة ayat_timing الرسمية،
+     فيُشغَّل مقطع الآية وحده ويُبرز معها، وعند الفشل يُجرَّب مصدر آية بآية البديل. */
+  var SEGMENT_RECITERS = {
+    'mp3quran-khalid-jalil': { read: 20, server: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/' },
+    'mp3quran-idrees-abkar': { read: 12, server: 'https://cdn.mp3quran.net/audio/idrees-abkar/r1/' },
+    'mp3quran-muhammad-luhaidan': { read: 107, server: 'https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/' },
+    'mp3quran-mansour-salimi': { read: 245, server: 'https://cdn.mp3quran.net/audio/mansour-salimi/r1/' },
+    'mp3quran-ahmad-nufais': { read: 259, server: 'https://cdn.mp3quran.net/audio/ahmad-nufais/r1/' },
+    'mp3quran-nabil-rifai': { read: 87, server: 'https://cdn.mp3quran.net/audio/nabil-rifai/r1/' }
+  };
+  var timingCache = {};
   /* مصدر الصوت البديل لكل آية من Islamic Network CDN (كما في المصدر):
      التلاوات غير المدرجة يُشغَّل بديلها بصوت مشاري راشد العفاسي عند فشل الأول فقط. */
   var EDITIONS = {
@@ -553,7 +585,9 @@
   function pad(n) { return String(n).padStart(3, '0'); }
   function audioSources(a) {
     var folder = $('mReciter').value;
-    var sources = ['https://everyayah.com/data/' + folder + '/' + pad(a.surah) + pad(a.n) + '.mp3'];
+    var seg = SEGMENT_RECITERS[folder];
+    var sources = [seg ? seg.server + pad(a.surah) + '.mp3'
+      : 'https://everyayah.com/data/' + folder + '/' + pad(a.surah) + pad(a.n) + '.mp3'];
     if (a.g) {
       var edition = EDITIONS[folder] || '128/ar.alafasy';
       sources.push('https://cdn.islamic.network/quran/audio/' + edition + '/' + a.g + '.mp3');
@@ -570,17 +604,61 @@
   }
   function trySource() {
     var a = state.ayahs[play.idx], audio = $('mAudio'), sources = audioSources(a);
-    audio.src = sources[Math.min(play.sourceIdx, sources.length - 1)];
-    audio.playbackRate = parseFloat($('mSpeed').value) || 1;
+    var seg = play.sourceIdx === 0 ? SEGMENT_RECITERS[$('mReciter').value] : null;
+    play.segmentEnd = null;
     var attempt = ++play.attempt;
-    var pr = audio.play();
-    if (pr && pr.catch) pr.catch(function (err) {
-      if (err && err.name === 'AbortError') return;
-      audioFailed(attempt);
-    });
+    function begin(startAt, endAt) {
+      if (attempt !== play.attempt || !play.playing || play.paused) return;
+      var src = sources[Math.min(play.sourceIdx, sources.length - 1)];
+      if (audio.getAttribute('src') !== src) audio.src = src;
+      audio.playbackRate = parseFloat($('mSpeed').value) || 1;
+      play.segmentEnd = endAt || null;
+      function seekAndPlay() {
+        if (attempt !== play.attempt) return;
+        if (startAt != null) { try { audio.currentTime = startAt; } catch (e) { /* ignore */ } }
+        var pr = audio.play();
+        if (pr && pr.catch) pr.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          audioFailed(attempt);
+        });
+      }
+      if (startAt != null) {
+        audio.addEventListener('loadedmetadata', function () {
+          if (attempt === play.attempt && Math.abs(audio.currentTime - startAt) > 0.5) {
+            try { audio.currentTime = startAt; } catch (e) { /* ignore */ }
+          }
+        }, { once: true });
+      }
+      seekAndPlay();
+    }
+    if (!seg) { begin(null, null); return; }
+    /* قارئ MP3Quran: جلب توقيت آيات السورة (محفوظ مؤقتاً) وتشغيل مقطع الآية وحده */
+    var cacheKey = seg.read + ':' + a.surah;
+    if (!timingCache[cacheKey]) {
+      timingCache[cacheKey] = fetch('https://mp3quran.net/api/v3/ayat_timing?surah=' +
+        a.surah + '&read=' + seg.read).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      });
+    }
+    timingCache[cacheKey].then(function (list) {
+      var t = (list || []).filter(function (x) { return Number(x.ayah) === a.n; })[0];
+      if (!t) { delete timingCache[cacheKey]; audioFailed(attempt); return; }
+      begin(t.start_time / 1000, t.end_time / 1000);
+    }).catch(function () { delete timingCache[cacheKey]; audioFailed(attempt); });
+  }
+  function ayahFinished() {
+    if (!play.playing || play.paused || !state) return;
+    play.segmentEnd = null;
+    var gap = (parseFloat($('mGap').value) || 0) * 1000;
+    play.idx++;
+    if (gap > 0 && play.idx < state.ayahs.length) {
+      $('mPlayStatus').textContent = 'فاصل ' + num($('mGap').value) + ' ثوانٍ — ردّد الآية من حفظك...';
+      play.timer = setTimeout(playCurrent, gap);
+    } else playCurrent();
   }
   function stopPlay(msg, showRetry) {
-    play.playing = false; play.paused = false; play.attempt++;
+    play.playing = false; play.paused = false; play.attempt++; play.segmentEnd = null;
     if (play.timer) { clearTimeout(play.timer); play.timer = null; }
     var retry = $('mRetry'); if (retry) retry.hidden = !showRetry;
     var audio = $('mAudio');
@@ -813,13 +891,12 @@
     stopAll();
     tafsirOpen = false; tafsirToken++;
     app.innerHTML =
-      '<section class="qa-hero"><div class="qa-hero-star" aria-hidden="true">۞</div>' +
+      '<div class="qa-plain">' +
+      '<section class="qa-plain-head">' +
       '<h2>المصحف المعلم</h2>' +
-      '<p>اختر بالترتيب: الشيخ، ثم السورة من السور الـ114، ثم الآيات من وإلى داخل عدد آيات السورة المختارة، ' +
-      'ثم عدد مرات التكرار، وستُظلَّل الآية الجارية أثناء التلاوة. القراء المتاحون فعلياً: ٢٧ قارئاً في ٣٠ تلاوة ' +
-      'مرتلة ومجودة تحققنا من روابط صوتها آيةً بآية، ولكل آية مصدران: إن فشل الأول شُغّل الثاني تلقائياً دون أن تفعل شيئاً، ' +
-      'وقد يختلف صوت المصدر البديل عن قارئك المختار في تلاوات قليلة لا بديل لقارئها. اختيارك وآخر آية وصلت إليها يُحفظان على جهازك، ' +
-      'ولك زر متابعة من حيث توقفت، وعلامات مرجعية للآيات، وإظهار التفسير الميسر للآية الجارية من مصدره.</p></section>' +
+      '<p>اختر الشيخ من خمسين قارئاً، ثم السورة من السور الـ114، ثم الآيات من وإلى، ' +
+      'ثم عدد مرات التكرار، واضغط تشغيل. تُظلَّل الآية الجارية، ولكل آية مصدران للصوت ' +
+      'يُجرَّب الثاني تلقائياً عند فشل الأول، ويُحفظ اختيارك وآخر آية على جهازك.</p></section>' +
 
       '<section class="qa-panel" aria-label="اختيار تلاوة المصحف المعلم">' +
       '<div class="qa-sel-head"><h3>اختر تلاوتك في أربع خطوات</h3>' +
@@ -828,16 +905,12 @@
 
       '<div class="qa-step"><div class="qa-step-head"><span class="qa-step-num">١</span>' +
       '<span class="qa-step-title">اختيار الشيخ</span></div>' +
-      '<div class="field"><label for="mReciterSearch">ابحث بالاسم</label>' +
-      '<input type="search" id="mReciterSearch" placeholder="الحصري…" autocomplete="off"></div>' +
-      '<div class="field"><label for="mReciter">الشيخ / القارئ</label><select id="mReciter"></select></div>' +
-      '<p class="qa-hint" id="mReciterCount">٢٧ قارئاً في ٣٠ تلاوة مرتلة ومجودة</p></div>' +
+      '<div class="field"><label for="mReciter">الشيخ / القارئ (50)</label><select id="mReciter"></select></div>' +
+      '<p class="qa-hint" id="mReciterCount">خمسون قارئاً في قائمة واحدة</p></div>' +
 
       '<div class="qa-step"><div class="qa-step-head"><span class="qa-step-num">٢</span>' +
       '<span class="qa-step-title">اختيار السورة</span></div>' +
-      '<div id="mSurahWrap"><div class="field"><label for="mSurahSearch">ابحث بالاسم أو الرقم</label>' +
-      '<input type="search" id="mSurahSearch" placeholder="الكهف أو 18" autocomplete="off"></div>' +
-      '<div class="field"><label for="mSurah">السورة (114)</label><select id="mSurah"></select></div>' +
+      '<div id="mSurahWrap"><div class="field"><label for="mSurah">السورة (114)</label><select id="mSurah"></select></div>' +
       '<p class="qa-hint">السور الـ114 مرقمة من 1 الفاتحة إلى 114 الناس، وبجانب كل سورة عدد آياتها</p></div>' +
       '<div id="mJuzWrap" hidden><div class="field"><label for="mJuz">الجزء</label><select id="mJuz"></select></div></div>' +
       '<div class="field"><label for="mMode">طريقة الاختيار</label>' +
@@ -847,9 +920,9 @@
       '<div class="qa-step"><div class="qa-step-head"><span class="qa-step-num">٣</span>' +
       '<span class="qa-step-title">اختيار الآيات</span></div>' +
       '<div class="qa-range">' +
-      '<div class="field" id="mFromWrap"><label for="mFrom">من آية</label><select id="mFrom"></select></div>' +
+      '<div class="field" id="mFromWrap"><label for="mFrom">من الآية</label><select id="mFrom"></select></div>' +
       '<span class="qa-range-sep" aria-hidden="true">←</span>' +
-      '<div class="field" id="mToWrap"><label for="mTo">إلى آية</label><select id="mTo"></select></div></div>' +
+      '<div class="field" id="mToWrap"><label for="mTo">إلى الآية</label><select id="mTo"></select></div></div>' +
       '<p class="qa-hint" id="mBoundsHint" aria-live="polite"></p>' +
       '<span class="qa-count-chip" id="mSelectedCount" aria-live="polite"></span>' +
       '<p class="qa-hint" id="mRangeNote" aria-live="polite"></p>' +
@@ -930,7 +1003,8 @@
       '<p class="muted qa-note">مصدر النص: آيات القرآن بالرسم العثماني كما هي دون أي تغيير من ' +
       '<a href="https://api.alquran.cloud" target="_blank" rel="noopener" dir="ltr">api.alquran.cloud</a> ' +
       '(المصحف الرقمي Islamic Network)، وصوت القراء آيةً بآية من EveryAyah، وإن تعذر مصدره جرّبت المنصة ' +
-      'مصدر Islamic Network البديل تلقائياً.</p>' + crossLinksHTML('mushaf');
+      'مصدر Islamic Network البديل تلقائياً، وقراء MP3Quran بتوقيتات آياتهم الرسمية.</p></div>' +
+      crossLinksHTML('mushaf');
 
     /* تعبئة القوائم */
     $('mSurah').innerHTML = SURAHS.map(function (s) {
@@ -940,18 +1014,10 @@
     $('mJuz').innerHTML = Array.from({ length: 30 }, function (_, i) {
       return '<option value="' + (i + 1) + '">الجزء ' + num(i + 1) + '</option>';
     }).join('');
-    function fillReciters(filter) {
-      var cur = $('mReciter').value;
-      var list = RECITERS.filter(function (r) { return !filter || r[0].indexOf(filter) !== -1; });
-      $('mReciter').innerHTML = list.map(function (r) {
-        return '<option value="' + esc(r[1]) + '">' + esc(r[0]) + '</option>';
-      }).join('');
-      if (cur && list.some(function (r) { return r[1] === cur; })) $('mReciter').value = cur;
-      $('mReciterCount').textContent = filter
-        ? 'نتائج البحث: ' + num(list.length) + ' تلاوة من ٣٠'
-        : '٢٧ قارئاً في ٣٠ تلاوة مرتلة ومجودة';
-    }
-    fillReciters('');
+    $('mReciter').innerHTML = RECITERS.map(function (r) {
+      return '<option value="' + esc(r[1]) + '">' + esc(r[0]) + '</option>';
+    }).join('');
+    $('mReciterCount').textContent = 'خمسون قارئاً في قائمة واحدة — اختر الشيخ';
     track($('mAudio'));
     wireAllVolumes(app);
 
@@ -989,16 +1055,7 @@
     teacherSync('restore');
 
     /* أحداث الاختيار */
-    $('mReciterSearch').addEventListener('input', function () { fillReciters(this.value.trim()); teacherSync('reciter'); });
     $('mReciter').addEventListener('change', function () { teacherSync('reciter'); });
-    $('mSurahSearch').addEventListener('input', function () {
-      var q = this.value.trim();
-      if (!q) return;
-      var found = SURAHS.filter(function (s) {
-        return String(s[0]) === q || plainName(s[1]).indexOf(q) !== -1;
-      })[0];
-      if (found) { $('mSurah').value = String(found[0]); teacherSync('surah'); }
-    });
     $('mSurah').addEventListener('change', function () { teacherSync('surah'); });
     $('mFrom').addEventListener('change', function () { teacherSync('from'); });
     $('mTo').addEventListener('change', function () { teacherSync('to'); });
@@ -1091,14 +1148,13 @@
     };
     $('mShare').onclick = function () { shareSection('mushaf', $('mShareStatus')); };
     var audio = $('mAudio');
-    audio.addEventListener('ended', function () {
-      if (!play.playing || play.paused || !state) return;
-      var gap = (parseFloat($('mGap').value) || 0) * 1000;
-      play.idx++;
-      if (gap > 0 && play.idx < state.ayahs.length) {
-        $('mPlayStatus').textContent = 'فاصل ' + num($('mGap').value) + ' ثوانٍ — ردّد الآية من حفظك...';
-        play.timer = setTimeout(playCurrent, gap);
-      } else playCurrent();
+    audio.addEventListener('ended', ayahFinished);
+    audio.addEventListener('timeupdate', function () {
+      if (play.segmentEnd && play.playing && !play.paused &&
+          audio.currentTime >= play.segmentEnd - 0.05) {
+        audio.pause();
+        ayahFinished();
+      }
     });
     audio.addEventListener('playing', function () { if (play.playing) $('mRetry').hidden = true; });
     audio.addEventListener('error', function () { audioFailed(play.attempt); });

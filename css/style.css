@@ -1495,3 +1495,58 @@ nav.main a.qa-nav-link:hover { background: linear-gradient(180deg, #fff8e1, #e8c
 .lt-topic-select { display: block; width: 100%; max-width: 520px; margin: 8px auto 0; min-height: 48px; padding: 8px 12px; font: inherit; text-align: center; border: 2px solid var(--gold-bright, #c9a227); border-radius: 12px; background: #fff; color: inherit; }
 .lt-topic-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 0; }
 .lt-topic-btns .btn { min-height: 48px; }
+
+/* ===== المصحف المعلم: مساحة عمل سادة خالية من الزخارف (طلب صلاح) ===== */
+.qa-plain { background: #f7f7f2; border: 1px solid #d8d8ce; border-radius: 12px; padding: 18px 16px 8px; margin-top: 8px; }
+.qa-plain-head { text-align: center; margin-bottom: 14px; }
+.qa-plain-head h2 { margin: 0 0 6px; color: #173f2c; font-size: clamp(26px, 5vw, 36px); text-align: center; }
+.qa-plain-head p { max-width: 780px; margin: 0 auto; color: #333; line-height: 1.9; text-align: justify; text-align-last: center; }
+.qa-plain .qa-panel, .qa-plain .qa-tasmee {
+  background: #fff; border: 1px solid #d8d8ce; outline: none;
+  border-radius: 12px; box-shadow: none; padding: 18px 16px 16px; margin-top: 14px;
+}
+.qa-plain .qa-panel::before { content: none; }
+.qa-plain .qa-panel h3, .qa-plain .qa-sel-head h3 { color: #173f2c; }
+.qa-plain .qa-sel-head p { color: #8a6d1a; }
+.qa-plain .qa-step {
+  background: #fbfbf7; border: 1px solid #d8d8ce; border-radius: 10px; box-shadow: none; padding: 14px 14px 10px;
+}
+.qa-plain .qa-step-num {
+  clip-path: none; border-radius: 50%; width: 40px; height: 40px;
+  background: #17603f; border: none; color: #fff;
+}
+.qa-plain .qa-step-title { color: #173f2c; }
+.qa-plain .field label {
+  display: block; text-align: center; color: #8a6d1a; font-weight: bold; margin-bottom: 6px;
+}
+.qa-plain .field select, .qa-plain .field input {
+  width: 100%; min-height: 52px; text-align: center; font-size: 18px;
+  background: #fff; border: 1.5px solid #b9b9aa; border-radius: 8px; color: #222;
+}
+.qa-plain .qa-count-chip {
+  background: #eef4ee; border: 1px solid #b9c9b9; border-radius: 999px; color: #173f2c;
+}
+.qa-plain .qa-summary {
+  background: #f1f4ef; border: 1px solid #cfd8cf; border-radius: 10px; color: #173f2c;
+}
+.qa-plain .qa-hint { text-align: center; text-align-last: center; color: #555; }
+.qa-plain .btn { border-radius: 10px; box-shadow: none; min-height: 52px; text-align: center; }
+.qa-plain .vol-box {
+  background: #fbfbf7; border: 1px solid #d8d8ce; border-radius: 10px; box-shadow: none;
+}
+.qa-plain .vol-box button, .qa-plain .vol-pct {
+  background: #fff; border: 1px solid #b9b9aa; border-radius: 8px; color: #173f2c;
+}
+.qa-plain .qa-quran-box {
+  background: #fff; border: 1px solid #d8d8ce; outline: none; border-radius: 10px; box-shadow: none;
+}
+.qa-plain .qa-ayah.playing { background: #e3efe0; box-shadow: 0 0 0 1.5px #17603f; }
+.qa-plain .qa-ayahs-title { color: #173f2c; }
+.qa-plain #mTafsirBox { background: #fbfbf7 !important; border: 1px solid #d8d8ce !important; border-radius: 10px !important; }
+.qa-plain #mBookmarkList > div { background: #fbfbf7 !important; border: 1px solid #d8d8ce !important; border-radius: 10px !important; }
+@media (max-width: 640px) {
+  .qa-plain { padding-inline: 10px; }
+  .qa-plain .qa-panel { padding-inline: 12px; }
+  .qa-plain .qa-range { flex-wrap: wrap; }
+  .qa-plain .qa-range .field { flex: 1 1 130px; }
+}
