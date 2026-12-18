@@ -86,7 +86,7 @@
       'إلى جانب المعرفة العامة وتنمية الذكاء ومسابقات الأطفال، وجديدنا أسماء الله الحسنى شرحاً وتدريباً والأذكار والأدعية المأثورة ومعالم ومدن إسلامية. ' +
       'اجتز كل مستوى بنسبة ' + num(settings().passMark) + '٪ فأكثر ليُفتح المستوى التالي وتحصل على شهادة إنجاز. ' +
       'وفي المنصة أيضاً <a href="#/radio">إذاعة القرآن الكريم المصرية</a> ببثها المباشر من القاهرة، ' +
-      'و<a href="#/mushaf">المصحف المعلم</a> بسبعة وعشرين قارئاً وتكرار الآيات والتسميع، ' +
+      'و<a href="#/mushaf">المصحف المعلم</a> بخمسين خيار تلاوة وتكرار الآيات والتسميع، ' +
       'وفي <a href="#/learn">الشروح التعليمية</a> مقالات موجزة موثوقة، وفي <a href="#/tools">الأدوات المفيدة</a> أذكار الصباح والمساء واتجاه القبلة وحاسبة نجاح ومؤقّت مذاكرة وخطة مراجعة وزكاة وتحويل تاريخ وتسبيح ومواقيت صلاة وحاسبة عمر ومحوّل وحدات وآلة حاسبة علمية.</p>' +
       '<div class="stats-strip">' +
       '<div class="stat-chip"><b>' + num(visible.length) + '</b>مسابقة</div>' +
@@ -347,6 +347,95 @@
     });
   }
 
+
+  /* ---------------- أكورديون الشرح الموحد ----------------
+     نقر زر شرح يقفل أي شرح مفتوح آخر في المجموعة نفسها ويفتح
+     شرح الزر المضغوط وحده، ونقره ثانية يقفله. حالة نشطة واضحة
+     على الزر نفسه وسهم ونص إظهار/إخفاء وaria-expanded. */
+  var accSeq = 0;
+  function accItem(group, title, bodyHTML, open) {
+    accSeq++;
+    var pid = 'accPanel' + accSeq, bid = 'accBtn' + accSeq;
+    return '<div class="acc-item' + (open ? ' open' : '') + '" data-acc-group="' + esc(group) + '">' +
+      '<button type="button" class="acc-btn' + (open ? ' active' : '') + '" id="' + bid +
+      '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + pid + '">' +
+      '<span class="acc-title">' + esc(title) + '</span>' +
+      '<span class="acc-state">' + (open ? 'إخفاء الشرح' : 'إظهار الشرح') + '</span>' +
+      '<span class="acc-arrow" aria-hidden="true">' + (open ? '▲' : '▼') + '</span></button>' +
+      '<div class="acc-panel" id="' + pid + '" role="region" aria-labelledby="' + bid + '"' +
+      (open ? '' : ' hidden') + '>' + bodyHTML + '</div></div>';
+  }
+  function wireAccordion(root) {
+    if (!root || root.getAttribute('data-acc-wired')) return;
+    root.setAttribute('data-acc-wired', '1');
+    root.addEventListener('click', function (e) {
+      if (e.__accHandled) return; /* منع المعالجة المزدوجة عند تداخل الجذور */
+      var btn = e.target.closest ? e.target.closest('.acc-btn') : null;
+      if (!btn || !root.contains(btn)) return;
+      e.__accHandled = true;
+      var item = btn.parentElement;
+      var group = item.getAttribute('data-acc-group');
+      var wasOpen = item.classList.contains('open');
+      /* اقفل كل مفتوح في المجموعة نفسها أولاً */
+      Array.prototype.forEach.call(root.querySelectorAll('.acc-item.open'), function (it) {
+        if (it.getAttribute('data-acc-group') !== group) return;
+        it.classList.remove('open');
+        var b = it.querySelector('.acc-btn'), p = it.querySelector('.acc-panel');
+        if (b) { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false');
+          var st = b.querySelector('.acc-state'); if (st) st.textContent = 'إظهار الشرح';
+          var ar = b.querySelector('.acc-arrow'); if (ar) ar.textContent = '▼'; }
+        if (p) p.hidden = true;
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.classList.add('active'); btn.setAttribute('aria-expanded', 'true');
+        var st2 = btn.querySelector('.acc-state'); if (st2) st2.textContent = 'إخفاء الشرح';
+        var ar2 = btn.querySelector('.acc-arrow'); if (ar2) ar2.textContent = '▲';
+        var panel = item.querySelector('.acc-panel');
+        if (panel) panel.hidden = false;
+        /* مرّر الشرح المفتوح لموضع ظاهر بهدوء دون قفز مزعج */
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { btn.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (err) { /* تجاهل */ }
+      }
+    });
+  }
+
+  /* شرح إجابة مفيد من بيانات السؤال نفسه: لماذا صحيحة، ومقارنة
+     البدائل، والقاعدة/الفائدة، والمصدر — بلا اختلاق حقائق جديدة. */
+  function explanationHTML(q, choice, isCorrect) {
+    var correct = q.options[q.answerIndex];
+    var chosen = choice >= 0 ? q.options[choice] : null;
+    var why = '<p><strong>الإجابة الصحيحة:</strong> «' + esc(correct) + '»</p>' +
+      (q.explanation ? '<p>' + esc(q.explanation) + '</p>'
+        : '<p>هذه هي الإجابة المطابقة لما يطلبه السؤال في موضوع «' + esc(q.topic || round.levelTitle) + '».</p>') +
+      (chosen && !isCorrect
+        ? '<p><strong>إجابتك:</strong> «' + esc(chosen) + '» — لا تطابق المطلوب هنا؛ قارنها بالإجابة الصحيحة ولاحظ الفرق الدقيق بينهما، فهو موضع التعلم في هذا السؤال.</p>'
+        : (isCorrect ? '<p>أصبت لأن اختيارك يطابق المطلوب تماماً؛ ثبّت السبب في ذهنك قبل الانتقال، فتكرار السبب هو ما يحوّل الإجابة الصحيحة إلى معرفة راسخة.</p>' : ''));
+    var compare = '<ul class="acc-compare">' + q.options.map(function (opt, i) {
+      var mark = i === q.answerIndex ? '✓ الصحيحة' : (i === choice ? '✗ اختيارك' : '✗ ليست المطلوبة');
+      var cls = i === q.answerIndex ? 'ok' : (i === choice ? 'bad' : '');
+      return '<li class="' + cls + '"><strong>' + mark + ':</strong> ' + esc(opt) + '</li>';
+    }).join('') + '</ul>' +
+      '<p class="muted">عند مراجعة سؤال مشابه، استبعد أولاً ما لا يطابق المطلوب، ثم قارن بين الباقي بالفرق الدقيق الذي بيّنه الشرح أعلاه.</p>';
+    var lesson = (round.lessons || []).filter(function (l) { return l.id === q.lessonId; })[0] ||
+      (round.lessons || [])[0];
+    var rule = (q.topic ? '<p><strong>الموضوع:</strong> ' + esc(q.topic) + '</p>' : '') +
+      '<p><strong>القاعدة / الفائدة:</strong> ' +
+      esc(q.explanation || ('ثبّت إجابة هذا السؤال في موضوع «' + (q.topic || round.levelTitle) + '» واربطها بمرجعها أدناه.')) + '</p>' +
+      (lesson ? '<p>هذا السؤال من درس «' + esc(lesson.title) + '»؛ راجع شرحه وأمثلته من زر «راجع شرح القاعدة» أعلى السؤال، ثم أعد حل سؤال مشابه لتثبيت القاعدة.</p>' : '') +
+      '<p><strong>خطأ شائع يُتجنب:</strong> اختيار أول إجابة تبدو مألوفة دون قراءة السؤال كاملاً ومقارنة البدائل؛ اقرأ المطلوب بدقة، ثم استبعد، ثم اختر.</p>';
+    var source = (q.reference ? '<p><strong>المرجع:</strong> ' + esc(q.reference) + '</p>' : '') +
+      (q.sourceUrl ? '<p><strong>المصدر:</strong> <a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + esc(q.sourceUrl) + '</a></p>' : '') +
+      (!q.reference && !q.sourceUrl ? '<p>مرجع هذا السؤال مذكور في صفحة «المصادر» بالمنصة ضمن مصادر مسابقة «' + esc(round.comp.name) + '».</p>' : '') +
+      '<p class="muted">تنبيه: الشرح تعليمي موجز؛ في مسائل الدين ارجع إلى المصحف والكتب الموثوقة وأهل العلم، ولا يُبنى حكم أو فتوى على سؤال مسابقة.</p>';
+    return '<div class="acc-group" data-acc-root>' +
+      accItem('explain', 'لماذا هذه الإجابة صحيحة؟', why, true) +
+      accItem('explain', 'مقارنة البدائل: لماذا ليست البقية؟', compare, false) +
+      accItem('explain', 'القاعدة والفائدة المستفادة', rule, false) +
+      accItem('explain', 'المصدر والمرجع', source, false) +
+      '</div>';
+  }
+
   function answer(choice) {
     if (round.answered) return;
     round.answered = true;
@@ -364,15 +453,14 @@
     var fb = '<div class="feedback' + (isCorrect ? '' : ' bad') + '">' +
       '<p><strong>' + (isCorrect ? 'أحسنت، إجابة صحيحة.' :
         (choice === -1 ? 'انتهى الوقت. الإجابة الصحيحة مظللة بالأخضر.' : 'ليست الإجابة الصحيحة، والصحيحة مظللة بالأخضر.')) + '</strong></p>' +
-      (q.explanation ? '<p>' + esc(q.explanation) + '</p>' : '') +
-      (q.reference ? '<p class="ref">المرجع: ' + esc(q.reference) + '</p>' : '') +
-      (q.sourceUrl ? '<p class="ref">المصدر: <a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + esc(q.sourceUrl) + '</a></p>' : '') +
+      explanationHTML(q, choice, isCorrect) +
       '<p class="row"><button type="button" class="btn primary" id="nextBtn">' +
       (last ? 'عرض النتيجة' : 'السؤال التالي') + '</button>' +
       (round.comp.type === 'quran' && !isCorrect
         ? '<button type="button" class="btn" id="retryBtn">إعادة محاولة التسميع</button>' : '') +
       '</p></div>';
     document.getElementById('feedbackArea').innerHTML = fb;
+    wireAccordion(document.getElementById('feedbackArea'));
     document.getElementById('nextBtn').addEventListener('click', function () {
       if (last) finishRound();
       else { round.index++; drawQuestion(); }
@@ -607,10 +695,9 @@
 
   /* ---------------- lessons (شرح القاعدة قبل التدريب) ---------------- */
   function lessonsHTML(lessons) {
-    return '<div class="lessons-list">' + lessons.map(function (lesson, i) {
-      var paras = String(lesson.explanation || '').split(/\n+/).filter(Boolean).map(function (p) {
-        return '<p>' + esc(p) + '</p>';
-      }).join('');
+    return '<div class="lessons-list" data-acc-root>' + lessons.map(function (lesson, i) {
+      var paras = String(lesson.explanation || '').split(/\n+/).filter(Boolean);
+      var parasHTML = paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
       var examples = (lesson.examples || []).map(function (ex) {
         var main = ex.en || '', note = ex.ar || '';
         var latin = Core.isLatinText(main);
@@ -618,12 +705,21 @@
           '<p class="ex-main"' + (latin ? ' dir="ltr" lang="en"' : '') + '>' + esc(main) + '</p>' +
           (note ? '<p class="ex-note">' + esc(note) + '</p>' : '') + '</div>';
       }).join('');
+      /* إغناء الدرس من نصه وأمثلته: خلاصة وتطبيق وخطأ شائع عام */
+      var firstSentence = (paras[0] || '').split(/(?<=[.。!؟?])\s+/)[0] || '';
+      var enrich = '<h4>خلاصة عملية</h4><p>' + esc(firstSentence) + '</p>' +
+        '<h4>كيف تطبّق في الأسئلة؟</h4><ol class="acc-steps">' +
+        '<li>اقرأ السؤال كاملاً وحدّد المطلوب بدقة قبل النظر إلى الخيارات.</li>' +
+        '<li>طبّق قاعدة «' + esc(lesson.title || 'هذا الدرس') + '» كما في الشرح والأمثلة أعلاه، وقارن كل خيار بها.</li>' +
+        '<li>استبعد ما يخالف القاعدة، ثم اختر المطابق، وراجع شرح الإجابة بعد الحل لتثبيت السبب.</li></ol>' +
+        '<h4>خطأ شائع يُتجنب</h4><p>الاعتماد على الشبه أو الألفة دون تطبيق القاعدة خطوة خطوة؛ ' +
+        'فأكثر الأخطاء في هذا الباب تأتي من التسرع وترك مقارنة البدائل، لا من جهل القاعدة نفسها.</p>';
+      var body = '<div class="lesson-body">' + parasHTML +
+        (examples ? '<h4>أمثلة محللة</h4><div class="lesson-examples">' + examples + '</div>' : '') +
+        enrich + '</div>';
       return '<article class="lesson-card">' +
-        '<header class="lesson-head"><span class="lesson-num" aria-hidden="true">' + num(i + 1) + '</span>' +
-        '<h3>' + esc(lesson.title || ('درس ' + (i + 1))) + '</h3></header>' +
-        '<div class="lesson-body">' + paras +
-        (examples ? '<h4>أمثلة</h4><div class="lesson-examples">' + examples + '</div>' : '') +
-        '</div></article>';
+        accItem('lessons', num(i + 1) + ' — ' + (lesson.title || ('درس ' + (i + 1))), body, i === 0) +
+        '</article>';
     }).join('') + '</div>';
   }
 
@@ -638,6 +734,7 @@
       '<p class="row lessons-actions">' +
       '<button type="button" class="btn primary" id="startRoundBtn">ابدأ أسئلة القاعدة / المستوى</button>' +
       '<a class="btn" href="#/comp/' + esc(comp.slug) + '">عودة إلى المستويات</a></p>';
+    wireAccordion(app);
     document.getElementById('startRoundBtn').addEventListener('click', startRound);
     window.scrollTo(0, 0);
   }
@@ -669,6 +766,7 @@
       if (round && round.timerPaused && !round.answered) startQuestionTimer();
       if (round) round.timerPaused = false;
     }
+    wireAccordion(overlay);
     document.getElementById('closeLessonsBtn').addEventListener('click', close);
     document.getElementById('closeLessonsBtn2').addEventListener('click', close);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });

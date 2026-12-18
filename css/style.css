@@ -1550,3 +1550,48 @@ nav.main a.qa-nav-link:hover { background: linear-gradient(180deg, #fff8e1, #e8c
   .qa-plain .qa-range { flex-wrap: wrap; }
   .qa-plain .qa-range .field { flex: 1 1 130px; }
 }
+
+/* ============================================================
+   أكورديون الشرح الموحد: زر نشط واضح، واحد مفتوح فقط
+   ============================================================ */
+.acc-group { display: grid; gap: 10px; margin: 12px 0; }
+.acc-item {
+  background: #fffefa; border: 2px solid rgba(184,134,11,.65);
+  border-radius: 16px; overflow: hidden;
+}
+.acc-item.open { border-color: var(--emerald); box-shadow: 0 6px 18px rgba(8,61,40,.18); }
+.acc-btn {
+  width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; cursor: pointer; text-align: center;
+  font: inherit; font-weight: bold; font-size: 17px;
+  color: var(--emerald-deep); background: #fdf6df; border: 0;
+  transition: background .2s ease, color .2s ease;
+}
+.acc-btn:hover { background: #f7ead0; }
+.acc-btn.active { background: var(--emerald); color: #fff8e1; }
+.acc-btn:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: -3px; }
+.acc-title { flex: 1 1 auto; text-align: center; }
+.acc-state {
+  flex: none; font-size: 13px; font-weight: bold; padding: 3px 10px;
+  border-radius: 999px; background: rgba(14,90,60,.12); color: var(--emerald-deep);
+}
+.acc-btn.active .acc-state { background: var(--gold-pale); color: var(--emerald-deep); }
+.acc-arrow { flex: none; font-size: 15px; }
+.acc-panel { padding: 6px 18px 14px; animation: rise .25s ease both; }
+.acc-panel p { margin: 8px 0; }
+.acc-compare { margin: 8px 0; padding-inline-start: 4px; list-style: none; display: grid; gap: 6px; }
+.acc-compare li { padding: 8px 12px; border-radius: 10px; background: #f4f1e4; }
+.acc-compare li.ok { background: #dff3e4; border: 1.5px solid var(--emerald); }
+.acc-compare li.bad { background: #fdeceb; border: 1.5px solid var(--danger); }
+.acc-steps { margin: 8px 0; padding-inline-start: 22px; display: grid; gap: 4px; }
+.lesson-card .acc-item { border: 0; background: transparent; box-shadow: none; }
+.lesson-card .acc-btn {
+  min-height: 56px; border-radius: 999px 999px 16px 16px / 46px 46px 16px 16px;
+  background: #e9f2e4; border: 2.5px solid var(--gold-bright); font-size: 19px;
+}
+.lesson-card .acc-btn.active { background: var(--emerald); color: #fff8e1; }
+.lesson-card .acc-panel { padding: 4px 6px 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .acc-panel, .acc-btn { animation: none; transition: none; }
+}
+.btn.active { background: var(--emerald); color: #fff8e1; border-color: var(--gold-bright); }

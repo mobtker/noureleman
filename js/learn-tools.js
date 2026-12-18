@@ -693,7 +693,7 @@
       '<p class="lt-summary">' + esc(a.summary) + '</p>' +
       '<div class="grow"></div>' +
       '<button type="button" class="btn" data-lt-open="' + esc(a.id) +
-      '" style="min-height:48px">اقرأ الشرح</button></article>';
+      '" aria-expanded="false" style="min-height:48px">اقرأ الشرح ▼</button></article>';
   }
 
   function articlesHTML() {
@@ -853,6 +853,12 @@
       var open = t.closest('[data-lt-open]');
       if (open && rootEl.contains(open)) {
         ev.preventDefault();
+        /* حالة نشطة على الزر المضغوط وحده: يقفل أي شرح مفتوح ويفتح هذا */
+        Array.prototype.forEach.call(rootEl.querySelectorAll('[data-lt-open]'), function (b) {
+          var on = b === open;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
         openArticle(open.getAttribute('data-lt-open'));
         return;
       }

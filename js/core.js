@@ -38,7 +38,8 @@
       explanation: q.explanation || '',
       reference: q.reference || '',
       sourceUrl: q.sourceUrl || '',
-      topic: q.topic || ''
+      topic: q.topic || '',
+      lessonId: q.lessonId || ''
     };
   }
 
