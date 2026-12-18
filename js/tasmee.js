@@ -251,12 +251,14 @@
       resetArmed: false
     };
 
-    el.innerHTML =
+    var crossNav = (typeof window !== 'undefined' && window.NourMasahif)
+      ? window.NourMasahif.crossNavHTML('tasmee') : '';
+    el.innerHTML = crossNav +
       '<section class="nt-wrap" dir="rtl" aria-label="تسميع القرآن — مصحف مكة">' +
         '<div class="nt-head">' +
           '<h2 class="nt-title">تسميع القرآن — مصحف مكة</h2>' +
-          '<p class="nt-intro">اختر السورة والآيات من/إلى والقارئ ثم اضغط «بدء التسميع»: ' +
-          'يُخفى النص فسمّع من حفظك، واكشف كلمةً كلمة أو آيةً آية للتحقق، ' +
+          '<p class="nt-intro">سمّع واكشف وصحّح: ١) اختر السورة والآيات من/إلى والقارئ، ' +
+          '٢) اضغط «بدء التسميع» فيُخفى النص، ٣) سمّع من حفظك واكشف كلمةً كلمة أو آيةً آية، ' +
           'وشغّل صوت الآية للتصحيح، وعلّم ما أتقنته وما أخطأت فيه — ويُحفظ تقدمك على جهازك.</p>' +
         '</div>' +
         '<div class="nt-controls">' +

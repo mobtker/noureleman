@@ -1,8 +1,20 @@
-/* madinah-mushaf.js — «مصحف المدينة المنورة» لمنصة «نور الإيمان والمعرفة»
-   اختيار سورة وآيات من/إلى ثم «عرض» فيُعرض النص العثماني مؤطراً كصفحات
-   المصحف (صفحة/جزء لكل آية من استجابة المصدر)، مع تقليب السابق/التالي،
-   وانتقال لصفحة برقمها (١–٦٠٤)، وتكبير/تصغير الخط، وأسفل كل صفحة
-   التفسير الميسر آيةً آية، ومعاني الكلمات اختياراً.
+/* madinah-mushaf.js — «مصحف المدينة المنورة الورقي» لمنصة «نور الإيمان والمعرفة»
+   اختيار سورة وآيات من/إلى ثم «عرض» فيُفتح صفحة المصحف الورقية المصورة
+   كما في طبعة المدينة (٦٠٤ صفحات) عالية الوضوح، مع تقليب السابق/التالي،
+   وانتقال لصفحة برقمها (١–٦٠٤)، وتكبير/تصغير الصورة وملء العرض، وبديل
+   نصي عثماني كبير عند تعذر تحميل الصورة، وأسفل كل صفحة التفسير الميسر
+   آيةً آية، ومعاني الكلمات اختياراً.
+
+   مصادر صور الصفحات الورقية (تُحقق منها بطلبات حقيقية GET لصفحات
+   ١ و٣٠٠ و٦٠٤ وعاينّاها بصرياً قبل الاعتماد، 2026-12-19):
+   - الأساسي: android.quran.com/data/width_1260/pageNNN.png
+     (CDN موقع Quran.com، صفحات المصحف المدني برواية حفص،
+     1260×2038 PNG، كلها 200 image/png).
+   - البديل عند فشل الأساسي: raw.githubusercontent.com/
+     SakinaDevGroup/mushaf-madani-cdn/main/light/pN.png
+     (صفحات KFGQPC V4 بلا ألوان تجويد، 1080×2160 PNG، كلها 200).
+   - cdn.islamic.network/quran/images أعاد 403 فلم يُعتمد.
+   الصور تُعرض من مصدرها مباشرة ولا تُستضاف في المنصة.
 
    المصادر (تُحقق منها بطلبات حقيقية قبل البناء):
    - النص العثماني وبيانات الصفحة والجزء: api.alquran.cloud (Islamic Network)
@@ -29,6 +41,7 @@
   var TOTAL_PAGES = 604;
   var FONT_KEY = 'nour-madinah-font-px';
   var FONT_MIN = 24, FONT_MAX = 56, FONT_DEFAULT = 34;
+  var ZOOM_MIN = 100, ZOOM_MAX = 300, ZOOM_STEP = 25, ZOOM_DEFAULT = 100;
 
   /* ---------- أدوات نقية (قابلة للاختبار) ---------- */
   function esc(s) {
@@ -78,6 +91,21 @@
   }
   function nextPage(p) { var n = clampPage(p); return n == null ? null : Math.min(TOTAL_PAGES, n + 1); }
   function prevPage(p) { var n = clampPage(p); return n == null ? null : Math.max(1, n - 1); }
+  /* روابط صورة الصفحة الورقية: أساسي ثم بديل */
+  function pageImageUrls(page) {
+    var p = clampPage(page);
+    if (p == null) return [];
+    var padded = ('00' + p).slice(-3);
+    return [
+      'https://android.quran.com/data/width_1260/page' + padded + '.png',
+      'https://raw.githubusercontent.com/SakinaDevGroup/mushaf-madani-cdn/main/light/p' + p + '.png'
+    ];
+  }
+  function clampZoom(z) {
+    var n = parseInt(z, 10);
+    if (isNaN(n)) return ZOOM_DEFAULT;
+    return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, n));
+  }
   function clampFont(px) {
     var n = parseInt(px, 10);
     if (isNaN(n)) return FONT_DEFAULT;
@@ -194,15 +222,21 @@
       range: null,         /* النطاق المختار المُبرز داخل الصفحات */
       fontPx: clampFont(lsGet(FONT_KEY, FONT_DEFAULT)),
       showWords: false,
-      busy: false
+      busy: false,
+      view: 'paper',       /* paper: الصفحة الورقية المصورة | text: النص الكبير */
+      zoom: ZOOM_DEFAULT,  /* تكبير صورة الصفحة الورقية ٪ */
+      imgFailed: {}        /* page -> true عند تعذر الصورة من المصدرين */
     };
 
-    el.innerHTML =
-      '<section class="nm-wrap" dir="rtl" aria-label="مصحف المدينة المنورة">' +
+    var crossNav = (typeof window !== 'undefined' && window.NourMasahif)
+      ? window.NourMasahif.crossNavHTML('madinah') : '';
+    el.innerHTML = crossNav +
+      '<section class="nm-wrap" dir="rtl" aria-label="مصحف المدينة المنورة الورقي">' +
         '<div class="nm-head">' +
-          '<h2 class="nm-title">مصحف المدينة المنورة</h2>' +
-          '<p class="nm-intro">اختر السورة والآيات من/إلى ثم اضغط «عرض» لتظهر صفحات المصحف ' +
-          'بالنص العثماني كبيراً واضحاً، وقلّب بالسابق/التالي أو انتقل لصفحة برقمها، ' +
+          '<h2 class="nm-title">مصحف المدينة المنورة الورقي</h2>' +
+          '<p class="nm-intro">صفحات المصحف الورقية المصورة كما في طبعة المدينة المنورة. ' +
+          '١) اختر السورة، ٢) اختر الآيات من/إلى، ٣) اضغط «عرض» — ' +
+          'ثم قلّب بالسابق/التالي أو انتقل لصفحة برقمها، وكبّر الصورة كما تشاء، ' +
           'وأسفل كل صفحة تفسيرها الميسر آيةً آية.</p>' +
         '</div>' +
         '<div class="nm-controls">' +
@@ -237,14 +271,29 @@
             '<span id="nmFontLabel" class="nm-font-label"></span>' +
             '<button type="button" id="nmFontUp" class="nm-btn" aria-label="تكبير خط المصحف">تكبير الخط +</button>' +
           '</div>' +
+          '<div class="nm-zoombox" aria-label="تكبير صورة الصفحة الورقية">' +
+            '<button type="button" id="nmZoomOut" class="nm-btn" aria-label="تصغير صورة الصفحة">تصغير الصورة −</button>' +
+            '<span id="nmZoomLabel" class="nm-font-label"></span>' +
+            '<button type="button" id="nmZoomIn" class="nm-btn" aria-label="تكبير صورة الصفحة">تكبير الصورة +</button>' +
+            '<button type="button" id="nmZoomFit" class="nm-btn">ملء العرض</button>' +
+          '</div>' +
           '<label class="nm-words-toggle" for="nmWordsToggle">' +
             '<input id="nmWordsToggle" type="checkbox"> معاني الكلمات (بالإنجليزية)' +
           '</label>' +
         '</div>' +
+        '<div class="nm-view-toggle" role="group" aria-label="طريقة عرض الصفحة">' +
+          '<button type="button" id="nmViewPaper" class="nm-btn" aria-pressed="true">الصفحة الورقية المصورة</button>' +
+          '<button type="button" id="nmViewText" class="nm-btn" aria-pressed="false">النص العثماني الكبير</button>' +
+        '</div>' +
         '<p id="nmStatus" class="nm-status" role="status" aria-live="polite"></p>' +
         '<div id="nmPageHost" class="nm-page-host" tabindex="0" ' +
           'aria-label="صفحة المصحف — الأسهم يميناً ويساراً للتقليب"></div>' +
-        '<p class="nm-source">النص بالرسم العثماني كما ورد من ' +
+        '<p class="nm-source">صور الصفحات الورقية من ' +
+          '<a href="https://quran.com" target="_blank" rel="noopener" dir="ltr">Quran.com</a> ' +
+          '(android.quran.com، صفحات المصحف المدني برواية حفص بعرض 1260 بكسل)، ' +
+          'وإن تعذر تحميلها جرّبت المنصة مصدراً بديلاً تلقائياً (صفحات KFGQPC V4 من ' +
+          'SakinaDevGroup على GitHub)، وإن تعذرا معاً ظهر النص العثماني الكبير بديلاً. ' +
+          'النص بالرسم العثماني كما ورد من ' +
           '<a href="https://api.alquran.cloud" target="_blank" rel="noopener" dir="ltr">api.alquran.cloud</a> ' +
           '(Islamic Network، طبعة quran-uthmani) دون تغيير، وترقيم الصفحات والأجزاء من الاستجابة نفسها. ' +
           'التفسير أسفل كل صفحة: «التفسير الميسر» (مجمع الملك فهد لطباعة المصحف الشريف، طبعة ar.muyassar). ' +
@@ -322,12 +371,34 @@
           wordsHTML = '<p class="nm-words-loading">جارٍ جلب معاني الكلمات من مصدرها…</p>';
         }
       }
+      /* الصفحة الورقية المصورة أو النص الكبير بحسب اختيار المستخدم،
+         وعند تعذر الصورة من المصدرين يظهر النص بديلاً مع إعادة محاولة */
+      var urls = pageImageUrls(data.page);
+      var paperHTML;
+      if (state.view === 'paper' && !state.imgFailed[data.page]) {
+        paperHTML = '<div class="nm-paper-scroll">' +
+          '<p class="nm-paper-loading" id="nmPaperLoading">جارٍ تحميل صورة الصفحة الورقية…</p>' +
+          '<img class="nm-paper-img" id="nmPaperImg" src="' + urls[0] + '" ' +
+          'data-fallback="' + urls[1] + '" data-page="' + data.page + '" ' +
+          'style="width:' + state.zoom + '%" ' +
+          'alt="صفحة ' + arNum(data.page) + ' من مصحف المدينة المنورة الورقي — ' +
+          esc(surahNames.join(' · ')) + '">' +
+          '</div>';
+      } else if (state.view === 'paper' && state.imgFailed[data.page]) {
+        paperHTML = '<p class="nm-paper-error">تعذر تحميل صورة الصفحة الورقية من مصدريها الآن — ' +
+          'غالباً لانقطاع الاتصال أو حجب الشبكة. إليك النص العثماني الكبير بديلاً، ' +
+          'وتأكد من اتصالك ثم أعد المحاولة.</p>' +
+          '<button type="button" class="nm-btn nm-paper-retry" id="nmPaperRetry">إعادة محاولة تحميل الصورة الورقية</button>' +
+          '<div class="nm-page-text">' + body + '</div>';
+      } else {
+        paperHTML = '<div class="nm-page-text">' + body + '</div>';
+      }
       return '<article class="nm-page" aria-label="صفحة ' + arNum(data.page) + ' من المصحف">' +
           '<header class="nm-page-head">' +
             '<span>' + esc(surahNames.join(' · ')) + '</span>' +
             '<span>الجزء <bdi class="nm-num">' + juzList.map(arNum).join(' و') + '</bdi></span>' +
           '</header>' +
-          '<div class="nm-page-text">' + body + '</div>' +
+          paperHTML +
           '<footer class="nm-page-foot">صفحة <bdi class="nm-num">' + arNum(data.page) + '</bdi>' +
             ' من <bdi class="nm-num">' + arNum(TOTAL_PAGES) + '</bdi></footer>' +
         '</article>' +
@@ -335,6 +406,52 @@
           '<h3 class="nm-tafsir-title">التفسير الميسر — آيات صفحة <bdi class="nm-num">' + arNum(data.page) + '</bdi></h3>' +
           tafsir + wordsHTML +
         '</section>';
+    }
+
+    /* ربط صورة الصفحة الورقية: إخفاء رسالة التحميل عند النجاح،
+       والتبديل للمصدر البديل عند فشل الأساسي، والبديل النصي عند فشلهما */
+    function wirePaperImg() {
+      var img = hostEl.querySelector('#nmPaperImg');
+      var loading = hostEl.querySelector('#nmPaperLoading');
+      if (img) {
+        img.addEventListener('load', function () { if (loading) loading.hidden = true; });
+        img.addEventListener('error', function () {
+          var fb = img.getAttribute('data-fallback');
+          if (fb && img.src !== fb) {
+            img.src = fb;
+            if (loading) loading.textContent = 'تعذر المصدر الأول — جارٍ تحميل الصفحة من المصدر البديل…';
+          } else {
+            var pg = parseInt(img.getAttribute('data-page'), 10);
+            state.imgFailed[pg] = true;
+            if (state.page === pg && pageCache[pg]) {
+              hostEl.innerHTML = pageHTML(pageCache[pg]); applyFont(); wirePaperImg();
+              say('تعذر تحميل صورة الصفحة الورقية — النص العثماني الكبير ظاهر بديلاً أسفل، مع زر إعادة محاولة.');
+            }
+          }
+        });
+        if (img.complete && img.naturalWidth > 0 && loading) loading.hidden = true;
+      }
+      var retry = hostEl.querySelector('#nmPaperRetry');
+      if (retry) retry.addEventListener('click', function () {
+        if (state.page) { delete state.imgFailed[state.page]; showPage(state.page); }
+      });
+    }
+    function applyZoom() {
+      state.zoom = clampZoom(state.zoom);
+      var img = hostEl.querySelector('#nmPaperImg');
+      if (img) img.style.width = state.zoom + '%';
+      var lbl = $('nmZoomLabel');
+      if (lbl) lbl.innerHTML = 'تكبير الصورة <bdi class="nm-num">' + arNum(state.zoom) + '٪</bdi>';
+      $('nmZoomOut').disabled = state.zoom <= ZOOM_MIN;
+      $('nmZoomIn').disabled = state.zoom >= ZOOM_MAX;
+    }
+    function applyView() {
+      $('nmViewPaper').setAttribute('aria-pressed', state.view === 'paper' ? 'true' : 'false');
+      $('nmViewText').setAttribute('aria-pressed', state.view === 'text' ? 'true' : 'false');
+      if (state.page && pageCache[state.page]) {
+        hostEl.innerHTML = pageHTML(pageCache[state.page]);
+        applyFont(); wirePaperImg(); applyZoom();
+      }
     }
 
     function showPage(page, announce) {
@@ -346,20 +463,23 @@
         state.page = target;
         state.busy = false;
         hostEl.innerHTML = pageHTML(data);
-        applyFont(); syncNav();
+        applyFont(); syncNav(); wirePaperImg(); applyZoom();
         if (announce) say(announce);
         else say('صفحة ' + arNum(target) + ' من ' + arNum(TOTAL_PAGES) +
           ' — قلّب بالسابق/التالي أو انتقل لصفحة برقمها.');
         if (state.showWords && !data.words) {
           loadPageWords(target).then(function () {
-            if (state.page === target) { hostEl.innerHTML = pageHTML(pageCache[target]); applyFont(); }
+            if (state.page === target) { hostEl.innerHTML = pageHTML(pageCache[target]); applyFont(); wirePaperImg(); applyZoom(); }
           }).catch(function () {
             say('تعذر جلب معاني الكلمات من مصدرها الآن — التفسير الميسر ظاهر أسفل الصفحة، وحاول مجدداً بعد التأكد من اتصالك.');
           });
         }
-        /* جلب استباقي هادئ للصفحتين المجاورتين لتقليب سلس */
+        /* جلب استباقي هادئ للصفحتين المجاورتين (نصاً وصورة) لتقليب سلس */
         [target - 1, target + 1].forEach(function (p) {
           if (p >= 1 && p <= TOTAL_PAGES && !pageCache[p]) loadPageData(p).catch(function () { /* ignore */ });
+          if (p >= 1 && p <= TOTAL_PAGES && state.view === 'paper' && typeof Image !== 'undefined') {
+            var pre = new Image(); pre.src = pageImageUrls(p)[0];
+          }
         });
       }).catch(function () {
         state.busy = false; syncNav();
@@ -423,13 +543,32 @@
     $('nmWordsToggle').addEventListener('change', function (ev) {
       state.showWords = !!ev.target.checked;
       if (state.page && pageCache[state.page]) {
-        hostEl.innerHTML = pageHTML(pageCache[state.page]); applyFont();
+        hostEl.innerHTML = pageHTML(pageCache[state.page]); applyFont(); wirePaperImg(); applyZoom();
         if (state.showWords && !pageCache[state.page].words) showPage(state.page);
       }
     });
 
+    $('nmZoomIn').addEventListener('click', function () {
+      state.zoom = clampZoom(state.zoom + ZOOM_STEP); applyZoom();
+    });
+    $('nmZoomOut').addEventListener('click', function () {
+      state.zoom = clampZoom(state.zoom - ZOOM_STEP); applyZoom();
+    });
+    $('nmZoomFit').addEventListener('click', function () {
+      state.zoom = ZOOM_DEFAULT; applyZoom();
+      say('الصورة الآن بملء عرض الشاشة — كبّرها بزر «تكبير الصورة +» إن أردت.');
+    });
+    $('nmViewPaper').addEventListener('click', function () {
+      state.view = 'paper'; applyView();
+      say('الصفحة الورقية المصورة كما في طبعة المدينة — كبّرها وقلّب بالسابق/التالي.');
+    });
+    $('nmViewText').addEventListener('click', function () {
+      state.view = 'text'; applyView();
+      say('النص العثماني الكبير — آيات النطاق المختار مظللة، وحجم الخط من أزرار الخط.');
+    });
+
     fillAyahSelects(1, 4);
-    applyFont(); syncNav();
+    applyFont(); syncNav(); applyZoom();
     /* صفحة جاهزة فوراً: الإخلاص (٦٠٤) حتى يعمل التقليب دون خطوة إضافية */
     state.range = normalizeRange(112, 1, 4);
     showPage(TOTAL_PAGES, 'سورة الإخلاص كاملة في صفحة ٦٠٤ — أو اختر سورة وآيات ثم اضغط «عرض».');
@@ -443,7 +582,8 @@
       normalizeRange: normalizeRange, clampPage: clampPage,
       nextPage: nextPage, prevPage: prevPage, clampFont: clampFont,
       groupByPage: groupByPage, parseWordByWord: parseWordByWord,
-      inRange: inRange, arNum: arNum
+      inRange: inRange, arNum: arNum,
+      pageImageUrls: pageImageUrls, clampZoom: clampZoom
     }
   };
   var root = typeof window !== 'undefined' ? window : globalThis;

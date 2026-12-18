@@ -297,3 +297,113 @@
 @media (prefers-reduced-motion: reduce) {
   .nm-wrap *, .nt-wrap * { animation: none; transition: none; scroll-behavior: auto; }
 }
+
+/* ============================================================
+   «المصاحف» (.mx-) الجامعة + شريط التنقل بينها + الصفحة الورقية
+   ============================================================ */
+.mx-wrap {
+  --xm-ink: var(--text, #21302B); --xm-primary: var(--primary, #0B4335);
+  --xm-gold: var(--gold-dark, #8A5A17); --xm-border: var(--border, #DDD6C4);
+  --xm-green-light: var(--green-light, #E4EFE8);
+  direction: rtl; text-align: right; color: var(--xm-ink);
+  margin-top: 8px; box-sizing: border-box; max-width: 100%;
+}
+.mx-wrap * { box-sizing: border-box; }
+.mx-head { text-align: center; margin-bottom: 16px; }
+.mx-head-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--xm-green-light); color: var(--xm-primary);
+  border: 2px solid var(--xm-gold); margin-bottom: 8px;
+}
+.mx-head-ic { width: 40px; height: 40px; }
+.mx-title { margin: 0 0 6px; text-align: center; color: var(--xm-primary); font-size: clamp(28px, 5vw, 38px); line-height: 1.4; }
+.mx-intro { margin: 0 auto; max-width: 640px; text-align: center; text-align-last: center; font-size: 18px; line-height: 1.9; }
+.mx-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.mx-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: #FFFDF4; border: 2px solid var(--xm-gold); border-radius: 16px;
+  padding: 22px 18px 18px; box-shadow: 0 2px 10px rgba(11, 67, 53, .08);
+}
+.mx-card-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--xm-green-light); color: var(--xm-primary);
+  border: 2px solid var(--xm-primary); margin-bottom: 10px;
+}
+.mx-card-ic { width: 48px; height: 48px; }
+.mx-card-title { margin: 0 0 6px; color: var(--xm-primary); font-size: 24px; line-height: 1.5; text-align: center; }
+.mx-card-line { margin: 0 0 12px; font-size: 17px; line-height: 1.85; text-align: center; text-align-last: center; }
+.mx-card-steps {
+  margin: 0 0 16px; padding: 0; list-style: none; counter-reset: mxstep;
+  text-align: right; width: 100%;
+}
+.mx-card-steps li {
+  counter-increment: mxstep; position: relative;
+  padding: 6px 40px 6px 4px; line-height: 1.8; font-size: 16px;
+}
+.mx-card-steps li::before {
+  content: counter(mxstep, arabic-indic);
+  position: absolute; inset-inline-start: 0; top: 5px;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--xm-primary); color: #FFF8E1; font-weight: bold; font-size: 16px;
+}
+.mx-card-btn {
+  margin-top: auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; width: 100%; padding: 10px 18px; border-radius: 12px;
+  background: var(--xm-primary); color: #FFF8E1; text-decoration: none;
+  font-size: 19px; font-weight: bold; line-height: 1.5; text-align: center;
+}
+.mx-card-btn:hover, .mx-card-btn:focus-visible { filter: brightness(1.08); outline: 3px solid var(--xm-gold); outline-offset: 2px; }
+.mx-extra, .mx-welcome { text-align: center; text-align-last: center; line-height: 1.95; font-size: 17px; margin: 18px auto 0; max-width: 760px; }
+.mx-welcome { color: var(--xm-primary); font-weight: bold; }
+
+/* شريط التنقل بين المصاحف داخل كل قسم */
+.mx-cross {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  margin: 0 0 14px; direction: rtl;
+}
+.mx-cross-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 52px; padding: 8px 16px; border-radius: 999px;
+  background: #FFFFFF; color: var(--primary, #0B4335);
+  border: 1.5px solid var(--primary, #0B4335);
+  text-decoration: none; font-weight: bold; font-size: 16px; line-height: 1.5;
+  text-align: center;
+}
+.mx-cross-btn:hover, .mx-cross-btn:focus-visible { background: var(--green-light, #E4EFE8); outline: 3px solid var(--gold-dark, #8A5A17); outline-offset: 2px; }
+.mx-cross-active { background: var(--primary, #0B4335); color: #FFF8E1; }
+.mx-cross-ic { width: 24px; height: 24px; flex: none; }
+
+/* مصحف المدينة الورقي: صورة الصفحة وتكبيرها وبديلها النصي */
+.nm-view-toggle { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.nm-view-toggle .nm-btn { flex: 1 1 200px; }
+.nm-view-toggle .nm-btn[aria-pressed="true"] { background: var(--xm-primary); color: #FFF8E1; }
+.nm-zoombox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; flex: 2 1 340px; }
+.nm-zoombox .nm-btn { flex: 1 1 130px; }
+.nm-paper-scroll {
+  overflow: auto; -webkit-overflow-scrolling: touch;
+  background: #FFFFFF; border: 2px solid var(--xm-gold); border-radius: 8px;
+  padding: 8px; margin: 6px; text-align: center;
+}
+.nm-paper-img {
+  display: block; margin: 0 auto; height: auto; max-width: none;
+  background: #FFFFFF;
+}
+.nm-paper-loading, .nm-paper-error {
+  text-align: center; text-align-last: center; line-height: 1.95;
+  font-size: 17px; padding: 18px 12px; margin: 0;
+}
+.nm-paper-error { color: var(--xm-danger, #A12C33); font-weight: bold; }
+.nm-paper-retry { margin: 0 auto 14px; display: flex; }
+@media (max-width: 640px) {
+  .mx-card { padding: 18px 14px 14px; }
+  .mx-cross-btn { flex: 1 1 150px; justify-content: center; }
+  .nm-paper-scroll { padding: 4px; margin: 4px 0; }
+}
+.home-masahif { margin-top: 18px; }
+.home-masahif-title { text-align: center; margin: 0 0 4px; font-size: clamp(24px, 4vw, 30px); }
+.home-masahif-title a { color: var(--primary, #0B4335); text-decoration: none; }
+.home-masahif-title a:hover, .home-masahif-title a:focus-visible { text-decoration: underline; }
+.home-masahif-grid .section-card { border: 2px solid var(--gold-dark, #8A5A17); }

@@ -247,8 +247,16 @@
 
   function crossLinksHTML(current) {
     var links = [];
+    /* شريط المصاحف الثلاثة أولاً (من وحدة masahif إن حُمّلت) */
+    if (typeof window !== 'undefined' && window.NourMasahif) {
+      links.push(window.NourMasahif.crossNavHTML(current));
+    } else {
+      if (current !== 'mushaf') links.push('<a class="btn" href="#/mushaf">۞ المصحف المعلم</a>');
+      links.push('<a class="btn" href="#/madinah">۞ مصحف المدينة الورقي</a>');
+      links.push('<a class="btn" href="#/tasmee">۞ تسميع مصحف مكة</a>');
+      links.push('<a class="btn" href="#/masahif">۞ كل المصاحف</a>');
+    }
     if (current !== 'radio') links.push('<a class="btn" href="#/radio">۞ إذاعة القرآن الكريم المصرية</a>');
-    if (current !== 'mushaf') links.push('<a class="btn" href="#/mushaf">۞ المصحف المعلم</a>');
     links.push('<a class="btn" href="#/comp/quran">مسابقة القرآن الكريم</a>');
     links.push('<a class="btn" href="#/comp/quran_mutashabihat">مسابقة متشابهات القرآن</a>');
     links.push('<a class="btn" href="#/comp/tajweed">مسابقة أحكام التجويد</a>');
@@ -949,13 +957,13 @@
   function viewMushaf(app) {
     stopAll();
     tafsirOpen = false; tafsirToken++;
-    app.innerHTML =
+    app.innerHTML = crossLinksHTML('mushaf') +
       '<div class="qa-plain">' +
       '<section class="qa-plain-head">' +
       '<h2>المصحف المعلم</h2>' +
-      '<p>اختر الشيخ من خمسين خيار تلاوة، ثم السورة من السور الـ114، ثم الآيات من وإلى، ' +
-      'ثم عدد مرات التكرار، واضغط تشغيل. تُظلَّل الآية الجارية، ولكل آية مصدران للصوت ' +
-      'يُجرَّب الثاني تلقائياً عند فشل الأول، ويُحفظ اختيارك وآخر آية على جهازك.</p></section>' +
+      '<p>استمع وكرّر آيةً آية: ١) اختر الشيخ، ٢) اختر السورة، ٣) اختر الآيات من/إلى، ' +
+      '٤) اختر عدد مرات التكرار، ثم اضغط «تشغيل التلاوة والتكرار». ' +
+      'تُظلَّل الآية الجارية، ويُحفظ اختيارك وآخر آية على جهازك.</p></section>' +
 
       '<section class="qa-panel" aria-label="اختيار تلاوة المصحف المعلم">' +
       '<div class="qa-sel-head"><h3>اختر تلاوتك في أربع خطوات</h3>' +
@@ -1062,8 +1070,7 @@
       '<p class="muted qa-note">مصدر النص: آيات القرآن بالرسم العثماني كما هي دون أي تغيير من ' +
       '<a href="https://api.alquran.cloud" target="_blank" rel="noopener" dir="ltr">api.alquran.cloud</a> ' +
       '(المصحف الرقمي Islamic Network)، وصوت القراء آيةً بآية من EveryAyah، وإن تعذر مصدره جرّبت المنصة ' +
-      'مصدر Islamic Network البديل تلقائياً، وقراء MP3Quran بتوقيتات آياتهم الرسمية.</p></div>' +
-      crossLinksHTML('mushaf');
+      'مصدر Islamic Network البديل تلقائياً، وقراء MP3Quran بتوقيتات آياتهم الرسمية.</p></div>';
 
     /* تعبئة القوائم */
     $('mSurah').innerHTML = SURAHS.map(function (s) {

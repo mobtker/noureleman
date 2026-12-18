@@ -349,7 +349,8 @@
   function renderNav() {
     var route0 = (location.hash || '#/').replace(/^#\//, '').split('/')[0];
     function item(href, label, key, icon, i18nKey) {
-      var active = route0 === key;
+      var active = route0 === key ||
+        (key === 'masahif' && ['mushaf', 'madinah', 'tasmee'].indexOf(route0) !== -1);
       return '<a href="' + href + '"' + (active ? ' class="active" aria-current="page"' : '') +
         '>' + ic(icon, 'ic-nav') + '<span' + (i18nKey ? ' data-i18n="' + i18nKey + '"' : '') + '>' + label + '</span></a>';
     }
@@ -357,7 +358,7 @@
     nav.innerHTML =
       item('#/', 'المسابقات', '', 'trophy', 'nav_competitions') +
       item('#/library', 'المكتبة', 'library', 'library', 'nav_library') +
-      item('#/mushaf', 'المصحف المعلم', 'mushaf', 'mushaf', 'nav_mushaf') +
+      item('#/masahif', 'المصاحف', 'masahif', 'mushaf', 'nav_masahif') +
       item('#/radio', 'إذاعة القرآن', 'radio', 'radio', 'nav_radio') +
       item('#/tools', 'الأدوات', 'tools', 'tools', 'nav_tools') +
       item('#/guide', 'الدليل', 'guide', 'guide', 'nav_guide') +
@@ -488,18 +489,23 @@
       '<p class="home-stats">' + cnt(visible.length, 'competition') + ' · ' +
       cnt(catalog.totalQuestions, 'question') + ' · ' + cnt(totalLevels, 'level') +
       ' و' + cntWord(totalLevels, 'station') + '</p></section>' +
+      /* المصاحف الثلاثة بارزة أعلى الأقسام: بطاقات كبيرة بجملة واحدة */
+      '<section class="home-masahif" aria-label="المصاحف">' +
+      '<h3 class="home-masahif-title"><a href="#/masahif">المصاحف</a></h3>' +
+      '<div class="section-grid home-masahif-grid">' +
+      sectionCard('<h3>المصحف المعلم</h3><p>استمع وكرّر آيةً آية.</p>', 'a href="#/mushaf"', 'mushaf') +
+      sectionCard('<h3>مصحف المدينة الورقي</h3><p>صفحات المصحف كما في الطبعة.</p>', 'a href="#/madinah"', 'bookStar') +
+      sectionCard('<h3>تسميع مصحف مكة</h3><p>سمّع واكشف وصحّح.</p>', 'a href="#/tasmee"', 'review') +
+      '</div></section>' +
       /* بطاقات الأقسام: جملة واحدة قصيرة لكل بطاقة */
       '<nav class="section-grid" aria-label="أقسام المنصة">' +
       sectionCard('<h3>المسابقات</h3><p>اختر مسابقة ومستوى وابدأ.</p>',
         'button type="button" data-scroll-comps', 'trophy') +
       sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library') +
-      sectionCard('<h3>المصحف المعلم</h3><p>اختر تلاوة وسورة وكرّر الآيات.</p>', 'a href="#/mushaf"', 'mushaf') +
       sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
       sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools') +
       sectionCard('<h3>الدليل</h3><p>خطوات قصيرة وفيديو تعريفي.</p>', 'a href="#/guide"', 'guide') +
-      sectionCard('<h3>مصحف المدينة المنورة</h3><p>صفحات كبيرة بتفسير ميسر ومعاني كلمات.</p>', 'a href="#/madinah"', 'mushaf') +
       sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة لعدة لغات.</p>', 'a href="#/translations"', 'library') +
-      sectionCard('<h3>تسميع القرآن — مصحف مكة</h3><p>أخفِ النص وسمّع وكشف كلمة كلمة.</p>', 'a href="#/tasmee"', 'review') +
       sectionCard('<h3>اسأل نور</h3><p>اسأل عن أي قسم في المنصة.</p>',
         'button type="button" data-noor-open', 'noor') +
       '</nav>' +
@@ -1552,21 +1558,18 @@
       '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('radio', 'ic-head') + '<span>إذاعة القرآن الكريم المصرية</span></h3>' +
       '<p class="muted">البث المباشر من القاهرة داخل المنصة.</p>' +
       '<a class="btn primary has-ic" href="#/radio">' + ic('play') + '<span>استمع للبث المباشر</span></a></section>' +
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('mushaf', 'ic-head') + '<span>المصحف المعلم</span></h3>' +
-      '<p class="muted">اختر التلاوة والسورة والآيات وكرّر وسمّع.</p>' +
-      '<a class="btn primary has-ic" href="#/mushaf">' + ic('play') + '<span>ابدأ التلاوة والتكرار</span></a></section>' +
+      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('mushaf', 'ic-head') + '<span>المصاحف</span></h3>' +
+      '<p class="muted">المصحف المعلم للاستماع والتكرار، ومصحف المدينة الورقي بصفحات الطبعة، وتسميع مصحف مكة.</p>' +
+      '<a class="btn primary has-ic" href="#/masahif">' + ic('mushaf') + '<span>افتح المصاحف الثلاثة</span></a>' +
+      '<a class="btn has-ic" href="#/mushaf">' + ic('play') + '<span>المصحف المعلم</span></a>' +
+      '<a class="btn has-ic" href="#/madinah">' + ic('bookStar') + '<span>مصحف المدينة الورقي</span></a>' +
+      '<a class="btn has-ic" href="#/tasmee">' + ic('review') + '<span>تسميع مصحف مكة</span></a></section>' +
       '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>المكتبة الإسلامية الشاملة</span></h3>' +
       '<p class="muted">كتب مرتبة بموضوعها، مع بحث وتصفية.</p>' +
       '<a class="btn primary has-ic" href="#/library">' + ic('library') + '<span>تصفح المكتبة</span></a></section>' +
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('mushaf', 'ic-head') + '<span>مصحف المدينة المنورة</span></h3>' +
-      '<p class="muted">اختر سورة وآيات واضغط عرض: صفحات كبيرة وتفسير ميسر أسفلها.</p>' +
-      '<a class="btn primary has-ic" href="#/madinah">' + ic('mushaf') + '<span>افتح مصحف المدينة</span></a></section>' +
       '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>ترجمات القرآن الكريم</span></h3>' +
       '<p class="muted">معاني القرآن بترجمات معتمدة: يوسف علي وغيرها لعدة لغات.</p>' +
       '<a class="btn primary has-ic" href="#/translations">' + ic('library') + '<span>افتح الترجمات</span></a></section>' +
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('review', 'ic-head') + '<span>تسميع القرآن — مصحف مكة</span></h3>' +
-      '<p class="muted">أخفِ النص وسمّع من حفظك وكشف كلمة كلمة مع صوت للتصحيح.</p>' +
-      '<a class="btn primary has-ic" href="#/tasmee">' + ic('review') + '<span>ابدأ التسميع</span></a></section>' +
       '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
       (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
 
@@ -1992,14 +1995,14 @@
         '#/review', 'مراجعة أخطائي'],
       ['المكتبة والبحث فيها', 'ابحث بعنوان الكتاب أو المؤلف، وصفِّ بالتصنيف والقرن والمستوى. القراءة والتحميل من مصادر مشروعة خارجية.',
         '#/library', 'افتح المكتبة'],
-      ['المصحف المعلم في ٤ خطوات', 'اختر التلاوة، ثم السورة، ثم من آية إلى آية، ثم عدد مرات التكرار. بعدها أخفِ النص وسمّع من حفظك.',
-        '#/mushaf', 'افتح المصحف المعلم'],
+      ['المصاحف الثلاثة', 'المصحف المعلم: اختر الشيخ والسورة والآيات والتكرار واستمع وكرّر. مصحف المدينة الورقي: اختر سورة وآيات واضغط «عرض» فتظهر صفحات الطبعة وبأسفلها التفسير الميسر. تسميع مصحف مكة: أخفِ النص وسمّع واكشف وصحّح.',
+        '#/masahif', 'افتح المصاحف'],
       ['إذاعة القرآن', 'استمع للبث المباشر لإذاعة القرآن الكريم من القاهرة، وتحكّم في مستوى الصوت.',
         '#/radio', 'استمع للإذاعة'],
       ['الأدوات', 'في أعلى صفحة الأدوات زر لكل أداة: اضغط زرها فتظهر وحدها مع شرح فائدتها وكيفية استخدامها. منها تشكيل النصوص العربية وحاسبة المواريث والمعدل التراكمي.',
         '#/tools', 'افتح الأدوات'],
-      ['المصحف والترجمات والتسميع', 'مصحف المدينة المنورة بصفحات كبيرة وتفسير ميسر، وترجمات القرآن المعتمدة لعدة لغات، وتسميع مصحف مكة بإخفاء النص وكشفه كلمة كلمة. ويمكنك تبديل لغة الواجهة من أعلى الصفحة.',
-        '#/madinah', 'افتح مصحف المدينة'],
+      ['ترجمات القرآن ولغة المنصة', 'ترجمات معاني القرآن المعتمدة لعدة لغات منها يوسف علي للإنجليزية، ويمكنك تبديل لغة واجهة المنصة من أعلى الصفحة.',
+        '#/translations', 'افتح الترجمات'],
       ['الملف المحلي والشهادة المحلية', 'تقدمك وشهاداتك على هذا الجهاز فقط، لا على خادم. الشهادة تعليمية محلية، وليست اعتماداً حكومياً أو أكاديمياً، والتحقق منها على جهاز إصدارها.',
         '#/login', 'دخول / ملف محلي'],
       ['اسأل نور', 'اضغط «اسأل نور» واسأل عن أي قسم أو خطوة في المنصة.',
@@ -2023,7 +2026,7 @@
       '</div>' +
       '<ol class="guide-steps">' + steps.map(function (st, i) {
         var stepIcons = ['play', 'trophy', 'review', 'refresh', 'library',
-          'mushaf', 'radio', 'tools', 'cert', 'noor'];
+          'mushaf', 'radio', 'tools', 'globe', 'cert', 'noor'];
         return '<li class="guide-step"><h3 class="has-ic">' + ic(stepIcons[i] || 'guide', 'ic-head') +
           '<span>' + esc(st[0]) + '</span></h3><p>' + esc(st[1]) + '</p>' +
           (st[2]
@@ -2080,6 +2083,7 @@
       if (window.NourLibrary) window.NourLibrary.render(app);
       else app.innerHTML = '<p class="error">المكتبة غير متاحة حالياً.</p>';
     }
+    else if (parts[0] === 'masahif') { if (window.NourMasahif) window.NourMasahif.render(app); }
     else if (parts[0] === 'translations') { if (window.NourTranslations) window.NourTranslations.render(app); }
     else if (parts[0] === 'madinah') { if (window.NourMadinah) window.NourMadinah.render(app); }
     else if (parts[0] === 'tasmee') { if (window.NourTasmee) window.NourTasmee.render(app); }
