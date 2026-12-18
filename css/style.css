@@ -2208,3 +2208,235 @@ body.focus-view .orn-strip,body.focus-view .platform-ticker,body.focus-view .new
 .ticker-enter{animation:ticker-enter .5s ease both}
 @keyframes ticker-enter{from{transform:translateX(12px);opacity:0}to{transform:translateX(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.ticker-enter{animation:none}.ticker-track{transition:none}}
+
+/* ============================================================
+   تجميل 2026-12-18 بطلب صلاح: هيدر بزخارف إسلامية وإطارات
+   زخارف خفيفة وشريط لمحات بارز وتنسيق جمالي للمكونات.
+   حدود محفوظة: مساحة عمل المصحف سادة، وشاشات السؤال
+   والنتيجة والنماذج بلا شريط ولا زخارف مشتتة، وترويسة
+   الهاتف مدمجة والبحث والتدريب في أول عرض.
+   ============================================================ */
+:root {
+  --gold-frame: #C9A227; /* إطارات زخرفية فقط، لا نص على أبيض */
+  --frame-inset: inset 0 0 0 1px rgba(201,162,39,.55), inset 0 0 0 4px rgba(201,162,39,.14);
+}
+
+/* ---------- الهيدر: زخارف إسلامية رائعة ومدمجة ---------- */
+header.site {
+  position: relative;
+  background:
+    var(--pat-dark),
+    linear-gradient(180deg, #0E5240 0%, var(--primary) 55%, #08382B 100%);
+  border-bottom: 3px double var(--gold-frame);
+  box-shadow: 0 4px 18px rgba(11,67,53,.28);
+}
+/* شريط زخرفي علوي رفيع بنقش النجمة الثمانية، بلا زيادة ارتفاع */
+header.site::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 10px;
+  background: var(--strip) center / 56px 20px repeat-x;
+  opacity: .9; pointer-events: none;
+}
+header.site::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 10px;
+  background: var(--strip) center / 56px 20px repeat-x;
+  opacity: .55; pointer-events: none;
+}
+header.site .wrap { position: relative; z-index: 1; }
+/* منطقة الهوية داخل قوس محرابي خفيف بإطار ذهبي رفيع مزدوج */
+.brand {
+  border: 1px solid rgba(201,162,39,.65);
+  box-shadow: var(--frame-inset);
+  border-radius: 64px 64px 14px 14px / 40px 40px 14px 14px;
+  padding: 8px 18px;
+  background: rgba(255,255,255,.04);
+}
+.brand .mark {
+  border: 2px solid var(--gold-frame);
+  border-radius: 50% 50% 14px 14px / 42% 42% 14px 14px;
+  box-shadow: 0 0 0 3px rgba(201,162,39,.25);
+  background: rgba(244,241,231,.08);
+}
+.brand h1 { letter-spacing: .2px; }
+.brand .sub::before, .brand .sub::after {
+  content: ' ◆ '; color: var(--gold-frame); font-size: 10px; vertical-align: middle;
+}
+nav.main a, nav.main button { border-color: rgba(201,162,39,.55); }
+nav.main a:hover, nav.main button:hover { border-color: var(--gold-frame); }
+nav.main a.qa-nav-link { box-shadow: inset 0 0 0 1px rgba(201,162,39,.7); }
+
+/* ---------- شريط «لمحات المنصة»: بارز وجذاب أسفل الهيدر ---------- */
+.platform-ticker {
+  position: relative;
+  background: var(--pat-light), linear-gradient(180deg, #FBF7EA, var(--sand));
+  border: 1.5px solid var(--gold-frame);
+  box-shadow: var(--frame-inset), 0 3px 12px rgba(11,67,53,.14);
+  border-radius: 14px;
+}
+.ticker-label {
+  background: linear-gradient(180deg, #0E5240, var(--primary));
+  color: #fff; border-inline-end: 2px solid var(--gold-frame);
+  padding-inline: 16px; letter-spacing: .2px; white-space: nowrap;
+}
+.ticker-label::before { content: '۞ '; color: var(--gold-light); }
+.ticker-sep { background: var(--gold-frame); box-shadow: 0 0 0 2px rgba(201,162,39,.25); }
+.ticker-hide { border-inline-start: 1.5px solid rgba(201,162,39,.6); background: rgba(255,255,255,.75); }
+
+/* ---------- البطل: قوس وإطار مزدوج ونقش خفيف ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--pat-dark), linear-gradient(180deg, #0E5240, var(--primary) 60%, #08382B);
+  border: 2px solid var(--gold-frame);
+  box-shadow: var(--frame-inset), 0 8px 26px rgba(11,67,53,.30);
+  border-radius: 88px 88px 16px 16px / 52px 52px 16px 16px;
+}
+.hero h2::after {
+  content: '◆ ۞ ◆'; display: block; margin-top: 2px;
+  color: var(--gold-light); font-size: 15px; letter-spacing: 6px; line-height: 1.6;
+}
+.stat-chip { border-color: rgba(201,162,39,.65); box-shadow: inset 0 0 0 1px rgba(201,162,39,.25); }
+.stat-chip b::before { content: '◆ '; color: var(--gold-dark); font-size: 13px; vertical-align: middle; }
+.stat-chip b::after { content: ' ◆'; color: var(--gold-dark); font-size: 13px; vertical-align: middle; }
+
+/* ---------- إطارات زخارف خفيفة حول المكونات الرئيسية ---------- */
+.qa-entry-card, .learn-entry, .path-finder, .home-intro {
+  position: relative;
+  border: 1.5px solid var(--gold-frame);
+  box-shadow: var(--frame-inset), 0 5px 18px rgba(11,67,53,.16);
+}
+.qa-entry-card {
+  background: var(--pat-dark), linear-gradient(180deg, #0E5240, var(--primary) 65%, #08382B);
+  border-radius: 72px 72px 16px 16px / 46px 46px 16px 16px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.qa-entry-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--frame-inset), 0 10px 26px rgba(11,67,53,.30);
+}
+.qa-entry-star {
+  display: inline-grid; place-items: center;
+  width: 56px; height: 56px; margin-inline: auto;
+  border: 2px solid var(--gold-frame); border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(201,162,39,.22);
+  background: rgba(244,241,231,.08);
+}
+.qa-entry-cta { border-color: var(--gold-frame); box-shadow: inset 0 0 0 1px rgba(201,162,39,.55); }
+.learn-entry, .path-finder, .home-intro {
+  background: var(--pat-light), #fff;
+  border-radius: 48px 48px 16px 16px / 32px 32px 16px 16px;
+}
+.learn-entry h3, .path-finder h3, .home-intro h3 { text-align: center; }
+.learn-entry h3::after, .path-finder h3::after, .home-intro h3::after {
+  content: ''; display: block; width: 120px; height: 10px; margin: 6px auto 0;
+  background: var(--strip) center / 56px 20px repeat-x; opacity: .8;
+}
+
+/* عناوين الأقسام: زخرفة جانبية خفيفة وخط ذهبي */
+body:not(.focus-view) main > h2 { text-align: center; }
+body:not(.focus-view) main > h2::after {
+  content: ''; display: block; width: min(220px, 70%); height: 12px; margin: 6px auto 0;
+  background: var(--strip) center / 56px 20px repeat-x; opacity: .85;
+}
+.cat-section {
+  position: relative;
+  border: 1.5px solid var(--gold-frame);
+  box-shadow: var(--frame-inset), 0 4px 16px rgba(11,67,53,.12);
+  border-radius: 56px 56px 16px 16px / 36px 36px 16px 16px;
+  background: var(--pat-light), #fff;
+}
+.cat-head {
+  border: 1.5px solid var(--gold-frame);
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.45);
+  border-radius: 40px 40px 12px 12px / 26px 26px 12px 12px;
+  background: var(--pat-dark), linear-gradient(180deg, #0E5240, var(--primary));
+}
+.cat-count { border-color: var(--gold-frame); }
+
+/* بطاقات المسابقات: إطار رفيع وزاوية مزخرفة خفيفة بلا إثقال */
+.card {
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(201,162,39,.75);
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.22), 0 2px 8px rgba(33,48,43,.09);
+  border-radius: 40px 40px 14px 14px / 26px 26px 14px 14px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card::before {
+  content: ''; position: absolute; inset: 3px; pointer-events: none; opacity: .5;
+  background:
+    var(--corner-tr) top right / 30px 30px no-repeat,
+    var(--corner-tl) top left / 30px 30px no-repeat;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.4), 0 8px 22px rgba(11,67,53,.18);
+}
+.card .icon {
+  border: 1.5px solid var(--gold-frame);
+  border-radius: 50% 50% 12px 12px / 42% 42% 12px 12px;
+  box-shadow: 0 0 0 3px rgba(201,162,39,.18);
+  background: var(--pat-light), var(--sand);
+}
+.badge { border-color: rgba(201,162,39,.7); }
+.card .btn { position: relative; z-index: 1; }
+
+/* الأدوات والشروح: إطارات خفيفة متناسقة */
+.tool-card, .lt-acc, .lesson-card {
+  border: 1px solid rgba(201,162,39,.7);
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.2), 0 2px 8px rgba(33,48,43,.08);
+  border-radius: 36px 36px 14px 14px / 24px 24px 14px 14px;
+}
+.tool-card h3, .lesson-head {
+  border: 1.5px solid var(--gold-frame);
+  border-radius: 28px 28px 12px 12px / 20px 20px 12px 12px;
+  background: var(--pat-dark), linear-gradient(180deg, #0E5240, var(--primary));
+}
+.toolbar input[type="search"] {
+  border: 1.5px solid var(--gold-frame);
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.25);
+  border-radius: 999px;
+}
+.chip { border-color: rgba(201,162,39,.65); }
+.chip.active { border-color: var(--gold-frame); box-shadow: inset 0 0 0 1px rgba(201,162,39,.6); }
+
+/* التذييل: نقش خفيف وشريط زخرفي علوي */
+footer.site {
+  position: relative;
+  background: var(--pat-dark), linear-gradient(180deg, var(--primary), #08382B);
+  border-top: 3px double var(--gold-frame);
+}
+footer.site::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 10px;
+  background: var(--strip) center / 56px 20px repeat-x; opacity: .7; pointer-events: none;
+}
+.orn-strip { opacity: .8; }
+
+/* حدود صريحة: المصحف سادة، والسؤال والنتيجة والنماذج بلا زخرفة مشتتة */
+.qa-plain, .qa-plain .qa-panel, .qa-plain .qa-tasmee, .qa-plain .qa-quran-box {
+  background: #fff; background-image: none; box-shadow: none;
+}
+.qa-plain::before, .qa-plain .qa-panel::before { content: none; }
+.quiz-box, .result-panel { background-image: none; }
+.quiz-box::before, .result-panel::before { content: none; }
+body.focus-view .hero h2::after, body.focus-view main > h2::after { content: none; }
+
+/* الهاتف: هيدر مدمج والبحث والتدريب في أول عرض */
+@media (max-width: 640px) {
+  header.site { padding: 8px 0 0; }
+  .brand {
+    min-height: 52px; height: auto; padding: 4px 12px;
+    border-radius: 40px 40px 12px 12px / 26px 26px 12px 12px;
+  }
+  .hero { border-radius: 56px 56px 14px 14px / 36px 36px 14px 14px; }
+  .hero h2::after { display: none; } /* حماية أول عرض: البحث والتدريب أولاً */
+  .qa-entry-card { border-radius: 48px 48px 14px 14px / 32px 32px 14px 14px; }
+  .cat-section { border-radius: 40px 40px 14px 14px / 28px 28px 14px 14px; }
+  .card { border-radius: 32px 32px 12px 12px / 22px 22px 12px 12px; }
+  .ticker-label { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .qa-entry-card { transition: none; }
+  .card:hover, .qa-entry-card:hover { transform: none; }
+}
+@media print {
+  header.site::before, header.site::after, footer.site::before,
+  .card::before, .hero h2::after { content: none; }
+}
