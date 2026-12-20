@@ -276,49 +276,33 @@
     var list = filtered();
     var shown = state.showAll ? list : list.slice(0, PAGE);
 
-    var chips = QUICK.map(function (q) {
-      var n = q.cat === '__fav__' ? favSet.length
-        : q.cat ? (cnt[q.cat] || 0) : total;
-      return '<button type="button" class="chip' + (state.cat === q.cat ? ' active' : '') +
-        '" data-lib-chip="' + esc(q.cat) + '" aria-pressed="' +
-        (state.cat === q.cat ? 'true' : 'false') + '">' + esc(q.label) +
-        ' <span class="lib-chip-count">' + num(n) + '</span></button>';
-    }).join('');
-
     var catOptions = CATS.filter(function (c) { return cnt[c]; })
       .map(function (c) { return { value: c, label: c + ' (' + num(cnt[c]) + ')' }; });
 
     el.innerHTML =
       '<section class="lib-hero panel">' +
       '<h2>۞ المكتبة الإسلامية الشاملة</h2>' +
-      '<p>فهرس منظم لـ<b>' + num(total) + ' كتاباً</b> من أمهات كتب التراث في كل فروع المعرفة، ' +
-      'واهتمام خاص بالكتب الدينية مقسمة بموضوعها: قرآن وتفسير وتجويد وقراءات وحديث وسيرة وفقه وعقيدة وتزكية وأذكار، ' +
-      'إلى جانب التاريخ واللغة والأدب والعلوم والطب والفلك والفلسفة والتربية والمعاجم.</p>' +
-      '<p class="muted">ابحث بالعنوان أو المؤلف، أو صفِّ بالتصنيف والموضوع والقرن والمستوى. ' +
-      'القراءة والتحميل من مصادر مشروعة خارجية (المكتبة الشاملة، المكتبة الوقفية، أرشيف الإنترنت) وحقوق الطبعات لأصحابها؛ ' +
-      'والمكتبة للاطلاع والتعلم وليست فتوى.</p>' +
-      '<div class="lib-cat-counts">' + CATS.filter(function (c) { return cnt[c]; })
-        .map(function (c) {
-          return '<button type="button" class="lib-cat-count" data-lib-chip="' + esc(c) +
-            '"><b>' + num(cnt[c]) + '</b>' + esc(c) + '</button>';
-        }).join('') + '</div></section>' +
+      '<p>فهرس منظم لـ<b>' + num(total) + ' كتاباً</b> مرتبة بموضوعها، واهتمام خاص بالكتب الدينية.</p>' +
+      '<p class="muted">القراءة من مصادر مشروعة خارجية، وحقوق الطبعات لأصحابها؛ والمكتبة للتعلم وليست فتوى.</p>' +
+'</section>' +
 
       '<section class="panel lib-controls" aria-label="بحث المكتبة وفلاترها">' +
       '<div class="field"><label for="libSearch">ابحث في المكتبة</label>' +
       '<input type="search" id="libSearch" placeholder="عنوان الكتاب أو المؤلف أو كلمة من الوصف…" ' +
       'value="' + esc(state.q) + '" aria-label="بحث في المكتبة بالعنوان أو المؤلف"></div>' +
-      '<div class="chips lib-quick" role="group" aria-label="تصنيفات دينية سريعة">' + chips + '</div>' +
       '<div class="lib-filters">' +
       '<div class="field"><label for="libCat">التصنيف الرئيسي</label>' +
-      '<select id="libCat">' + optionsHTML(catOptions, state.cat === '__fav__' ? '' : state.cat, 'كل التصنيفات') + '</select></div>' +
+      '<select id="libCat" class="combo">' + optionsHTML(
+        [{ value: '__fav__', label: 'المفضلة (' + num(favSet.length) + ')' }].concat(catOptions),
+        state.cat, 'كل التصنيفات') + '</select></div>' +
       '<div class="field"><label for="libSub">الموضوع الفرعي</label>' +
-      '<select id="libSub">' + optionsHTML(subOptions(), state.sub, 'كل الموضوعات') + '</select></div>' +
+      '<select id="libSub" class="combo">' + optionsHTML(subOptions(), state.sub, 'كل الموضوعات') + '</select></div>' +
       '<div class="field"><label for="libCentury">قرن وفاة المؤلف</label>' +
-      '<select id="libCentury">' + optionsHTML(centuryOptions(), state.century, 'كل القرون') + '</select></div>' +
+      '<select id="libCentury" class="combo">' + optionsHTML(centuryOptions(), state.century, 'كل القرون') + '</select></div>' +
       '<div class="field"><label for="libLevel">المستوى المناسب</label>' +
-      '<select id="libLevel">' + optionsHTML(['مبتدئ', 'متوسط', 'متقدم'], state.level, 'كل المستويات') + '</select></div>' +
+      '<select id="libLevel" class="combo">' + optionsHTML(['مبتدئ', 'متوسط', 'متقدم'], state.level, 'كل المستويات') + '</select></div>' +
       '<div class="field"><label for="libSort">ترتيب النتائج</label>' +
-      '<select id="libSort">' + optionsHTML([
+      '<select id="libSort" class="combo">' + optionsHTML([
         { value: 'fame', label: 'الأشهر أولاً' },
         { value: 'alpha', label: 'أبجدي بالعنوان' },
         { value: 'oldest', label: 'الأقدم تأليفاً' },
@@ -383,13 +367,6 @@
     });
 
     el.onclick = function (ev) {
-      var chip = ev.target.closest('[data-lib-chip]');
-      if (chip) {
-        state.cat = chip.getAttribute('data-lib-chip');
-        state.sub = ''; state.showAll = false;
-        draw(el);
-        return;
-      }
       var favBtn = ev.target.closest('[data-lib-fav]');
       if (favBtn) {
         toggleFav(favBtn.getAttribute('data-lib-fav'));

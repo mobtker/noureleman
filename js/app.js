@@ -467,7 +467,7 @@
   }
 
   /* ---------------- home ---------------- */
-  var homeState = { q: '', cat: 'الكل' };
+  var homeState = { q: '', cat: 'الكل', sort: 'order' };
   function viewHome() {
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
@@ -481,11 +481,18 @@
       '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
       '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
       '<a class="btn primary home-train-btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span data-i18n="guest_try">جرّب جولة كضيف</span></a></div>' +
-      '<div class="chips home-chips">' + CATEGORIES.map(function (c) {
-        return '<button type="button" class="chip' + (homeState.cat === c ? ' active' : '') +
-          '" data-cat="' + esc(c) + '" aria-pressed="' + (homeState.cat === c ? 'true' : 'false') + '">' +
-          ic(CAT_ICONS[c] || 'star8', 'ic-chip') + '<span>' + esc(c) + '</span></button>';
-      }).join('') + '</div>' +
+      '<div class="home-filters">' +
+      '<div class="field combo-field"><label for="homeCat">تصنيف المسابقات</label>' +
+      '<select id="homeCat" class="combo">' + CATEGORIES.map(function (c) {
+        return '<option value="' + esc(c) + '"' + (homeState.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+      }).join('') + '</select></div>' +
+      '<div class="field combo-field"><label for="homeSort">فرز المسابقات</label>' +
+      '<select id="homeSort" class="combo">' +
+      '<option value="order"' + (homeState.sort === 'order' ? ' selected' : '') + '>الترتيب المعتمد</option>' +
+      '<option value="most"' + (homeState.sort === 'most' ? ' selected' : '') + '>الأكثر أسئلة</option>' +
+      '<option value="fewest"' + (homeState.sort === 'fewest' ? ' selected' : '') + '>الأقل أسئلة</option>' +
+      '<option value="name"' + (homeState.sort === 'name' ? ' selected' : '') + '>الاسم أبجدياً</option>' +
+      '</select></div></div>' +
       '<p class="home-stats">' + cnt(visible.length, 'competition') + ' · ' +
       cnt(catalog.totalQuestions, 'question') + ' · ' + cnt(totalLevels, 'level') +
       ' و' + cntWord(totalLevels, 'station') + '</p></section>' +
@@ -499,20 +506,15 @@
       '</div></section>' +
       /* بطاقات الأقسام: جملة واحدة قصيرة لكل بطاقة */
       '<nav class="section-grid" aria-label="أقسام المنصة">' +
-      sectionCard('<h3>المسابقات</h3><p>اختر مسابقة ومستوى وابدأ.</p>',
-        'button type="button" data-scroll-comps', 'trophy') +
       sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library') +
       sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
       sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools') +
-      sectionCard('<h3>الدليل</h3><p>خطوات قصيرة وفيديو تعريفي.</p>', 'a href="#/guide"', 'guide') +
       sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة لعدة لغات.</p>', 'a href="#/translations"', 'library') +
-      sectionCard('<h3>اسأل نور</h3><p>اسأل عن أي قسم في المنصة.</p>',
-        'button type="button" data-noor-open', 'noor') +
       '</nav>' +
       /* المسار الأنسب: مختصر، قبل بطاقات المسابقات */
       '<section class="path-finder panel" aria-labelledby="pathFinderTitle">' +
       '<h3 id="pathFinderTitle">المسار الأنسب</h3>' +
-      '<p class="muted center">اختر هدفك وفئتك ووقتك، ونقترح عليك تدريباً مناسباً.</p>' +
+      '<p class="muted center">اختر هدفك وفئتك ووقتك.</p>' +
       '<div class="path-fields">' +
       '<div class="field"><label class="path-label" for="pathGoal">الهدف</label>' +
       '<select id="pathGoal">' +
@@ -532,8 +534,7 @@
       '<select id="pathMinutes">' +
       '<option value="5">نحو ٥ دقائق</option><option value="10">نحو ١٠ دقائق</option>' +
       '<option value="20">نحو ٢٠ دقيقة</option></select></div></div>' +
-      '<p class="row"><button type="button" class="btn primary" id="pathSuggestBtn">اقترح المسار</button>' +
-      '<button type="button" class="btn" id="pathSkipBtn">تخطَّي الاقتراح</button></p>' +
+      '<p class="row"><button type="button" class="btn primary" id="pathSuggestBtn">اقترح المسار</button></p>' +
       '<div id="pathResult" aria-live="polite"></div></section>' +
       '<div id="compGrid"></div>';
     app.innerHTML = html;
@@ -572,7 +573,12 @@
       });
       document.getElementById('compGrid').innerHTML = order.map(function (cat) {
         var items = list.filter(function (c) { return c.category === cat; })
-          .sort(function (a, b) { return compOrder(a) - compOrder(b); });
+          .sort(function (a, b) {
+            if (homeState.sort === 'most') return b.questions - a.questions;
+            if (homeState.sort === 'fewest') return a.questions - b.questions;
+            if (homeState.sort === 'name') return a.name.localeCompare(b.name, 'ar');
+            return compOrder(a) - compOrder(b);
+          });
         if (!items.length) return '';
         return '<section class="cat-section" style="--cat-color:' +
           esc(CATEGORY_COLORS[cat] || '#0e5a3c') + '">' +
@@ -586,10 +592,11 @@
     document.getElementById('searchBox').addEventListener('input', function (e) {
       homeState.q = e.target.value.trim(); drawGrid();
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
-      chip.addEventListener('click', function () {
-        homeState.cat = chip.getAttribute('data-cat'); viewHome();
-      });
+    document.getElementById('homeCat').addEventListener('change', function (e) {
+      homeState.cat = e.target.value; drawGrid();
+    });
+    document.getElementById('homeSort').addEventListener('change', function (e) {
+      homeState.sort = e.target.value; drawGrid();
     });
     wirePlatformTicker();
     wireNoorButtons(app);
@@ -610,11 +617,6 @@
               '<span class="badge">' + (p.hasLessons ? 'شرح وتدريب' : 'اختبار مباشر') + '</span></li>';
           }).join('') + '</ul>'
         : '<p class="muted">لا اقتراح متاحاً الآن؛ اختر من بطاقات المسابقات أسفل.</p>';
-    });
-    document.getElementById('pathSkipBtn').addEventListener('click', function () {
-      document.getElementById('pathResult').innerHTML = '';
-      var grid = document.getElementById('compGrid');
-      if (grid) grid.scrollIntoView({ block: 'start' });
     });
   }
 
@@ -1554,22 +1556,6 @@
       '<p class="muted center">أدوات تعمل مباشرة في متصفحك، بلا حساب.</p>' +
       '<div class="tools-grid">' +
 
-      /* مدخلا إذاعة القرآن الكريم المصرية والمصحف المعلم قبل بقية الأدوات */
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('radio', 'ic-head') + '<span>إذاعة القرآن الكريم المصرية</span></h3>' +
-      '<p class="muted">البث المباشر من القاهرة داخل المنصة.</p>' +
-      '<a class="btn primary has-ic" href="#/radio">' + ic('play') + '<span>استمع للبث المباشر</span></a></section>' +
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('mushaf', 'ic-head') + '<span>المصاحف</span></h3>' +
-      '<p class="muted">المصحف المعلم للاستماع والتكرار، ومصحف المدينة الورقي بصفحات الطبعة، وتسميع مصحف مكة.</p>' +
-      '<a class="btn primary has-ic" href="#/masahif">' + ic('mushaf') + '<span>افتح المصاحف الثلاثة</span></a>' +
-      '<a class="btn has-ic" href="#/mushaf">' + ic('play') + '<span>المصحف المعلم</span></a>' +
-      '<a class="btn has-ic" href="#/madinah">' + ic('bookStar') + '<span>مصحف المدينة الورقي</span></a>' +
-      '<a class="btn has-ic" href="#/tasmee">' + ic('review') + '<span>تسميع مصحف مكة</span></a></section>' +
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>المكتبة الإسلامية الشاملة</span></h3>' +
-      '<p class="muted">كتب مرتبة بموضوعها، مع بحث وتصفية.</p>' +
-      '<a class="btn primary has-ic" href="#/library">' + ic('library') + '<span>تصفح المكتبة</span></a></section>' +
-      '<section class="tool-card tool-entry"><h3 class="has-ic">' + ic('library', 'ic-head') + '<span>ترجمات القرآن الكريم</span></h3>' +
-      '<p class="muted">معاني القرآن بترجمات معتمدة: يوسف علي وغيرها لعدة لغات.</p>' +
-      '<a class="btn primary has-ic" href="#/translations">' + ic('library') + '<span>افتح الترجمات</span></a></section>' +
       '<h3 class="tools-group-title">أدوات إسلامية وعلمية</h3>' +
       (window.NourLearn && window.NourLearn.toolsHTML ? window.NourLearn.toolsHTML() : '') +
 
@@ -1702,9 +1688,12 @@
     var grid = app.querySelector('.tools-grid');
     var bar = document.createElement('div');
     bar.className = 'tool-picker';
-    bar.innerHTML = '<div class="field tool-picker-search"><label for="toolSearch">ابحث عن أداة</label>' +
-      '<input type="search" id="toolSearch" placeholder="مثال: تشكيل، مواريث، معدل…"></div>' +
-      '<div class="tool-picker-btns" role="tablist" aria-label="اختر أداة"></div>';
+    bar.innerHTML = '<div class="tool-picker-top">' +
+      '<div class="field combo-field"><label for="toolCombo">اختر أداة</label>' +
+      '<select id="toolCombo" class="combo"></select></div>' +
+      '<div class="field tool-picker-search"><label for="toolSearch">ابحث عن أداة</label>' +
+      '<input type="search" id="toolSearch" placeholder="مثال: تشكيل، مواريث، معدل…"></div></div>' +
+      '<div class="tool-picker-btns" role="tablist" aria-label="أزرار الأدوات"></div>';
     var stage = document.createElement('div');
     stage.className = 'tool-stage';
     grid.parentNode.insertBefore(bar, grid);
@@ -1738,7 +1727,15 @@
       btnsHost.appendChild(btn);
       return { card: card, btn: btn, title: title };
     });
+    var combo = bar.querySelector('#toolCombo');
+    items.forEach(function (it, i) {
+      var opt = document.createElement('option');
+      opt.value = String(i); opt.textContent = it.title;
+      combo.appendChild(opt);
+    });
+    combo.addEventListener('change', function () { show(Number(combo.value) || 0, true); });
     function show(idx, push) {
+      combo.value = String(idx);
       items.forEach(function (it, j) {
         it.card.style.display = j === idx ? '' : 'none';
         it.btn.classList.toggle('primary', j === idx);
