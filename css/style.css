@@ -3410,3 +3410,37 @@ footer.site .footer-rights{color:#cfe3d2;font-size:14.5px}
   .comp-title-icon{width:54px;height:54px}
   .ic-comp-title{width:32px;height:32px}
 }
+
+/* ===== إصلاح الشريط الإخباري (طلب صلاح) =====
+   لا خلفية سوداء/داكنة تحت المسميات أو شارة أخبار المنصة:
+   خلفية كريمية هادئة فاتحة موحدة، والمسمى أكبر بارز أحمر،
+   والحركة تلقائية مستمرة looping من يسار المستخدم إلى يمينه. */
+.news-ticker{background:#fff8e6!important;color:#0033cc}
+.tick-badge{
+  background:transparent!important;color:#c00000!important;
+  font-size:19px;font-weight:900;letter-spacing:0;
+  border-inline-end:2px solid rgba(201,168,106,.65);
+  box-shadow:none!important;text-shadow:none!important;
+}
+.tick-item{background:transparent!important;font-size:17.5px}
+.tick-label{
+  background:transparent!important;color:#c00000!important;
+  font-size:20px;font-weight:900;line-height:1.5;
+  box-shadow:none!important;text-shadow:none!important;
+}
+.tick-desc{background:transparent!important;color:#0033cc!important;font-size:17px;font-weight:800}
+.tick-track{
+  animation:tick-move-left-to-right 48s linear infinite!important;
+  animation-play-state:running;will-change:transform;
+}
+.news-ticker:hover .tick-track,.news-ticker:focus-within .tick-track,
+.news-ticker.tick-paused .tick-track{animation-play-state:paused!important}
+@media (max-width:560px){
+  .tick-badge{font-size:16px;padding:6px 9px}
+  .tick-label{font-size:18px}
+  .tick-desc{font-size:15.5px}
+  .tick-item{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tick-track{animation:none!important}
+}
