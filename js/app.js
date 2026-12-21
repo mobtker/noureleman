@@ -280,7 +280,7 @@
         '<div><strong>نور الإيمان والمعرفة</strong><span>افهم، تدرّب، وارتقِ</span></div></div>');
     }
     var links = document.querySelectorAll('.footer-links a');
-    var footIcons = { '#/login': 'user', '#/dashboard': 'grid', '#/verify': 'cert',
+    var footIcons = { '#/login': 'user', '#/login/register': 'user', '#/login/login': 'lock', '#/dashboard': 'grid', '#/verify': 'cert',
       '#/guide': 'guide', '#/privacy': 'shield', '#/sources': 'scroll', '#/about': 'info' };
     Array.prototype.forEach.call(links, function (a) {
       if (a.getAttribute('data-ic-done')) return;
@@ -486,17 +486,25 @@
         '<a class="btn primary has-ic" href="#/dashboard">' + ic('user') + '<span>متابعة ملفي وتقدّمي</span></a>' +
         '<a class="btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span>ابدأ جولة الآن</span></a>' +
         '</div></section>'
-      : '<section class="invite-card" aria-label="دعوة للتسجيل أو الدخول كضيف">' +
+      : '<section class="invite-card identity-card" aria-label="تحديد هوية المستخدم">' +
         '<span class="invite-icon" aria-hidden="true">' + ic('user', 'ic-section') + '</span>' +
-        '<h3>ابدأ رحلتك</h3>' +
-        '<p>سجّل ملفاً محلياً لحفظ تقدّمك وشهاداتك على جهازك، أو ادخل كضيف للتجربة فوراً.</p>' +
-        '<div class="invite-actions">' +
-        '<a class="btn primary has-ic" href="#/login">' + ic('user') + '<span>تسجيل ملف محلي</span></a>' +
-        '<a class="btn guest-btn has-ic" href="#/play/quran/part_30">' + ic('signpost') + '<span>الدخول كضيف</span></a>' +
+        '<h3>حدّد هويتك</h3>' +
+        '<p>هل تسجّل حساباً جديداً، أم تدخل لحساب مسجل سابقاً، أم تدخل كضيف؟</p>' +
+        '<div class="identity-options">' +
+        '<a class="identity-option tone-emerald" href="#/login/register">' +
+        '<span class="identity-ic" aria-hidden="true">' + ic('user', 'ic-section') + '</span>' +
+        '<strong>تسجيل حساب جديد</strong><span>ملف محلي جديد لحفظ تقدّمك وشهاداتك.</span></a>' +
+        '<a class="identity-option tone-sand" href="#/login/login">' +
+        '<span class="identity-ic" aria-hidden="true">' + ic('lock', 'ic-section') + '</span>' +
+        '<strong>دخول لحساب مسجل سابقاً</strong><span>ادخل باسمك وكلمة مرور ملفك المحلي.</span></a>' +
+        '<a class="identity-option tone-blue" href="#/play/quran/part_30">' +
+        '<span class="identity-ic" aria-hidden="true">' + ic('signpost', 'ic-section') + '</span>' +
+        '<strong>الدخول كضيف</strong><span>جرّب جولة فوراً بلا حساب.</span></a>' +
         '</div>' +
-        '<p class="invite-note">التسجيل محلي على هذا الجهاز ولا حساب مركزي بعد؛ وجولة الضيف لا تُحفظ ولا تفتح مستوى ولا تُصدر شهادة.</p>' +
+        '<p class="invite-note">الحساب محلي على هذا الجهاز ولا حساب مركزي بعد؛ والضيف لا يحفظ ولا يفتح مستوى ولا يصدر شهادة.</p>' +
         '</section>';
-    /* ترتيب ما تحت الهيدر كما في لقطة صلاح: دعوة، ثم بحث وتصنيف وفرز،
+    /* ترتيب الواجهة بطلب صلاح: تحديد هوية المستخدم، ثم معلومات تعريفية
+       عن المنصة ومحتواها (بحث وتصنيف وفرز، مصاحف، بطاقات بأعداد، مسابقات)،
        بلا عنوان أو شعار أو أرقام مكررة مع الهيدر والشريط الإخباري. */
     var html =
       '<section class="hero hero-compact">' +
@@ -523,14 +531,26 @@
       sectionCard('<h3>المصحف المعلم</h3><p>استمع وكرّر آيةً آية.</p>', 'a href="#/mushaf"', 'mushaf', 'emerald') +
       sectionCard('<h3>مصحف المدينة الورقي</h3><p>صفحات المصحف كما في الطبعة.</p>', 'a href="#/madinah"', 'bookStar', 'teal') +
       sectionCard('<h3>تسميع مصحف مكة</h3><p>سمّع واكشف وصحّح.</p>', 'a href="#/tasmee"', 'review', 'mint') +
-      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة.</p>', 'a href="#/translations"', 'globe', 'blue') +
+      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>18 ترجمة معتمدة لمعاني القرآن.</p>', 'a href="#/translations"', 'globe', 'blue') +
       sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio', 'amber') +
       '</div></section>' +
       /* بطاقات الأقسام: جملة واحدة قصيرة لكل بطاقة */
-      '<nav class="section-grid" aria-label="أقسام المنصة">' +
-      sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library', 'sand') +
-      sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools', 'violet') +
-      '</nav>' +
+      '<section class="home-about" aria-label="عن المنصة ومحتواها">' +
+      '<h3 class="home-about-title">عن المنصة ومحتواها</h3>' +
+      '<div class="home-stats">' +
+      '<div class="home-stat"><b>' + num(visible.length) + '</b><span>مسابقة</span></div>' +
+      '<div class="home-stat"><b>' + num(catalog.totalQuestions) + '</b><span>سؤال</span></div>' +
+      '<div class="home-stat"><b>' + num(totalLevels) + '</b><span>مستوى ومحطة</span></div>' +
+      '<div class="home-stat"><b>263</b><span>كتاباً في المكتبة</span></div>' +
+      '<div class="home-stat"><b>18</b><span>ترجمة لمعاني القرآن</span></div>' +
+      '</div>' +
+      '<nav class="section-grid home-about-grid" aria-label="أقسام المنصة">' +
+      sectionCard('<h3>المسابقات</h3><p>' + num(visible.length) + ' مسابقة و' + num(catalog.totalQuestions) + ' سؤال بمستويات متدرجة.</p>', 'button type="button" data-scroll-comps', 'trophy', 'emerald') +
+      sectionCard('<h3>المكتبة</h3><p>263 كتاباً مرتباً بموضوعه.</p>', 'a href="#/library"', 'library', 'sand') +
+      sectionCard('<h3>الأدوات</h3><p>أدوات طالب العلم: أذكار وقبلة وحاسبات وتشكيل.</p>', 'a href="#/tools"', 'tools', 'violet') +
+      sectionCard('<h3>اسأل نور</h3><p>بوت يجيبك عن أقسام المنصة وخطواتها.</p>', 'button type="button" data-noor-open', 'noor', 'blue') +
+      sectionCard('<h3>الدليل</h3><p>خطوات قصيرة وفيديو تعريفي بالمنصة.</p>', 'a href="#/guide"', 'guide', 'teal') +
+      '</nav></section>' +
       /* المسار الأنسب: مختصر، قبل بطاقات المسابقات */
       '<section class="path-finder panel" aria-labelledby="pathFinderTitle">' +
       '<h3 id="pathFinderTitle">المسار الأنسب</h3>' +
@@ -730,7 +750,7 @@
       if (!user && !data.isFirstLevel) {
         app.innerHTML = '<div class="panel center"><h2>' + esc(comp.name) + '</h2>' +
           '<p class="guest-limit-note">' + GUEST_LIMIT_TEXT + '</p>' + preRoundNotice(null) +
-          '<p class="row" style="justify-content:center"><a class="btn primary" href="#/login">إنشاء ملف محلي</a>' +
+          '<p class="row" style="justify-content:center"><a class="btn primary" href="#/login/register">إنشاء ملف محلي</a>' +
           '<a class="btn" href="#/comp/' + esc(comp.slug) + '">مستويات المسابقة</a></p></div>';
         return;
       }
@@ -1218,20 +1238,25 @@
   }
 
   /* ---------------- login / register ---------------- */
-  function viewLogin() {
+  function viewLogin(mode) {
+    mode = mode === 'register' ? 'register' : 'login';
+    var isReg = mode === 'register';
     app.innerHTML = '<div class="panel" style="max-width:520px;margin-inline:auto">' +
-      '<h2>ملف المتسابق' + localBadge() + '</h2>' +
+      '<h2>' + (isReg ? 'تسجيل حساب جديد' : 'دخول لحساب مسجل سابقاً') + localBadge() + '</h2>' +
       '<p class="muted">ملفك ونتائجك وشهاداتك تُحفظ على هذا الجهاز فقط في هذه النسخة، ' +
       'ولا يراها أحد غير من يستخدم هذا الجهاز، وكلمة المرور تُحفظ كبصمة مملّحة لا بصيغتها الأصلية. ' +
       'استخدم اسماً مستعاراً إن شئت، ولا سيما للأطفال. تفاصيل ما يُجمع في <a href="#/privacy">صفحة الخصوصية</a>.</p>' +
       '<form id="loginForm"><div class="field"><label for="nameInput">الاسم</label>' +
       '<input id="nameInput" required autocomplete="username"></div>' +
       '<div class="field"><label for="passInput">كلمة المرور</label>' +
-      '<input id="passInput" type="password" required autocomplete="current-password"></div>' +
+      '<input id="passInput" type="password" required autocomplete="' + (isReg ? 'new-password' : 'current-password') + '"></div>' +
       '<p class="error" id="loginError" hidden></p>' +
-      '<p class="row"><button type="submit" class="btn primary" data-mode="login">تسجيل الدخول</button>' +
-      '<button type="submit" class="btn" data-mode="register">إنشاء ملف جديد</button></p></form></div>';
-    var mode = 'login';
+      '<p class="row"><button type="submit" class="btn primary" data-mode="' + mode + '">' +
+      (isReg ? 'إنشاء الحساب المحلي' : 'تسجيل الدخول') + '</button></p>' +
+      '<p class="center">' + (isReg
+        ? 'عندك حساب مسجل سابقاً؟ <a href="#/login/login">ادخل لحسابك</a>'
+        : 'ليس عندك حساب بعد؟ <a href="#/login/register">سجّل حساباً جديداً</a>') +
+      ' · أو <a href="#/play/quran/part_30">ادخل كضيف</a></p></form></div>';
     Array.prototype.forEach.call(document.querySelectorAll('#loginForm button[type=submit]'), function (b) {
       b.addEventListener('click', function () { mode = b.getAttribute('data-mode'); });
     });
@@ -2114,7 +2139,7 @@
     if (parts[0] === '' ) viewHome();
     else if (parts[0] === 'comp') viewComp(parts[1]);
     else if (parts[0] === 'play') viewPlay(parts[1], parts[2]);
-    else if (parts[0] === 'login') viewLogin();
+    else if (parts[0] === 'login') viewLogin(parts[1]);
     else if (parts[0] === 'dashboard') viewDashboard();
     else if (parts[0] === 'leaderboard') viewLeaderboard();
     else if (parts[0] === 'tools') { viewTools(); }
