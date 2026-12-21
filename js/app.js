@@ -1584,7 +1584,7 @@
             (it.noor ? ' data-noor-open' : '') +
             (ext ? ' target="_blank" rel="noopener"' : '') +
             (hidden ? ' tabindex="-1"' : '') + '>' +
-            '<strong class="tick-label">' + esc(it.label) + ':</strong> ' +
+            '<strong class="tick-name-label">' + esc(it.label) + ':</strong> ' +
             '<span class="tick-desc">' + esc(it.text) + '</span></a>' +
             '<span class="tick-sep" aria-hidden="true">◆</span>';
         }).join('') + '</div>';
@@ -1602,9 +1602,17 @@
       try { sessionStorage.setItem('nurquiz:newsTickerClosed', '1'); } catch (e) { /* ignore */ }
     });
     var viewport = host.querySelector('.tick-viewport');
+    var resumeTimer = null;
     viewport.addEventListener('touchstart', function () {
+      if (resumeTimer) clearTimeout(resumeTimer);
       host.classList.add('tick-paused');
     }, { passive: true });
+    function resumeTicker() {
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { host.classList.remove('tick-paused'); }, 1200);
+    }
+    viewport.addEventListener('touchend', resumeTicker, { passive: true });
+    viewport.addEventListener('touchcancel', resumeTicker, { passive: true });
   }
 
   /* ---------------- useful tools (أدوات مفيدة) ---------------- */

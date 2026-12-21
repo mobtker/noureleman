@@ -848,7 +848,7 @@ footer.site a { color: var(--gold-bright); }
 .news-ticker[hidden] { display: none; }
 .tick-label {
   flex: none; display: flex; align-items: center;
-  background: var(--emerald-deep); color: #fff8e1; font-weight: bold;
+  background: transparent; color: #c00000; font-weight: bold;
   padding: 4px 16px; font-size: 16px; line-height: 1.5;
   border-inline-end: 2.5px solid var(--gold-bright);
 }
@@ -892,8 +892,7 @@ footer.site a { color: var(--gold-bright); }
   .tick-close { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tick-track { animation: none !important; }
-  .tick-viewport { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tick-viewport { overflow: hidden; }
 }
 
 /* ============================================================
@@ -1968,7 +1967,7 @@ a.ticker-item:hover, .ticker-item a:hover { background: #E4EFE8; }
   background: #F4F1E7; color: #0B4335;
   border-bottom: 1px solid var(--border); box-shadow: none; min-height: 44px;
 }
-.tick-label { background: var(--primary); color: #fff; border-inline-end: 1px solid var(--gold-dark); }
+.tick-label { background: transparent; color: #c00000; border-inline-end: 1px solid var(--gold-dark); }
 .tick-name { color: #0B4335; font-weight: 700; }
 .tick-info { color: #21302B; }
 .tick-sep { color: #8A5A17; }
@@ -2132,7 +2131,7 @@ html.font-scaled .btn, html.font-scaled nav.main a, html.font-scaled nav.main bu
   font-size: calc(16px * var(--font-scale, 1));
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track, .tick-track { animation: none !important; }
+  .ticker-track { animation: none !important; }
   .platform-ticker { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .ticker-track { width: auto; flex-wrap: wrap; white-space: normal; }
   .progress-bar > div { transition: none; }
@@ -3020,7 +3019,7 @@ header.site{padding-top:0}
 .news-ticker[hidden]{display:none!important}
 .tick-badge{
   flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  background:#c00000;color:#fff;font-weight:800;font-size:15px;
+  background:transparent;color:#c00000;font-weight:800;font-size:15px;
   padding:6px 14px;text-align:center;white-space:nowrap;
 }
 .tick-viewport{flex:1 1 auto;overflow:hidden;min-width:0;direction:ltr}
@@ -3047,8 +3046,7 @@ header.site{padding-top:0}
 /* الحركة من يسار المستخدم إلى يمينه: من ‎-50%‎ إلى صفر */
 @keyframes tick-move-left-to-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){
-  .tick-track{animation:none!important}
-  .tick-viewport{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tick-viewport{overflow:hidden}
 }
 body.focus-view .news-ticker{display:none!important}
 
@@ -3271,11 +3269,10 @@ nav.main a,nav.main button{min-height:60px}
 .tick-track{animation:tick-move-left-to-right 48s linear infinite;animation-play-state:running}
 .tick-label{color:#b00000;font-weight:800}
 .tick-desc{color:#002fa3;font-weight:800}
-.tick-badge{background:#b00000;color:#fff}
+.tick-badge{background:transparent;color:#b00000}
 .news-ticker:hover .tick-track,.news-ticker:focus-within .tick-track,
 .news-ticker.tick-paused .tick-track{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
-  .tick-track{animation:none!important}
   .section-card,.card,.lib-card,.mx-card{transition:none}
 }
 
@@ -3411,36 +3408,41 @@ footer.site .footer-rights{color:#cfe3d2;font-size:14.5px}
   .ic-comp-title{width:32px;height:32px}
 }
 
-/* ===== إصلاح الشريط الإخباري (طلب صلاح) =====
-   لا خلفية سوداء/داكنة تحت المسميات أو شارة أخبار المنصة:
-   خلفية كريمية هادئة فاتحة موحدة، والمسمى أكبر بارز أحمر،
-   والحركة تلقائية مستمرة looping من يسار المستخدم إلى يمينه. */
-.news-ticker{background:#fff8e6!important;color:#0033cc}
-.tick-badge{
-  background:transparent!important;color:#c00000!important;
-  font-size:19px;font-weight:900;letter-spacing:0;
-  border-inline-end:2px solid rgba(201,168,106,.65);
-  box-shadow:none!important;text-shadow:none!important;
-}
-.tick-item{background:transparent!important;font-size:17.5px}
-.tick-label{
-  background:transparent!important;color:#c00000!important;
-  font-size:20px;font-weight:900;line-height:1.5;
-  box-shadow:none!important;text-shadow:none!important;
-}
-.tick-desc{background:transparent!important;color:#0033cc!important;font-size:17px;font-weight:800}
-.tick-track{
+/* ===== الشريط الإخباري: قاعدة واحدة حاسمة (طلب صلاح) =====
+   بلا سواد خلف المسميات، وحركة تلقائية مستمرة من يسار
+   المستخدم إلى يمينه فور فتح الصفحة، تقف فقط أثناء
+   المرور أو اللمس الفعلي ثم تستأنف. */
+.news-ticker{position:relative;z-index:2;background:#fff8e6!important;color:#0033cc;overflow:hidden!important}
+.news-ticker .tick-badge,.news-ticker .tick-viewport,.news-ticker .tick-track,
+.news-ticker .tick-half,.news-ticker .tick-item,.news-ticker .tick-name-label,
+.news-ticker .tick-desc,.news-ticker .tick-sep{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;text-shadow:none!important}
+.news-ticker .tick-badge{color:#c00000!important;font-size:19px;font-weight:900;
+  border-inline-end:2px solid rgba(201,168,106,.65)}
+.news-ticker .tick-viewport{overflow:hidden!important;direction:ltr}
+.news-ticker .tick-item{font-size:17.5px;text-decoration:none}
+.news-ticker .tick-name-label{color:#c00000!important;font-size:20px;font-weight:900;line-height:1.5}
+.news-ticker .tick-desc{color:#0033cc!important;font-size:17px;font-weight:800}
+.news-ticker .tick-track{
   animation:tick-move-left-to-right 48s linear infinite!important;
-  animation-play-state:running;will-change:transform;
-}
-.news-ticker:hover .tick-track,.news-ticker:focus-within .tick-track,
-.news-ticker.tick-paused .tick-track{animation-play-state:paused!important}
+  animation-play-state:running!important;will-change:transform}
+.news-ticker:focus-within .tick-track{animation-play-state:running!important}
+.news-ticker:hover .tick-track,.news-ticker.tick-paused .tick-track{
+  animation-play-state:paused!important}
+@keyframes tick-move-left-to-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (max-width:560px){
-  .tick-badge{font-size:16px;padding:6px 9px}
-  .tick-label{font-size:18px}
-  .tick-desc{font-size:15.5px}
-  .tick-item{font-size:16px}
+  .news-ticker .tick-badge{font-size:16px;padding:6px 9px}
+  .news-ticker .tick-name-label{font-size:18px}
+  .news-ticker .tick-desc{font-size:15.5px}
+  .news-ticker .tick-item{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .tick-track{animation:none!important}
+  /* صلاح طلب حركة تلقائية صراحة: الشريط وحده يستمر */
+  .news-ticker .tick-track{
+    animation:tick-move-left-to-right 48s linear infinite!important;
+    animation-play-state:running!important}
+  .news-ticker:hover .tick-track,.news-ticker.tick-paused .tick-track{
+    animation-play-state:paused!important}
+  .news-ticker .tick-viewport{overflow:hidden!important}
 }
