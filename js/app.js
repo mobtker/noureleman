@@ -476,7 +476,7 @@
         '<span class="section-icon" aria-hidden="true">' + ic(icon, 'ic-section') + '</span>' + inner + '</' +
         attrs.split(' ')[0] + '>';
     }
-    var html = platformTickerHTML() +
+    var html =
       '<section class="hero hero-compact"><h2>نور الإيمان والمعرفة</h2>' +
       '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
       '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
@@ -598,7 +598,6 @@
     document.getElementById('homeSort').addEventListener('change', function (e) {
       homeState.sort = e.target.value; drawGrid();
     });
-    wirePlatformTicker();
     wireNoorButtons(app);
     var scrollBtn = app.querySelector('[data-scroll-comps]');
     if (scrollBtn) scrollBtn.addEventListener('click', function () {
@@ -1516,11 +1515,45 @@
     document.getElementById('closeLessonsBtn').focus();
   }
 
-  /* الشريط الإخباري القديم أُلغي: أخفِ مضيفه في index.html إن بقي،
-     وشريط «لمحات المنصة» الجديد في تدفق الرئيسية فقط (platformTickerHTML). */
+  /* الشريط الإخباري أعلى الهيدر: مسميات حمراء وشرح أزرق وخط عريض،
+     يتحرك من يسار المستخدم إلى يمينه بسرعة متوسطة، ويقف عند المرور
+     أو اللمس، وله زر إخفاء للجلسة. حل محل شريط اللمحات القديم. */
   function buildTicker() {
     var host = document.getElementById('newsTicker');
-    if (host) { host.hidden = true; host.innerHTML = ''; }
+    if (!host || !catalog) return;
+    var closed = false;
+    try { closed = sessionStorage.getItem('nurquiz:newsTickerClosed') === '1'; } catch (e) { /* ignore */ }
+    if (closed) { host.hidden = true; return; }
+    var items = Core.tickerItems(catalog);
+    function half(hidden) {
+      return '<div class="tick-half"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
+        items.map(function (it) {
+          var ext = /^https:/.test(it.href);
+          return '<a class="tick-item" href="' + esc(it.href) + '"' +
+            (it.noor ? ' data-noor-open' : '') +
+            (ext ? ' target="_blank" rel="noopener"' : '') +
+            (hidden ? ' tabindex="-1"' : '') + '>' +
+            '<strong class="tick-label">' + esc(it.label) + ':</strong> ' +
+            '<span class="tick-desc">' + esc(it.text) + '</span></a>' +
+            '<span class="tick-sep" aria-hidden="true">◆</span>';
+        }).join('') + '</div>';
+    }
+    host.hidden = false;
+    host.setAttribute('role', 'region');
+    host.setAttribute('aria-label', 'الشريط الإخباري: معلومات عن محتوى المنصة');
+    host.innerHTML =
+      '<span class="tick-badge">أخبار المنصة</span>' +
+      '<div class="tick-viewport"><div class="tick-track">' + half(false) + half(true) + '</div></div>' +
+      '<button type="button" class="tick-hide" aria-label="إخفاء الشريط الإخباري">إخفاء</button>';
+    wireNoorButtons(host);
+    host.querySelector('.tick-hide').addEventListener('click', function () {
+      host.hidden = true;
+      try { sessionStorage.setItem('nurquiz:newsTickerClosed', '1'); } catch (e) { /* ignore */ }
+    });
+    var viewport = host.querySelector('.tick-viewport');
+    viewport.addEventListener('touchstart', function () {
+      host.classList.add('tick-paused');
+    }, { passive: true });
   }
 
   /* ---------------- useful tools (أدوات مفيدة) ---------------- */

@@ -198,7 +198,7 @@
   }
 
   /* ---------- platform highlights ticker items (pure) ----------
-     أربعة عشر بنداً بروابط حقيقية، والأرقام من catalog لا نصوص جامدة. */
+     بنود الشريط الإخباري بمسمى وشرح وروابط حقيقية، وأرقام المسابقات والأسئلة من catalog. */
   function tickerItems(catalog) {
     var comps = ((catalog && catalog.competitions) || []).filter(function (c) { return c.visible !== false; });
     var totalLevels = comps.reduce(function (a, c) { return a + (c.levelsCount || 0); }, 0);
@@ -211,25 +211,19 @@
       return id ? '#/play/' + slug + '/' + encodeURIComponent(id) : '#/comp/' + slug;
     }
     return [
-      { text: countLabel(comps.length, 'competition') + ' تعليمية', href: '#/' },
-      { text: Number(catalog.totalQuestions || 0).toLocaleString('en-US') + ' ' +
-          countWord(catalog.totalQuestions || 0, 'question') + ' و' +
+      { label: 'المسابقات', text: countLabel(comps.length, 'competition') + ' تعليمية للكبار والشباب والأطفال', href: '#/' },
+      { label: 'الأسئلة', text: Number(catalog.totalQuestions || 0).toLocaleString('en-US') + ' ' +
+          countWord(catalog.totalQuestions || 0, 'question') + ' في ' +
           countLabel(totalLevels, 'level') + ' و' + countWord(totalLevels, 'station'),
         href: 'competitions/index.html' },
-      { text: 'جرّب مراجعة جزء عمّ كضيف', href: play('quran', 'part_30') },
-      { text: 'ابدأ بالأربعين النووية', href: play('hadith', 'nawawi_40') },
-      { text: 'اقرأ القاعدة الإنجليزية ثم تدرّب', href: play('english_grammar') },
-      { text: 'جديد: مسابقة الكمبيوتر والإنترنت', href: play('computer_internet') },
-      { text: 'مسابقة الأرقام للأطفال', href: play('kids_numbers') },
-      { text: 'المصاحف الثلاثة في مكان واحد', href: '#/masahif' },
-      { text: 'مصحف المدينة الورقي: صفحات الطبعة كما هي', href: '#/madinah' },
-      { text: 'تسميع مصحف مكة: سمّع واكشف وصحّح', href: '#/tasmee' },
-      { text: 'افتح مشغّل إذاعة القرآن الكريم المصرية', href: '#/radio' },
-      { text: 'جديد هنا؟ افتح الدليل', href: '#/guide' },
-      { text: 'المكتبة الإسلامية: أمهات الكتب مرتبة بموضوعها', href: '#/library' },
-      { text: 'حضّر خطة مراجعة أسبوعية', href: '#/tools/plan' },
-      { text: 'ابدأ كضيف أو احفظ تقدمك بملف محلي', href: '#/login' },
-      { text: 'تحقق من شهادتك على جهاز إصدارها', href: '#/verify' }
+      { label: 'المصاحف الثلاثة', text: 'المصحف المعلم ومصحف المدينة الورقي وتسميع مصحف مكة', href: '#/masahif' },
+      { label: 'المكتبة الإسلامية', text: '263 كتاباً مرتبة بموضوعها لطالب العلم', href: '#/library' },
+      { label: 'ترجمات القرآن', text: '18 ترجمة معتمدة لمعاني القرآن بعدة لغات', href: '#/translations' },
+      { label: 'أدوات طالب العلم', text: 'حاسبات وتشكيل نصوص ومواريث استرشادية وأدوات برمجية', href: '#/tools' },
+      { label: 'اسأل نور', text: 'بوت يجيبك عن أقسام المنصة ويدلك عليها', href: '#/guide', noor: true },
+      { label: 'إذاعة القرآن', text: 'استمع إلى إذاعة القرآن الكريم المصرية مباشرة', href: '#/radio' },
+      { label: 'الدليل', text: 'دليل نصي وفيديو قصير للتعامل مع المنصة', href: '#/guide' },
+      { label: 'مقترحاتكم', text: 'نتمنى لضيوف المنصة الفائدة والمتعة، ويسعدنا تلقي مقترحاتكم وتساؤلاتكم على الواتساب 01152673101', href: 'https://wa.me/201152673101' }
     ];
   }
 

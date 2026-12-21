@@ -3008,3 +3008,86 @@ th{background:#eef3ec; color:var(--calm-emerald)}
   body{background:#fff}
   .card,.panel{box-shadow:none}
 }
+
+/* ===== هيدر صلاح: شريط إخباري أعلى الهيدر + لغات وعداد يسار اللوجو ===== */
+header.site{padding-top:0}
+.news-ticker{
+  display:flex;align-items:stretch;gap:0;overflow:hidden;
+  background:#fff8e6;border:0;border-bottom:2px solid var(--calm-gold-line,#c9a86a);
+  border-radius:0;color:#0033cc;min-height:48px;margin:0;
+  font-weight:800;
+}
+.news-ticker[hidden]{display:none!important}
+.tick-badge{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:#c00000;color:#fff;font-weight:800;font-size:15px;
+  padding:6px 14px;text-align:center;white-space:nowrap;
+}
+.tick-viewport{flex:1 1 auto;overflow:hidden;min-width:0;direction:ltr}
+.tick-track{
+  display:flex;align-items:center;width:max-content;min-height:48px;
+  animation:tick-move-left-to-right 55s linear infinite;will-change:transform;
+}
+.tick-half{display:flex;align-items:center}
+.tick-item{
+  display:inline-flex;align-items:center;gap:4px;min-height:48px;
+  padding:4px 10px;white-space:nowrap;text-decoration:none;
+  direction:rtl;unicode-bidi:isolate;font-weight:800;font-size:16.5px;line-height:1.6;
+}
+.tick-label{color:#c00000;font-weight:800}
+.tick-desc{color:#0033cc;font-weight:800}
+.tick-sep{color:#8a5a17;padding:0 4px;font-size:12px}
+.tick-hide{
+  flex:0 0 auto;align-self:center;margin-inline:8px;min-height:44px;
+  background:#fffdf6;color:#0b4335;border:1.5px solid var(--calm-gold-line,#c9a86a);
+  border-radius:10px;padding:4px 12px;font-weight:800;cursor:pointer;text-align:center;
+}
+.news-ticker:hover .tick-track,.news-ticker:focus-within .tick-track,
+.news-ticker.tick-paused .tick-track{animation-play-state:paused}
+/* الحركة من يسار المستخدم إلى يمينه: من ‎-50%‎ إلى صفر */
+@keyframes tick-move-left-to-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){
+  .tick-track{animation:none!important}
+  .tick-viewport{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+body.focus-view .news-ticker{display:none!important}
+
+.header-topbar{
+  display:flex;align-items:center;gap:14px;direction:rtl;
+  padding:12px 0 10px;
+}
+.header-topbar .brand{flex:1 1 auto;min-width:0}
+.header-side{
+  flex:0 0 auto;margin-inline-start:auto;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  background:rgba(255,253,246,.10);border:1px solid rgba(201,168,106,.65);
+  border-radius:14px;padding:8px 10px;
+}
+.header-side .lang-switcher-wrap{display:flex;align-items:center;justify-content:center}
+.header-side .nour-lang-switcher{justify-content:center;text-align:center}
+.header-side .nour-lang-select{min-height:48px;font-weight:700;text-align:center}
+.header-side .visitor-topbar,.header-side .visitor-counter{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:4px 12px;text-align:center;white-space:nowrap;
+  background:rgba(255,253,246,.13);border:1px solid rgba(201,168,106,.65);
+  border-radius:12px;color:#fff8e1;font-weight:700;
+}
+.header-side .visitor-topbar b{color:#fff;font-size:16px;direction:ltr;unicode-bidi:isolate}
+@media (max-width:720px){
+  .header-topbar{gap:8px;padding:10px 0 8px;align-items:flex-start}
+  .header-topbar .brand{min-height:0;height:auto;gap:8px}
+  .header-topbar .brand .mark,.header-topbar .brand .mark img{width:40px;height:40px}
+  .header-topbar .brand h1{font-size:19px;line-height:28px;white-space:normal}
+  .header-topbar .brand-name-full{display:inline}
+  .header-topbar .brand-name-short{display:none}
+  .header-topbar .brand-center{display:inline}
+  .header-topbar .brand .sub{font-size:12.5px;line-height:20px;white-space:normal}
+  .header-side{flex-direction:column;gap:6px;padding:6px;max-width:44vw}
+  .header-side .nour-lang-switcher{flex-direction:column;gap:2px}
+  .header-side .nour-lang-select{min-height:44px;max-width:38vw;padding:4px 6px}
+  .header-side .visitor-topbar{min-height:44px;padding:2px 8px;font-size:13px}
+  .tick-badge{font-size:13px;padding:4px 8px}
+  .tick-item{font-size:15.5px}
+  .tick-hide{margin-inline:4px;padding:4px 8px}
+}
+@media print{.news-ticker,.header-side{display:none!important}}

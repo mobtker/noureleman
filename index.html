@@ -338,21 +338,25 @@
 <link rel="stylesheet" href="css/extra-mushaf.css">
 </head>
 <body>
-<div class="visitor-topbar no-print" dir="rtl" role="status" aria-label="عدد زوار المنصة">
-  <span aria-hidden="true">👁️</span><span>عدد الزوار:</span>
-  <b id="visitorCountTop" class="visitor-count-value" aria-live="polite">—</b>
-</div>
-<div id="newsTicker" class="news-ticker no-print" hidden></div>
 <header class="site">
+  <div id="newsTicker" class="news-ticker no-print" hidden></div>
   <div class="wrap">
-    <div class="brand" aria-label="نور الإيمان والمعرفة">
-      <div class="mark" aria-hidden="true"><img src="assets/logo-inverse.svg" alt="" width="48" height="48"></div>
-      <div class="brand-text">
-        <h1 aria-label="اختبر معلوماتك — نور الإيمان والمعرفة"><span class="brand-name-full" aria-hidden="true">اختبر معلوماتك</span><span class="brand-name-short" aria-hidden="true">نور الإيمان</span></h1>
-        <div class="sub"><span class="brand-slogan">افهم، تدرّب، وارتقِ</span><span class="brand-center"> · نور الإيمان والمعرفة · مركز المبتكرون للإنترنت والخدمات العلمية</span></div>
+    <div class="header-topbar" dir="rtl">
+      <div class="brand" aria-label="نور الإيمان والمعرفة">
+        <div class="mark" aria-hidden="true"><img src="assets/logo-inverse.svg" alt="" width="48" height="48"></div>
+        <div class="brand-text">
+          <h1 aria-label="اختبر معلوماتك — نور الإيمان والمعرفة"><span class="brand-name-full" aria-hidden="true">اختبر معلوماتك</span><span class="brand-name-short" aria-hidden="true">نور الإيمان</span></h1>
+          <div class="sub"><span class="brand-slogan">افهم، تدرّب، وارتقِ</span><span class="brand-center"> · نور الإيمان والمعرفة · مركز المبتكرون للإنترنت والخدمات العلمية</span></div>
+        </div>
+      </div>
+      <div class="header-side" aria-label="اللغة وعدد الزوار">
+        <div id="langSwitcher" class="lang-switcher-wrap"></div>
+        <div class="visitor-topbar visitor-counter no-print" dir="rtl" role="status" aria-label="عدد زوار المنصة">
+          <span aria-hidden="true">👁️</span><span>عدد الزوار:</span>
+          <b id="visitorCountTop" class="visitor-count-value" aria-live="polite">—</b>
+        </div>
       </div>
     </div>
-    <div id="langSwitcher" class="lang-switcher-wrap"></div>
     <nav class="main" id="mainNav" aria-label="التنقل الرئيسي"></nav>
   </div>
 </header>
