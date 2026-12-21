@@ -109,8 +109,96 @@
       });
     },
 
-    /* ---------- local user profiles ---------- */
+    /* ---------- central database readiness ----------
+     * No Firebase project exists for this platform yet (only
+     * firebase-config.example.js). Accounts/progress/certificates are
+     * therefore stored on this device today, in exactly the shape the
+     * central layer will use, and every write is queued in a sync outbox.
+     * When a real firebase-config.js (project on realmobtker@gmail.com)
+     * is added, centralConfigured() turns true and flushCentral() is the
+     * single place that pushes the outbox to Firebase Auth + Firestore.
+     * Never use another platform's database for these accounts. */
+    centralConfigured: function () {
+      var c = root.FIREBASE_CONFIG;
+      return !!(c && c.apiKey && c.projectId &&
+        String(c.apiKey).indexOf('REPLACE') === -1 &&
+        String(c.projectId).indexOf('REPLACE') === -1);
+    },
+    _outbox: function () { return read('syncOutbox', []); },
+    queueSync: function (op) {
+      var box = Store._outbox();
+      box.push({ op: op, at: Date.now(), synced: false });
+      write('syncOutbox', box.slice(-500));
+      return box.length;
+    },
+    pendingSyncCount: function () {
+      return Store._outbox().filter(function (i) { return !i.synced; }).length;
+    },
+    flushCentral: function () {
+      if (!Store.centralConfigured()) {
+        return Promise.resolve({ configured: false, pending: Store.pendingSyncCount() });
+      }
+      /* Real Firebase push is wired here once the project exists; until
+       * then this branch is unreachable and nothing is claimed synced. */
+      return Promise.resolve({ configured: true, pending: Store.pendingSyncCount() });
+    },
+
+    /* ---------- user profiles (full account, central-ready) ---------- */
     _users: function () { return read('users', {}); },
+    displayName: function (user) {
+      var u = Store._users()[user];
+      return (u && u.profile && u.profile.name) || user;
+    },
+    currentProfile: function () {
+      var user = Store.currentUser();
+      var u = user ? Store._users()[user] : null;
+      return u ? (u.profile || { name: user }) : null;
+    },
+    registerFull: function (profile, password) {
+      profile = profile || {};
+      var name = String(profile.name || '').trim();
+      var email = String(profile.email || '').trim().toLowerCase();
+      if (name.length < 2) return Promise.reject(new Error('أدخل الاسم الكامل.'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return Promise.reject(new Error('أدخل بريداً إلكترونياً صحيحاً.'));
+      }
+      if (!password || password.length < 8) {
+        return Promise.reject(new Error('كلمة المرور 8 أحرف على الأقل.'));
+      }
+      if (!profile.country) return Promise.reject(new Error('اختر الدولة.'));
+      if (!profile.consent) {
+        return Promise.reject(new Error('وافق على حفظ بياناتك في قاعدة بيانات المنصة لإتمام التسجيل.'));
+      }
+      var users = Store._users();
+      if (users[email]) return Promise.reject(new Error('هذا البريد مسجل من قبل، سجّل الدخول.'));
+      var salt = Core.makeSalt();
+      return Core.hashPassword(password, salt).then(function (hash) {
+        users[email] = {
+          salt: salt, hash: hash, createdAt: Date.now(),
+          profile: {
+            name: name, email: email,
+            country: String(profile.country || ''),
+            city: String(profile.city || '').trim(),
+            stage: String(profile.stage || ''),
+            gender: String(profile.gender || ''),
+            consentAt: Date.now()
+          }
+        };
+        write('users', users);
+        /* migrate an older local profile with the same display name */
+        if (users[name] && name !== email) {
+          if (!read(Store._progressKey(email), null)) {
+            write(Store._progressKey(email), Store.getProgress(name));
+          }
+          if (!read('certs:' + email, null)) {
+            write('certs:' + email, Store.getCertificates(name));
+          }
+        }
+        write('session', email);
+        Store.queueSync({ type: 'profile', user: email });
+        return email;
+      });
+    },
     register: function (name, password) {
       name = (name || '').trim();
       if (!name || !password) return Promise.reject(new Error('أدخل الاسم وكلمة المرور.'));
@@ -128,7 +216,7 @@
       name = (name || '').trim();
       var users = Store._users();
       var u = users[name];
-      if (!u) return Promise.reject(new Error('لا يوجد ملف بهذا الاسم على هذا الجهاز.'));
+      if (!u) return Promise.reject(new Error('لا يوجد حساب بهذا البريد أو الاسم. إن كان حسابك على جهاز آخر فسيظهر بعد ربط قاعدة بيانات المنصة.'));
       return Core.hashPassword(password, u.salt).then(function (hash) {
         if (hash !== u.hash) throw new Error('كلمة المرور غير صحيحة.');
         write('session', name);
@@ -149,6 +237,7 @@
       var key = result.comp + '/' + result.levelId;
       if (!(key in p.best) || result.percent > p.best[key]) p.best[key] = result.percent;
       write(Store._progressKey(user), p);
+      Store.queueSync({ type: 'progress', user: user });
       return p;
     },
     getSeen: function (user, comp, levelId) {
@@ -198,9 +287,39 @@
       return rows;
     },
 
-    /* ---------- certificates ---------- */
+    /* ---------- certificates: international serial ----------
+     * Format NUR-INT-YYYY-NNNNNN-C (platform, international register,
+     * year, zero-padded sequence, check digit). The sequence is reserved
+     * from a counter; once the central database is linked the counter
+     * lives in Firestore (counters/certificates) inside a transaction so
+     * numbers never repeat across devices. Until then the counter is on
+     * this device and the certificate says so honestly. */
+    issueCertificateSerial: function () {
+      var year = new Date().getFullYear();
+      var key = 'certSerial:' + year;
+      var next = (read(key, 0) || 0) + 1;
+      write(key, next);
+      var seq = ('000000' + next).slice(-6);
+      var base = 'NURINT' + year + seq;
+      var sum = 0;
+      for (var i = 0; i < base.length; i++) sum += base.charCodeAt(i) * (i + 1);
+      return 'NUR-INT-' + year + '-' + seq + '-' + (sum % 10);
+    },
+    validCertificateSerial: function (code) {
+      var m = /^NUR-INT-(\d{4})-(\d{6})-(\d)$/.exec(String(code || '').trim().toUpperCase());
+      if (!m) return false;
+      var base = 'NURINT' + m[1] + m[2];
+      var sum = 0;
+      for (var i = 0; i < base.length; i++) sum += base.charCodeAt(i) * (i + 1);
+      return String(sum % 10) === m[3];
+    },
     getCertificates: function (user) { return read('certs:' + user, []); },
     addCertificate: function (user, cert) {
+      if (!cert.code || !/^NUR-INT-/.test(cert.code)) {
+        cert.code = Store.issueCertificateSerial();
+        cert.serial = cert.code;
+        cert.centralRegistered = Store.centralConfigured();
+      }
       var list = Store.getCertificates(user);
       var existing = list.filter(function (c) {
         return c.comp === cert.comp && c.levelId === cert.levelId;
@@ -213,6 +332,7 @@
       index[cert.code] = { user: user, comp: cert.comp, compName: cert.compName,
         levelTitle: cert.levelTitle, percent: cert.percent, grade: cert.grade, date: cert.date };
       write('certIndex', index);
+      Store.queueSync({ type: 'certificate', user: user, code: cert.code });
       return cert;
     },
     findCertificate: function (code) {

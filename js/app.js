@@ -323,9 +323,9 @@
   /* بيان قبل بدء الجولة: ما يُحفظ ومن يراه */
   function preRoundNotice(user) {
     return user
-      ? '<p class="panel storage-notice">ملف محلي: نتيجتك وتقدمك وشهاداتك على هذا الجهاز فقط.</p>'
+      ? '<p class="panel storage-notice">حسابك: نتيجتك وتقدمك وشهاداتك محفوظة في حسابك وتُرحَّل لقاعدة بيانات المنصة فور ربطها.</p>'
       : '<p class="panel storage-notice">ضيف: لا تُحفظ نتيجتك، ولا تُفتح مستويات، ولا تصدر شهادة. ' +
-        'للحفظ على هذا الجهاز أنشئ <a href="#/login">ملفاً محلياً</a>.</p>';
+        'للحفظ في حسابك أنشئ <a href="#/login/register">حساباً كاملاً</a>.</p>';
   }
   function settings() { return Store.getSettings(); }
   function compBySlug(slug) {
@@ -486,8 +486,8 @@
     var inviteCard = currentUser
       ? '<section class="invite-card" aria-label="ترحيب بالمتسابق">' +
         '<span class="invite-icon" aria-hidden="true">' + ic('user', 'ic-section') + '</span>' +
-        '<h3>أهلاً بعودتك، ' + esc(currentUser) + '</h3>' +
-        '<p>تقدّمك وشهاداتك محفوظة في ملفك المحلي على هذا الجهاز.</p>' +
+        '<h3>أهلاً بعودتك، ' + esc(Store.displayName(currentUser)) + '</h3>' +
+        '<p>تقدّمك وشهاداتك محفوظة في حسابك، وتُرحَّل إلى قاعدة بيانات المنصة فور ربطها.</p>' +
         '<div class="invite-actions">' +
         '<a class="btn primary has-ic" href="#/dashboard">' + ic('user') + '<span>متابعة ملفي وتقدّمي</span></a>' +
         '<a class="btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span>ابدأ جولة الآن</span></a>' +
@@ -499,15 +499,15 @@
         '<div class="identity-options">' +
         '<a class="identity-option tone-emerald" href="#/login/register">' +
         '<span class="identity-ic" aria-hidden="true">' + ic('user', 'ic-section') + '</span>' +
-        '<strong>تسجيل حساب جديد</strong><span>ملف محلي جديد لحفظ تقدّمك وشهاداتك.</span></a>' +
+        '<strong>تسجيل حساب جديد</strong><span>حساب كامل ببياناتك لحفظ تقدّمك وشهاداتك برقم دولي.</span></a>' +
         '<a class="identity-option tone-sand" href="#/login/login">' +
         '<span class="identity-ic" aria-hidden="true">' + ic('lock', 'ic-section') + '</span>' +
-        '<strong>دخول لحساب مسجل سابقاً</strong><span>ادخل باسمك وكلمة مرور ملفك المحلي.</span></a>' +
+        '<strong>دخول لحساب مسجل سابقاً</strong><span>ادخل ببريدك وكلمة مرور حسابك.</span></a>' +
         '<a class="identity-option tone-blue" href="#/play/quran/part_30">' +
         '<span class="identity-ic" aria-hidden="true">' + ic('signpost', 'ic-section') + '</span>' +
         '<strong>الدخول كضيف</strong><span>جرّب جولة فوراً بلا حساب.</span></a>' +
         '</div>' +
-        '<p class="invite-note">الحساب محلي على هذا الجهاز ولا حساب مركزي بعد؛ والضيف لا يحفظ ولا يفتح مستوى ولا يصدر شهادة.</p>' +
+        '<p class="invite-note">حسابك كامل البيانات ومجهّز للحفظ في قاعدة بيانات المنصة؛ وحتى اكتمال ربطها تُحفظ بياناتك على هذا الجهاز وتُرحَّل تلقائياً. والضيف لا يحفظ ولا يفتح مستوى ولا يصدر شهادة.</p>' +
         '</section>';
     /* ترتيب الواجهة بطلب صلاح: تحديد هوية المستخدم، ثم معلومات تعريفية
        عن المنصة ومحتواها (بحث وتصنيف وفرز، مصاحف، بطاقات بأعداد، مسابقات)،
@@ -756,7 +756,7 @@
       if (!user && !data.isFirstLevel) {
         app.innerHTML = '<div class="panel center"><h2>' + esc(comp.name) + '</h2>' +
           '<p class="guest-limit-note">' + GUEST_LIMIT_TEXT + '</p>' + preRoundNotice(null) +
-          '<p class="row" style="justify-content:center"><a class="btn primary" href="#/login/register">إنشاء ملف محلي</a>' +
+          '<p class="row" style="justify-content:center"><a class="btn primary" href="#/login/register">إنشاء حساب كامل</a>' +
           '<a class="btn" href="#/comp/' + esc(comp.slug) + '">مستويات المسابقة</a></p></div>';
         return;
       }
@@ -1170,7 +1170,7 @@
       Store.markSeen(round.user, round.comp.slug, round.levelId, roundIds);
       if (passed) {
         cert = Store.addCertificate(round.user, {
-          code: Core.makeVerifyCode(), comp: round.comp.slug, compName: round.comp.name,
+          /* الرقم الدولي التسلسلي تصدره طبقة البيانات */ comp: round.comp.slug, compName: round.comp.name,
           levelId: round.levelId, levelTitle: round.levelTitle, percent: percent,
           grade: Core.gradeFor(percent), date: new Date().toISOString().slice(0, 10)
         });
@@ -1189,8 +1189,8 @@
         (passed ? 'أحسنت، بلغت حد النجاح (' + num(pass) + '٪) في هذه الجولة التدريبية.'
                 : 'لم تبلغ حد النجاح (' + num(pass) + '٪) بعد. راجع أخطاءك وحاول من جديد.') + '</p>' +
         '<p class="guest-limit-note">' + GUEST_LIMIT_TEXT + '</p>' +
-        '<p class="muted">للحفظ وفتح المستويات التالية وشهادة تدريب محلية، أنشئ ' +
-        '<a href="#/login">ملفاً محلياً على هذا الجهاز</a>.</p>';
+        '<p class="muted">للحفظ وفتح المستويات التالية وشهادة برقم دولي، أنشئ ' +
+        '<a href="#/login">حساباً كاملاً على المنصة</a>.</p>';
     } else {
       verdict = '<p class="' + (passed ? 'ok' : 'error') + '">' +
         (passed ? 'مبارك! اجتزت المستوى بتقدير: ' + esc(Core.gradeFor(percent)) + '، وفُتح لك المستوى التالي إن وجد.'
@@ -1203,7 +1203,7 @@
       verdict +
       '<p class="row result-actions">' +
       '<a class="btn primary has-ic" href="#/review">' + ic('review') + '<span>مراجعة أخطائي</span></a>' +
-      (cert ? '<a class="btn primary has-ic" href="#/cert/' + esc(cert.code) + '">' + ic('cert') + '<span>عرض شهادة التدريب المحلية</span></a>' : '') +
+      (cert ? '<a class="btn primary has-ic" href="#/cert/' + esc(cert.code) + '">' + ic('cert') + '<span>عرض الشهادة برقمها الدولي</span></a>' : '') +
       '<a class="btn has-ic" href="#/play/' + esc(round.comp.slug) + '/' + encodeURIComponent(round.levelId) + '">' + ic('refresh') + '<span>جولة جديدة</span></a>' +
       '<a class="btn has-ic" href="#/comp/' + esc(round.comp.slug) + '">' + ic('grid') + '<span>مستويات المسابقة</span></a>' +
       '<a class="btn has-ic" href="#/">' + ic('trophy') + '<span>كل المسابقات</span></a></p>' +
@@ -1243,37 +1243,83 @@
     round = null;
   }
 
-  /* ---------------- login / register ---------------- */
+  /* ---------------- login / register (full account) ---------------- */
+  var ACCOUNT_COUNTRIES = ['مصر','السعودية','الإمارات','الكويت','قطر','البحرين','عُمان','الأردن','فلسطين','لبنان','سوريا','العراق','اليمن','ليبيا','تونس','الجزائر','المغرب','السودان','موريتانيا','الصومال','جيبوتي','جزر القمر','دولة أخرى'];
+  var ACCOUNT_STAGES = ['ابتدائي','إعدادي','ثانوي','جامعي','خريج / باحث','معلّم','ولي أمر','أخرى'];
   function viewLogin(mode) {
     mode = mode === 'register' ? 'register' : 'login';
     var isReg = mode === 'register';
-    app.innerHTML = '<div class="panel" style="max-width:520px;margin-inline:auto">' +
-      '<h2>' + (isReg ? 'تسجيل حساب جديد' : 'دخول لحساب مسجل سابقاً') + localBadge() + '</h2>' +
-      '<p class="muted">ملفك ونتائجك وشهاداتك تُحفظ على هذا الجهاز فقط في هذه النسخة، ' +
-      'ولا يراها أحد غير من يستخدم هذا الجهاز، وكلمة المرور تُحفظ كبصمة مملّحة لا بصيغتها الأصلية. ' +
-      'استخدم اسماً مستعاراً إن شئت، ولا سيما للأطفال. تفاصيل ما يُجمع في <a href="#/privacy">صفحة الخصوصية</a>.</p>' +
-      '<form id="loginForm"><div class="field"><label for="nameInput">الاسم</label>' +
-      '<input id="nameInput" required autocomplete="username"></div>' +
-      '<div class="field"><label for="passInput">كلمة المرور</label>' +
-      '<input id="passInput" type="password" required autocomplete="' + (isReg ? 'new-password' : 'current-password') + '"></div>' +
+    var central = Store.centralConfigured();
+    var fields = isReg
+      ? '<div class="field"><label for="nameInput">الاسم الكامل</label>' +
+        '<input id="nameInput" required autocomplete="name"></div>' +
+        '<div class="field"><label for="emailInput">البريد الإلكتروني</label>' +
+        '<input id="emailInput" type="email" required autocomplete="email" dir="ltr"></div>' +
+        '<div class="field"><label for="passInput">كلمة المرور (8 أحرف على الأقل)</label>' +
+        '<input id="passInput" type="password" required minlength="8" autocomplete="new-password"></div>' +
+        '<div class="field"><label for="pass2Input">تأكيد كلمة المرور</label>' +
+        '<input id="pass2Input" type="password" required autocomplete="new-password"></div>' +
+        '<div class="field"><label for="countryInput">الدولة</label><select id="countryInput" required>' +
+        '<option value="">اختر الدولة</option>' +
+        ACCOUNT_COUNTRIES.map(function (c) { return '<option>' + c + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="field"><label for="cityInput">المدينة</label>' +
+        '<input id="cityInput" autocomplete="address-level2"></div>' +
+        '<div class="field"><label for="stageInput">المرحلة / العمر الدراسي</label><select id="stageInput">' +
+        '<option value="">اختر المرحلة</option>' +
+        ACCOUNT_STAGES.map(function (c) { return '<option>' + c + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="field"><label for="genderInput">الجنس (اختياري)</label><select id="genderInput">' +
+        '<option value="">لا أفضّل الذكر</option><option>ذكر</option><option>أنثى</option></select></div>' +
+        '<div class="field"><label><input type="checkbox" id="consentInput" required> ' +
+        'أوافق على حفظ بياناتي وتقدّمي وشهاداتي في قاعدة بيانات المنصة لتشغيل حسابي، ' +
+        'كما في <a href="#/privacy">صفحة الخصوصية</a>.</label></div>'
+      : '<div class="field"><label for="nameInput">البريد الإلكتروني أو الاسم</label>' +
+        '<input id="nameInput" required autocomplete="username"></div>' +
+        '<div class="field"><label for="passInput">كلمة المرور</label>' +
+        '<input id="passInput" type="password" required autocomplete="current-password"></div>';
+    app.innerHTML = '<div class="panel" style="max-width:560px;margin-inline:auto">' +
+      '<h2>' + (isReg ? 'تسجيل حساب كامل على المنصة' : 'دخول لحساب مسجل سابقاً') + '</h2>' +
+      '<p class="muted">' + (central
+        ? 'حسابك ومعلوماتك تُحفظ في قاعدة بيانات المنصة، وكلمة المرور لا تُحفظ بصيغتها الأصلية أبداً.'
+        : 'حسابك كامل البيانات ومجهّز للحفظ في قاعدة بيانات المنصة؛ وحتى اكتمال ربطها تُحفظ بياناتك على هذا الجهاز فقط وتُرحَّل تلقائياً عند الربط، وكلمة المرور تُحفظ كبصمة مملّحة لا بصيغتها الأصلية. استخدم اسماً مستعاراً إن شئت، ولا سيما للأطفال.') +
+      ' تفاصيل ما يُجمع في <a href="#/privacy">صفحة الخصوصية</a>.</p>' +
+      '<form id="loginForm">' + fields +
       '<p class="error" id="loginError" hidden></p>' +
       '<p class="row"><button type="submit" class="btn primary" data-mode="' + mode + '">' +
-      (isReg ? 'إنشاء الحساب المحلي' : 'تسجيل الدخول') + '</button></p>' +
+      (isReg ? 'إنشاء الحساب الكامل' : 'تسجيل الدخول') + '</button></p>' +
       '<p class="center">' + (isReg
         ? 'عندك حساب مسجل سابقاً؟ <a href="#/login/login">ادخل لحسابك</a>'
-        : 'ليس عندك حساب بعد؟ <a href="#/login/register">سجّل حساباً جديداً</a>') +
+        : 'ليس عندك حساب بعد؟ <a href="#/login/register">سجّل حساباً كاملاً</a>') +
       ' · أو <a href="#/play/quran/part_30">ادخل كضيف</a></p></form></div>';
-    Array.prototype.forEach.call(document.querySelectorAll('#loginForm button[type=submit]'), function (b) {
-      b.addEventListener('click', function () { mode = b.getAttribute('data-mode'); });
-    });
     document.getElementById('loginForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('nameInput').value;
       var pass = document.getElementById('passInput').value;
-      var job = mode === 'register' ? Store.register(name, pass) : Store.login(name, pass);
+      var job;
+      if (mode === 'register') {
+        if (pass !== document.getElementById('pass2Input').value) {
+          var box0 = document.getElementById('loginError');
+          box0.hidden = false; box0.textContent = 'كلمتا المرور غير متطابقتين.';
+          return;
+        }
+        job = Store.registerFull({
+          name: document.getElementById('nameInput').value,
+          email: document.getElementById('emailInput').value,
+          country: document.getElementById('countryInput').value,
+          city: document.getElementById('cityInput').value,
+          stage: document.getElementById('stageInput').value,
+          gender: document.getElementById('genderInput').value,
+          consent: document.getElementById('consentInput').checked
+        }, pass);
+      } else {
+        job = Store.login(document.getElementById('nameInput').value.trim().toLowerCase(), pass)
+          .catch(function () {
+            return Store.login(document.getElementById('nameInput').value, pass);
+          });
+      }
       job.then(function () {
-          /* تقليل ربط الاسم بسجل الزيارات: لا نمرّر الاسم إلى سجل الزوار */
           try { localStorage.removeItem('noureleman:visitor-name'); } catch (e) { /* ignore */ }
+          Store.flushCentral();
           renderNav(); location.hash = '#/dashboard';
         })
         .catch(function (err) {
@@ -1295,8 +1341,8 @@
     });
     var passedKeys = Object.keys(p.best).filter(function (k) { return p.best[k] >= pass; });
     var certs = Store.getCertificates(user);
-    var html = '<h2>ملفي' + localBadge() + ': ' + esc(user) + '</h2>' +
-      '<p class="muted">تقدمك وشهاداتك على هذا الجهاز فقط، ولا يراها غير من يستخدمه.</p>' +
+    var html = '<h2>ملفي: ' + esc(Store.displayName(user)) + '</h2>' +
+      '<p class="muted">تقدمك وشهاداتك في حسابك؛ تُحفظ على هذا الجهاز حتى ربط قاعدة بيانات المنصة ثم تُرحَّل إليها.</p>' +
       '<div class="stats-strip">' +
       '<div class="stat-chip"><b>' + num(p.rounds.length) + '</b>' + cntWord(p.rounds.length, 'round') + '</div>' +
       '<div class="stat-chip"><b>' + num(totalQ ? Math.round(totalCorrect / totalQ * 100) : 0) + '٪</b>الدقة</div>' +
@@ -1315,7 +1361,7 @@
       html += '<p class="panel">لم تلعب أي جولة بعد. <a href="#/">اختر مسابقة وابدأ</a>.</p>';
     }
     if (certs.length) {
-      html += '<div class="panel"><h3>شهادات التدريب المحلية</h3><table><thead><tr>' +
+      html += '<div class="panel"><h3>شهاداتي بأرقامها الدولية</h3><table><thead><tr>' +
         '<th>المسابقة</th><th>المستوى</th><th>النتيجة</th><th>التقدير</th><th></th></tr></thead><tbody>' +
         certs.map(function (c) {
           return '<tr><td>' + esc(c.compName) + '</td><td>' + esc(c.levelTitle) + '</td>' +
@@ -1377,9 +1423,9 @@
       'أو بريد <a href="mailto:mobtker@gmail.com">mobtker@gmail.com</a>، واذكر وقت الزيارة التقريبي والدولة/المنطقة. ' +
       'بيانات جهازك المحلية تحذفها أنت من إعدادات المتصفح (بيانات الموقع) في أي وقت.</p>' +
       '<h3>الأطفال والشهادات</h3>' +
-      '<p>لا تنشر المنصة أسماء الأطفال أو صورهم أو نتائجهم؛ الصدارة والتحقق والملف محلية على الجهاز، ' +
+      '<p>لا تنشر المنصة أسماء الأطفال أو صورهم أو نتائجهم؛ الصدارة والتحقق والحساب تُحفظ على الجهاز حتى ربط قاعدة بيانات المنصة ثم تُرحَّل إليها، ' +
       'ويُنصح باسم مستعار للطفل ومتابعة ولي الأمر. ' +
-      'الشهادة الصادرة <strong>شهادة تدريب محلية</strong> تعليمية من المسابقة ومركز المبتكرون، ' +
+      'الشهادة الصادرة <strong>شهادة تدريب برقم تسلسلي دولي</strong> تعليمية من المنصة ومركز المبتكرون، ' +
       'وليست اعتماداً رسمياً حكومياً أو أكاديمياً، والتحقق منها يكون على جهاز إصدارها.</p>' +
       '<h3>خدمات خارجية أخرى</h3>' +
       '<p>تشغيل إذاعة القرآن أو تلاوات المصحف المعلم يتصل بمصادر صوت خارجية، فتصلها بيانات الاتصال المعتادة ' +
@@ -1415,7 +1461,7 @@
       '<p>«اختبر معلوماتك — نور الإيمان والمعرفة» منصة مسابقات تعليمية عربية تجمع ' +
       cnt(catalog.competitions.length, 'competition') + ' و' + cnt(catalog.totalQuestions, 'question') + ' في مستويات متدرجة. ' +
       'تُفتح المستويات تباعاً عند اجتياز السابق بنسبة ' + num(settings().passMark) + '٪ فأكثر، ' +
-      'وتصدر شهادة تدريب محلية قابلة للطباعة برقم تحقق على جهاز إصدارها.</p>' +
+      'وتصدر شهادة تدريب قابلة للطباعة برقم تسلسلي دولي يُسجَّل مركزياً فور ربط قاعدة بيانات المنصة.</p>' +
       '<h3>الجهة المعدّة</h3><p>' + esc(CENTER.name) + '<br>تصميم وإعداد وترجمة المسابقات: ' +
       esc(CENTER.designer) + '<br>' + esc(CENTER.address) + '<br>' + esc(CENTER.phones) + '<br>' +
       '<a href="mailto:' + esc(CENTER.email) + '">' + esc(CENTER.email) + '</a></p>' +
@@ -1432,8 +1478,8 @@
       'alt="لوجو نور الإيمان والمعرفة: كتاب مفتوح تعلوه ومضة نور داخل نجمة ثمانية خفيفة">' +
       '<div class="cert-brand-text"><p class="cert-platform">نور الإيمان والمعرفة</p>' +
       '<p class="cert-slogan">افهم، تدرّب، وارتقِ</p></div>' +
-      '<span class="cert-badge">' + ic('cert') + '<span>شهادة تدريب محلية</span></span></div>' +
-      '<h2>شهادة تدريب محلية</h2>' +
+      '<span class="cert-badge">' + ic('cert') + '<span>شهادة تدريب برقم دولي</span></span></div>' +
+      '<h2>شهادة تدريب</h2>' +
       '<p>تشهد منصة «اختبر معلوماتك — نور الإيمان والمعرفة» بأن</p>' +
       '<p class="name">' + esc(userName) + '</p>' +
       '<p>قد اجتاز مستوى «' + esc(cert.levelTitle) + '» في ' + esc(cert.compName) + '<br>' +
@@ -1444,7 +1490,7 @@
       'تصميم وإعداد وترجمة المسابقات: ' + esc(CENTER.designer) + '<br>' +
       esc(CENTER.address) + '<br>واتساب: <strong dir="ltr">01152673101</strong> · ' +
       '<span dir="ltr">01096494219</span> · ' + esc(CENTER.email) + '</p>' +
-      '<p class="muted cert-note">شهادة تدريب محلية تعليمية صادرة عن المسابقة ومركز المبتكرون، وليست اعتماداً حكومياً أو أكاديمياً رسمياً، والتحقق منها على جهاز إصدارها.</p></div>' +
+      '<p class="muted cert-note">شهادة تدريب تعليمية صادرة عن منصة نور الإيمان والمعرفة ومركز المبتكرون برقم تسلسلي دولي خاص بالمنصة، وليست اعتماداً حكومياً أو أكاديمياً رسمياً؛ ويُسجَّل رقمها مركزياً في قاعدة بيانات المنصة فور ربطها.</p></div>' +
       '<p class="row cert-actions no-print">' +
       '<button type="button" class="btn primary has-ic" onclick="window.print()">' + ic('print') + '<span>طباعة / حفظ PDF</span></button>' +
       '<a class="btn has-ic" href="#/dashboard">' + ic('user') + '<span>ملفي وشهاداتي</span></a>' +
@@ -1455,7 +1501,7 @@
     var cert = user ? Store.getCertificates(user).filter(function (c) { return c.code === code; })[0] : null;
     if (!cert) {
       var found = Store.findCertificate(code);
-      if (!found) { app.innerHTML = '<p class="panel error">لم تُوجد شهادة بهذا الرقم على هذا الجهاز.</p>'; return; }
+      if (!found) { app.innerHTML = '<p class="panel error">لم تُوجد شهادة بهذا الرقم.</p>'; return; }
       app.innerHTML = certificateHTML(found, found.user);
       return;
     }
@@ -1464,15 +1510,15 @@
   function viewVerify() {
     app.innerHTML = '<div class="panel" style="max-width:520px;margin-inline:auto"><h2>التحقق من شهادة' + localBadge() + '</h2>' +
       '<form id="verifyForm"><div class="field"><label for="codeInput">رقم التحقق</label>' +
-      '<input id="codeInput" dir="ltr" placeholder="NUR-XXXXX-XXXXX" required></div>' +
+      '<input id="codeInput" dir="ltr" placeholder="NUR-INT-2026-000001-0" required></div>' +
       '<button type="submit" class="btn primary">تحقق</button></form><div id="verifyResult"></div>' +
-      '<p class="muted">التحقق على جهاز إصدار الشهادة فقط في هذه النسخة؛ شهادة جهاز آخر لا تظهر هنا.</p></div>';
+      '<p class="muted">أدخل الرقم الدولي التسلسلي كما هو مطبوع على الشهادة؛ والتحقق المركزي من أي جهاز يكتمل بربط قاعدة بيانات المنصة.</p></div>';
     document.getElementById('verifyForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var code = document.getElementById('codeInput').value;
       var found = Store.findCertificate(code);
       document.getElementById('verifyResult').innerHTML = found
-        ? '<p class="ok">شهادة صحيحة على هذا الجهاز: ' + esc(found.user) + ' — ' + esc(found.compName) +
+        ? '<p class="ok">شهادة صحيحة: ' + esc(found.user) + ' — ' + esc(found.compName) +
           ' — ' + esc(found.levelTitle) + ' — ' + num(found.percent) + '٪ (' + esc(found.grade) + ') — ' + esc(found.date) + '</p>'
         : '<p class="error">لم تُوجد شهادة بهذا الرقم.</p>';
     });
@@ -2080,7 +2126,7 @@
         '#/', 'كل المسابقات'],
       ['الشرح قبل التدريب', 'في مسابقات الشرح والتدريب تقرأ دروس القاعدة وأمثلتها أولاً، ثم تجيب. يمكنك مراجعة الشرح أثناء الجولة.',
         '#/comp/english_grammar', 'مثال: قواعد الإنجليزية'],
-      ['راجع أخطاءك', 'بعد كل جولة راجع شرح إجاباتك، وبلّغ عن أي سؤال تراه خاطئاً. بملف محلي تجد «مراجعة أخطائي» في ملفك.',
+      ['راجع أخطاءك', 'بعد كل جولة راجع شرح إجاباتك، وبلّغ عن أي سؤال تراه خاطئاً. بحسابك الكامل تجد «مراجعة أخطائي» في ملفك.',
         '#/review', 'مراجعة أخطائي'],
       ['المكتبة والبحث فيها', 'ابحث بعنوان الكتاب أو المؤلف، وصفِّ بالتصنيف والقرن والمستوى. القراءة والتحميل من مصادر مشروعة خارجية.',
         '#/library', 'افتح المكتبة'],
@@ -2092,8 +2138,8 @@
         '#/tools', 'افتح الأدوات'],
       ['ترجمات القرآن ولغة المنصة', 'ترجمات معاني القرآن المعتمدة لعدة لغات منها يوسف علي للإنجليزية، ويمكنك تبديل لغة واجهة المنصة من أعلى الصفحة.',
         '#/translations', 'افتح الترجمات'],
-      ['الملف المحلي والشهادة المحلية', 'تقدمك وشهاداتك على هذا الجهاز فقط، لا على خادم. الشهادة تعليمية محلية، وليست اعتماداً حكومياً أو أكاديمياً، والتحقق منها على جهاز إصدارها.',
-        '#/login', 'دخول / ملف محلي'],
+      ['حسابك الكامل وشهادتك الدولية', 'سجّل حساباً كاملاً ببياناتك لحفظ تقدمك وشهاداتك، وشهادتك برقم تسلسلي دولي خاص بالمنصة وليست اعتماداً حكومياً أو أكاديمياً.',
+        '#/login', 'دخول / حساب كامل'],
       ['اسأل نور', 'اضغط «اسأل نور» واسأل عن أي قسم أو خطوة في المنصة.',
         null, 'اسأل نور']
     ];

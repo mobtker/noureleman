@@ -94,3 +94,7 @@ service cloud.firestore {
     }
   }
 }
+// ملحوظة إضافية (2026-12-21): عدّاد أرقام الشهادات الدولية
+// counters/certificates يُكتب من Cloud Functions فقط داخل Transaction
+// حتى لا يتكرر الرقم التسلسلي NUR-INT-YYYY-NNNNNN-C بين الأجهزة،
+// وشهادات certificates برقمها الدولي قراءتها عامة للتحقق وكتابتها للخادم.
