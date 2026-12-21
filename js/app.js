@@ -471,16 +471,36 @@
   function viewHome() {
     var visible = catalog.competitions.filter(function (c) { return c.visible !== false; });
     var totalLevels = visible.reduce(function (a, c) { return a + c.levelsCount; }, 0);
-    function sectionCard(inner, attrs, icon) {
-      return '<' + attrs + ' class="section-card">' +
+    function sectionCard(inner, attrs, icon, tone) {
+      return '<' + attrs + ' class="section-card tone-' + (tone || 'emerald') + '">' +
         '<span class="section-icon" aria-hidden="true">' + ic(icon, 'ic-section') + '</span>' + inner + '</' +
         attrs.split(' ')[0] + '>';
     }
+    var currentUser = Store.currentUser();
+    var inviteCard = currentUser
+      ? '<section class="invite-card" aria-label="ترحيب بالمتسابق">' +
+        '<span class="invite-icon" aria-hidden="true">' + ic('user', 'ic-section') + '</span>' +
+        '<h3>أهلاً بعودتك، ' + esc(currentUser) + '</h3>' +
+        '<p>تقدّمك وشهاداتك محفوظة في ملفك المحلي على هذا الجهاز.</p>' +
+        '<div class="invite-actions">' +
+        '<a class="btn primary has-ic" href="#/dashboard">' + ic('user') + '<span>متابعة ملفي وتقدّمي</span></a>' +
+        '<a class="btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span>ابدأ جولة الآن</span></a>' +
+        '</div></section>'
+      : '<section class="invite-card" aria-label="دعوة للتسجيل أو الدخول كضيف">' +
+        '<span class="invite-icon" aria-hidden="true">' + ic('user', 'ic-section') + '</span>' +
+        '<h3>ابدأ رحلتك</h3>' +
+        '<p>سجّل ملفاً محلياً لحفظ تقدّمك وشهاداتك على جهازك، أو ادخل كضيف للتجربة فوراً.</p>' +
+        '<div class="invite-actions">' +
+        '<a class="btn primary has-ic" href="#/login">' + ic('user') + '<span>تسجيل ملف محلي</span></a>' +
+        '<a class="btn guest-btn has-ic" href="#/play/quran/part_30">' + ic('signpost') + '<span>الدخول كضيف</span></a>' +
+        '</div>' +
+        '<p class="invite-note">التسجيل محلي على هذا الجهاز ولا حساب مركزي بعد؛ وجولة الضيف لا تُحفظ ولا تفتح مستوى ولا تُصدر شهادة.</p>' +
+        '</section>';
     var html =
       '<section class="hero hero-compact"><h2>نور الإيمان والمعرفة</h2>' +
       '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
-      '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة">' +
-      '<a class="btn primary home-train-btn has-ic" href="#/play/quran/part_30">' + ic('play') + '<span data-i18n="guest_try">جرّب جولة كضيف</span></a></div>' +
+      '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة"></div>' +
+      inviteCard +
       '<div class="home-filters">' +
       '<div class="field combo-field"><label for="homeCat">تصنيف المسابقات</label>' +
       '<select id="homeCat" class="combo">' + CATEGORIES.map(function (c) {
@@ -500,16 +520,16 @@
       '<section class="home-masahif" aria-label="المصاحف">' +
       '<h3 class="home-masahif-title"><a href="#/masahif">المصاحف</a></h3>' +
       '<div class="section-grid home-masahif-grid">' +
-      sectionCard('<h3>المصحف المعلم</h3><p>استمع وكرّر آيةً آية.</p>', 'a href="#/mushaf"', 'mushaf') +
-      sectionCard('<h3>مصحف المدينة الورقي</h3><p>صفحات المصحف كما في الطبعة.</p>', 'a href="#/madinah"', 'bookStar') +
-      sectionCard('<h3>تسميع مصحف مكة</h3><p>سمّع واكشف وصحّح.</p>', 'a href="#/tasmee"', 'review') +
-      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة.</p>', 'a href="#/translations"', 'library') +
-      sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
+      sectionCard('<h3>المصحف المعلم</h3><p>استمع وكرّر آيةً آية.</p>', 'a href="#/mushaf"', 'mushaf', 'emerald') +
+      sectionCard('<h3>مصحف المدينة الورقي</h3><p>صفحات المصحف كما في الطبعة.</p>', 'a href="#/madinah"', 'bookStar', 'teal') +
+      sectionCard('<h3>تسميع مصحف مكة</h3><p>سمّع واكشف وصحّح.</p>', 'a href="#/tasmee"', 'review', 'mint') +
+      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة.</p>', 'a href="#/translations"', 'globe', 'blue') +
+      sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio', 'amber') +
       '</div></section>' +
       /* بطاقات الأقسام: جملة واحدة قصيرة لكل بطاقة */
       '<nav class="section-grid" aria-label="أقسام المنصة">' +
-      sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library') +
-      sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools') +
+      sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library', 'sand') +
+      sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools', 'violet') +
       '</nav>' +
       /* المسار الأنسب: مختصر، قبل بطاقات المسابقات */
       '<section class="path-finder panel" aria-labelledby="pathFinderTitle">' +
