@@ -166,3 +166,16 @@ html[dir="rtl"] [data-i18n] { unicode-bidi: plaintext; }
 @media (prefers-reduced-motion: reduce) {
   .nour-tr *, .nour-lang-switcher * { transition: none !important; }
 }
+
+/* ---------- ترجمة كل المحتوى والمحاذاة بحسب اللغة ---------- */
+.mt-notice{max-width:1100px;margin:10px auto;padding:10px 16px;text-align:center;font-weight:700;color:#0b4335;background:#f3e5c3;border:1.5px solid #c9a86a;border-radius:14px}
+.mt-notice .mt-toggle{min-height:44px;margin-inline-start:10px;padding:6px 16px;font:inherit;font-weight:700;color:#fff;background:#0b4335;border:1.5px solid #c9a86a;border-radius:999px;cursor:pointer}
+html[dir="ltr"] body{text-align:left}
+html[dir="ltr"] p,html[dir="ltr"] li,html[dir="ltr"] td,html[dir="ltr"] th{text-align:left}
+html[dir="ltr"] main p{text-align:justify}
+html[dir="ltr"] ul,html[dir="ltr"] ol{padding-left:1.4em;padding-right:0}
+html[dir="rtl"] p,html[dir="rtl"] li,html[dir="rtl"] td,html[dir="rtl"] th{text-align:right}
+html[dir="rtl"] main p{text-align:justify}
+html[dir="rtl"] ul,html[dir="rtl"] ol{padding-right:1.4em;padding-left:0}
+html[dir] h1,html[dir] h2,html[dir] h3,html[dir] button,html[dir] .btn{text-align:center}
+.qa-quran-text,.qa-ayah,.nm-ayah,.nt-ayah-text,.nour-tr-arabic,.lt-adhkar-text{direction:rtl;text-align:right}

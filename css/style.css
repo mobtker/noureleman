@@ -3091,3 +3091,12 @@ body.focus-view .news-ticker{display:none!important}
   .tick-hide{margin-inline:4px;padding:4px 8px}
 }
 @media print{.news-ticker,.header-side{display:none!important}}
+
+/* ===== ترتيب صلاح: المصاحف صف واحد، والهيدر صف واحد، والشريط فوقه ===== */
+.home-masahif-grid{display:flex;flex-wrap:nowrap;gap:12px;align-items:stretch}
+.home-masahif-grid .section-card{flex:1 1 0;min-width:0;text-align:center}
+@media (max-width:900px){.home-masahif-grid{flex-wrap:wrap}.home-masahif-grid .section-card{flex:1 1 30%}}
+@media (max-width:560px){.home-masahif-grid .section-card{flex:1 1 44%}}
+.header-topbar{flex-wrap:nowrap}
+.header-side{flex-wrap:nowrap}
+@media (max-width:720px){.header-topbar{flex-wrap:nowrap}.header-side{flex-wrap:wrap}}

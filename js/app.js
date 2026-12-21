@@ -503,13 +503,13 @@
       sectionCard('<h3>المصحف المعلم</h3><p>استمع وكرّر آيةً آية.</p>', 'a href="#/mushaf"', 'mushaf') +
       sectionCard('<h3>مصحف المدينة الورقي</h3><p>صفحات المصحف كما في الطبعة.</p>', 'a href="#/madinah"', 'bookStar') +
       sectionCard('<h3>تسميع مصحف مكة</h3><p>سمّع واكشف وصحّح.</p>', 'a href="#/tasmee"', 'review') +
+      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة.</p>', 'a href="#/translations"', 'library') +
+      sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
       '</div></section>' +
       /* بطاقات الأقسام: جملة واحدة قصيرة لكل بطاقة */
       '<nav class="section-grid" aria-label="أقسام المنصة">' +
       sectionCard('<h3>المكتبة</h3><p>ابحث في كتب مرتبة بموضوعها.</p>', 'a href="#/library"', 'library') +
-      sectionCard('<h3>إذاعة القرآن</h3><p>استمع للبث المباشر من القاهرة.</p>', 'a href="#/radio"', 'radio') +
       sectionCard('<h3>الأدوات</h3><p>أذكار وقبلة وحاسبات مفيدة.</p>', 'a href="#/tools"', 'tools') +
-      sectionCard('<h3>ترجمات القرآن الكريم</h3><p>معاني القرآن بترجمات معتمدة لعدة لغات.</p>', 'a href="#/translations"', 'library') +
       '</nav>' +
       /* المسار الأنسب: مختصر، قبل بطاقات المسابقات */
       '<section class="path-finder panel" aria-labelledby="pathFinderTitle">' +
