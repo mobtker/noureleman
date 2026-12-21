@@ -183,6 +183,12 @@
     kids_numbers: 'abacus', asma_allah: 'medallion99', adhkar: 'beads', islamic_cities: 'city'
   };
   function compIconName(c) { return COMP_ICONS[c && c.slug] || 'star8'; }
+  /* أيقونة اسم المسابقة داخل إطار نجمي داكن بلونها: أبيض سميك الخط
+     على خلفية مغمقة من لون المسابقة، بتناقض محسوب لا يقل عن 4.5 */
+  function compTitleIcon(c, cls) {
+    return '<span class="comp-title-icon" style="--comp-color:' + esc(c && c.color || '#0b4335') +
+      '" aria-hidden="true">' + ic(compIconName(c), cls || 'ic-comp-title') + '</span>';
+  }
   var CAT_ICONS = {
     'الكل': 'grid', 'قرآن وعلوم شرعية': 'bookStar', 'سيرة وقصص': 'route',
     'لغات للكبار': 'dict', 'لغة ومعرفة': 'bulb', 'تاريخ وجغرافيا': 'globePin',
@@ -687,7 +693,7 @@
     if (!comp) { app.innerHTML = '<p class="error">المسابقة غير موجودة.</p>'; return; }
     var user = Store.currentUser();
     var best = user ? Store.bestByLevel(user, slug) : {};
-    var head = '<h2 class="has-ic comp-head">' + ic(compIconName(comp), 'ic-head-lg') + '<span>' + esc(comp.name) + '</span></h2>' +
+    var head = '<h2 class="has-ic comp-head">' + compTitleIcon(comp) + '<span>' + esc(comp.name) + '</span></h2>' +
       (comp.hasLessons
         ? '<p class="panel center">شرح وتدريب: اقرأ دروس القاعدة أولاً، ثم أجب؛ ويمكنك مراجعة الشرح أثناء الجولة.</p>' : '') +
       '<p class="muted">' + cnt(comp.questions, 'question') + ' · ' + cnt(comp.levelsCount, 'level') + ' · ' +
@@ -1386,7 +1392,7 @@
     app.innerHTML = privacyHTML() + '<h2>المصادر والتراخيص والتنبيهات</h2>' +
       '<p class="muted">حُفظت المصادر والتراخيص والتنبيهات كما وردت في ملفات البنوك الأصلية.</p>' +
       catalog.competitions.map(function (c) {
-        var html = '<div class="panel"><h3 class="has-ic">' + ic(compIconName(c), 'ic-head') + '<span>' + esc(c.name) + '</span></h3>';
+        var html = '<div class="panel"><h3 class="has-ic">' + compTitleIcon(c, 'ic-comp-title ic-comp-title-sm') + '<span>' + esc(c.name) + '</span></h3>';
         if (c.notice) html += '<p>' + esc(c.notice) + '</p>';
         if (c.sources && c.sources.length) {
           html += '<ul>' + c.sources.map(function (s) {
@@ -1510,7 +1516,7 @@
   }
 
   function viewLessons(comp, levelId, levelTitle, lessons, questionCount, startRound, user) {
-    app.innerHTML = '<h2 class="has-ic comp-head">' + ic(compIconName(comp), 'ic-head-lg') + '<span>' + esc(comp.name) + '</span></h2>' +
+    app.innerHTML = '<h2 class="has-ic comp-head">' + compTitleIcon(comp) + '<span>' + esc(comp.name) + '</span></h2>' +
       '<p class="muted center">' + esc(levelTitle) + ' · ' + cnt(questionCount, 'question') + ' في هذا المستوى · ' +
       cnt(lessons.length, 'lesson') + ' شرح قبل التدريب</p>' +
       preRoundNotice(user) +

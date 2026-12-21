@@ -3383,3 +3383,30 @@ footer.site .footer-rights{color:#cfe3d2;font-size:14.5px}
   footer.site .footer-brand{flex-direction:column;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.identity-option{transition:none}}
+
+/* ===== تناقض أيقونات مسميات المسابقات (طلب صلاح) =====
+   أيقونة بيضاء سميكة الخط على إطار نجمي مغمق من لون المسابقة نفسه
+   (74% من اللون إلى 58% منه مع الأسود)، فتباين الأبيض مع أفتح نقطة
+   في التدرج لا يقل عن 5.11 في ألوان المسابقات الخمس والثلاثين كلها،
+   وعنوان المسابقة داكن #0a2e23 على بطاقتها الفاتحة بتباين فوق 12. */
+.card .icon{color:#fff;background:linear-gradient(160deg,
+  color-mix(in srgb,var(--comp-color,#0b4335) 74%,#000),
+  color-mix(in srgb,var(--comp-color,#0b4335) 58%,#000));
+  filter:drop-shadow(0 5px 9px rgba(18,38,31,.42))}
+.ic-comp{stroke-width:2.7;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.card h3{color:#0a2e23;font-weight:800}
+.comp-title-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:62px;height:62px;color:#fff;clip-path:var(--star-clip);
+  background:linear-gradient(160deg,
+    color-mix(in srgb,var(--comp-color,#0b4335) 74%,#000),
+    color-mix(in srgb,var(--comp-color,#0b4335) 58%,#000));
+  filter:drop-shadow(0 4px 8px rgba(18,38,31,.42))}
+.ic-comp-title{width:36px;height:36px;stroke-width:2.7;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.comp-title-icon:has(.ic-comp-title-sm){width:50px;height:50px}
+.ic-comp-title-sm{width:29px;height:29px}
+.comp-head{color:#0a2e23;font-weight:800}
+@media (max-width:640px){
+  .comp-title-icon{width:54px;height:54px}
+  .ic-comp-title{width:32px;height:32px}
+}
