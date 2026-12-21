@@ -3169,3 +3169,112 @@ body.focus-view .news-ticker{display:none!important}
   .ic-comp{width:38px;height:38px}
 }
 @media (prefers-reduced-motion:reduce){.section-card{transition:none}}
+
+/* ===== أيقونات متميزة وأحجام متناسقة وتباين واضح (طلب صلاح) =====
+   أيقونات أكبر بإطار نجمي/دائري ملون، بطاقات الصف الواحد متساوية
+   الارتفاع والعرض، مسميات داكنة على فاتح وبيضاء على داكن بتباين AA،
+   وشريط إخباري يتحرك تلقائياً من يسار المستخدم إلى يمينه. */
+:root{--ink-strong:#12261f;--ink-body:#1c2b25;--ink-soft2:#3a4d44}
+body{color:var(--ink-body)}
+h1,h2,h3,h4{color:#0a2e23}
+.muted,.meta,.invite-note{color:var(--ink-soft2)!important}
+.section-card h3,.card h3,.lib-card-body h3,.mx-card-title{color:#0a2e23}
+.section-card p,.card .meta,.lib-desc,.mx-card-line{color:#24382f}
+.badge{background:#f3e5c3;color:#5c3d0a;border-color:#b98d3e;font-weight:700}
+.badge-new{background:#b00000;color:#fff;border-color:#b00000}
+.btn{color:#0b4335;font-weight:700}
+.btn-primary,.btn.primary,.home-train-btn,.nm-btn-primary,.mx-card-btn{color:#fff}
+.invite-actions .guest-btn{color:#fff}
+header.site .brand h1,header.site .brand .sub{color:#fff8e1}
+footer.site,footer.site a,footer.site .footer-brand strong{color:#fff8e1}
+footer.site .footer-brand span{color:#f3e5c3}
+.cat-head h2,.tool-card h3,.lesson-head h3{color:#fff}
+.cat-count{background:#fff8e1;color:#0a2e23;font-weight:800}
+
+/* أيقونات متميزة: أكبر وأوضح وإطار ملون وظل خفيف وحجم موحد */
+.ic{stroke-width:2}
+.section-icon{width:78px;height:78px;flex:none;color:#fff;
+  filter:drop-shadow(0 4px 8px rgba(18,38,31,.35))}
+.ic-section{width:45px;height:45px}
+.card .icon{width:82px;height:82px;flex:none;color:#fff;
+  background:var(--comp-color,#0b4335);clip-path:var(--star-clip);
+  border:0;box-shadow:none;filter:drop-shadow(0 4px 8px rgba(18,38,31,.35))}
+.ic-comp{width:48px;height:48px}
+.cat-star{width:60px;height:60px;flex:none;background:#f3e5c3;
+  color:var(--cat-color,#0b4335);clip-path:var(--star-clip);
+  filter:drop-shadow(0 3px 6px rgba(18,38,31,.35))}
+.ic-cat{width:34px;height:34px}
+.ic-nav{width:26px;height:26px}
+.btn .ic,.tool-picker-btn .ic{width:1.45em;height:1.45em}
+.invite-icon{width:72px;height:72px}
+.invite-icon .ic-section{width:42px;height:42px}
+.mx-card-icon{width:92px;height:92px;border-width:2.5px;
+  box-shadow:0 4px 10px rgba(18,38,31,.18)}
+.mx-card-ic{width:54px;height:54px}
+.mx-head-icon{width:80px;height:80px}
+.mx-head-ic{width:46px;height:46px}
+.lib-cover-star{font-size:28px}
+.qa-entry-star,.qa-hero-star{font-size:40px}
+
+/* تناسق الأحجام: صفوف متساوية الارتفاع والعرض وشبكات منتظمة */
+.section-grid,.home-masahif-grid,.grid,.lib-grid,.tools-grid,.mx-grid,.guide-steps{
+  grid-auto-rows:1fr;align-items:stretch}
+.section-card{height:100%;min-height:176px;justify-content:flex-start;padding:18px 10px 14px}
+.section-card h3{min-height:3em;display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1.5;text-align:center}
+.section-card p{min-height:3.4em;display:flex;align-items:flex-start;justify-content:center;
+  font-size:15.5px;line-height:1.7;text-align:center}
+.home-masahif-grid .section-card{flex:1 1 0;min-width:0}
+.card{height:100%;display:flex;flex-direction:column;align-items:center}
+.card h3{min-height:3.2em;display:flex;align-items:center;justify-content:center;text-align:center}
+.card .meta{min-height:1.9em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
+.card .btn{margin-top:auto;min-height:54px;width:100%}
+.lib-card{height:100%}
+.lib-cover{min-height:140px}
+.lib-card-actions{margin-top:auto}
+.lib-card-actions .btn,.lib-card-actions button{min-height:52px}
+.tool-card{height:100%;display:flex;flex-direction:column}
+.mx-card{height:100%}
+.mx-card-title{min-height:3em;display:flex;align-items:center;justify-content:center}
+.guide-step{height:100%}
+.btn,button.btn,.tool-picker-btn,.mx-card-btn,.mx-cross-btn,.guide-whatsapp{min-height:54px}
+.btn.small{min-height:46px}
+select.combo,.field select,.nour-lang-select,input[type="search"]{min-height:54px}
+nav.main a,nav.main button{min-height:60px}
+.invite-actions .btn{min-height:56px}
+@media (min-width:900px){.guide-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .home-masahif-grid{flex-wrap:wrap}
+  .home-masahif-grid .section-card{flex:1 1 30%}
+}
+@media (max-width:640px){
+  .section-icon{width:64px;height:64px}
+  .ic-section{width:37px;height:37px}
+  .card .icon{width:70px;height:70px}
+  .ic-comp{width:41px;height:41px}
+  .cat-star{width:50px;height:50px}
+  .ic-cat{width:29px;height:29px}
+  .ic-nav{width:23px;height:23px}
+  .section-card{min-height:158px;padding:14px 8px 12px}
+  .section-card h3{font-size:18px}
+  .section-card p{font-size:14.5px}
+  .mx-card-icon{width:80px;height:80px}
+  .mx-card-ic{width:47px;height:47px}
+  .btn,button.btn,.tool-picker-btn{min-height:52px}
+  nav.main a,nav.main button{min-height:62px}
+}
+@media (max-width:560px){.home-masahif-grid .section-card{flex:1 1 44%}}
+
+/* الشريط الإخباري: حركة تلقائية متوسطة من يسار المستخدم إلى يمينه،
+   بولد، مسميات حمراء داكنة وشرح أزرق داكن على كريمي فاتح واضح */
+.news-ticker{background:#fff8e6;color:#002fa3}
+.tick-track{animation:tick-move-left-to-right 48s linear infinite;animation-play-state:running}
+.tick-label{color:#b00000;font-weight:800}
+.tick-desc{color:#002fa3;font-weight:800}
+.tick-badge{background:#b00000;color:#fff}
+.news-ticker:hover .tick-track,.news-ticker:focus-within .tick-track,
+.news-ticker.tick-paused .tick-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .tick-track{animation:none!important}
+  .section-card,.card,.lib-card,.mx-card{transition:none}
+}
