@@ -3446,3 +3446,21 @@ footer.site .footer-rights{color:#cfe3d2;font-size:14.5px}
     animation-play-state:paused!important}
   .news-ticker .tick-viewport{overflow:hidden!important}
 }
+
+/* ===== توسيط مسميات المسابقات (طلب صلاح) =====
+   أسماء المسابقات موسطة تماماً في بطاقات الواجهة وواجهة
+   المسابقات وعنوان صفحة المسابقة ومستوياتها، بأيقونتها
+   موسطة فوقها أو بجانبها، في العربية وغيرها، دون مساس
+   بمحاذاة نصوص القراءة والأسئلة والدروس. */
+.card{align-items:center!important;text-align:center!important}
+.card .icon{margin-inline:auto}
+.card h3{width:100%;display:flex;align-items:center;justify-content:center;
+  text-align:center!important;text-align-last:center;margin-inline:auto}
+.card .meta{width:100%;justify-content:center;text-align:center!important}
+.cat-head{justify-content:center!important;text-align:center!important}
+.cat-head h2{text-align:center!important}
+.comp-head{width:100%;display:flex;align-items:center;justify-content:center;
+  gap:12px;text-align:center!important;text-align-last:center;flex-wrap:wrap}
+.comp-head>span{text-align:center}
+.level .info{text-align:center}
+.level .info h3,.level .info p{text-align:center!important;text-align-last:center}
