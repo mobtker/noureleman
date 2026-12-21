@@ -3278,3 +3278,69 @@ nav.main a,nav.main button{min-height:60px}
   .tick-track{animation:none!important}
   .section-card,.card,.lib-card,.mx-card{transition:none}
 }
+
+/* ===== كائنات تملأ عرض الصفحة وتستغل الفراغات (طلب صلاح) =====
+   حاوية بعرض كامل بهوامش جانبية صغيرة، وشبكات تتوزع بمسافات
+   متساوية صغيرة، وترتيب ما تحت الهيدر كما في لقطة صلاح:
+   تنقل، دعوة تسجيل/ضيف، بحث وتصنيف وفرز، مصاحف وبقية الأقسام. */
+:root{--page-pad:clamp(8px,1.2vw,20px);--grid-gap:clamp(8px,1vw,14px)}
+html,body{width:100%;overflow-x:clip}
+.wrap{width:100%;max-width:none;margin:0 auto;
+  padding-inline:max(var(--page-pad),env(safe-area-inset-left)) max(var(--page-pad),env(safe-area-inset-right))}
+header.site .wrap,footer.site .wrap{max-width:none}
+.news-ticker{width:100%;margin-inline:0}
+.header-topbar{width:100%;justify-content:space-between}
+nav.main{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+nav.main a,nav.main button{flex:1 1 0;min-width:0}
+main,.hero,.panel,.cat-section,.path-finder,.guide,.invite-card,
+.home-masahif,.section-grid,.grid,.lib-grid,.tools-grid,.mx-grid,
+.guide-steps,.lib-filters,.tool-picker-top,.mt-notice{width:100%;max-width:none}
+.hero{margin-inline:0}
+.home-toolbar,.home-filters{max-width:none}
+.guide{max-width:none}
+.guide-video-wrap{max-width:min(1100px,100%)}
+.section-grid,.grid,.lib-grid,.tools-grid,.mx-grid,.guide-steps,
+.lib-filters{gap:var(--grid-gap);justify-content:stretch}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.lib-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+.tools-grid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+.section-card,.card,.lib-card,.tool-card,.mx-card,.guide-step{width:100%;min-width:0}
+.home-masahif-grid{display:flex;flex-wrap:nowrap;gap:var(--grid-gap);width:100%}
+.home-masahif-grid .section-card{flex:1 1 0;min-width:0}
+nav.section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.path-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:var(--grid-gap);width:100%}
+.path-finder .btn{max-width:none;width:100%}
+.tool-stage>.tool-card{max-width:none!important;margin-inline:0}
+.tool-picker-search{max-width:none}
+table{width:100%}
+/* ما تحت الهيدر بوضوح عال: دعوة تملأ العرض وزراها متساويان */
+.invite-card{margin:10px 0;padding:18px clamp(10px,2vw,28px);text-align:center}
+.invite-actions{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.invite-actions .btn{flex:1 1 0;min-width:min(220px,100%);justify-content:center;font-size:19px}
+.invite-card h3{font-size:clamp(24px,3vw,34px);color:#0a2e23}
+.invite-card p{font-size:17.5px;color:#1c2b25}
+/* صف بحث وتصنيف وفرز متناسق يملأ الصفحة */
+.home-search-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--grid-gap);
+  width:100%;align-items:end;margin-top:12px}
+.home-search-row .home-filters{display:contents}
+.home-search-row .field{margin:0;min-width:0}
+.home-search-row label{display:block;text-align:center;font-weight:800;color:#0a2e23;margin-bottom:5px}
+.home-search-row input[type="search"],.home-search-row select.combo{
+  width:100%;height:56px;min-height:56px;font-size:17px;font-weight:700;
+  background:#fff;color:#12261f;border:2px solid #b98d3e;border-radius:12px;padding-inline:14px}
+@media (max-width:900px){.home-masahif-grid{flex-wrap:wrap}
+  .home-masahif-grid .section-card{flex:1 1 30%}}
+@media (max-width:640px){
+  :root{--page-pad:8px;--grid-gap:8px}
+  .home-search-row{grid-template-columns:1fr 1fr}
+  .home-search-field{grid-column:1/-1}
+  .invite-actions .btn{flex:1 1 100%}
+  nav.main a,nav.main button{flex:1 1 22%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
+  .lib-grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+}
+@media (max-width:560px){.home-masahif-grid .section-card{flex:1 1 44%}}
+/* استثناء قراءة مريحة: ألواح تملأ الحاوية ونصها بعرض مريح */
+.quiz-box,.qa-panel,.nm-wrap,.nt-wrap{width:100%;max-width:none}
+.quiz-box .q-text,.lesson-body,.lib-desc{max-width:72ch;margin-inline:auto}
+@media print{.wrap{max-width:none;padding:0}}

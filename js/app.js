@@ -496,11 +496,14 @@
         '</div>' +
         '<p class="invite-note">التسجيل محلي على هذا الجهاز ولا حساب مركزي بعد؛ وجولة الضيف لا تُحفظ ولا تفتح مستوى ولا تُصدر شهادة.</p>' +
         '</section>';
+    /* ترتيب ما تحت الهيدر كما في لقطة صلاح: دعوة، ثم بحث وتصنيف وفرز،
+       بلا عنوان أو شعار أو أرقام مكررة مع الهيدر والشريط الإخباري. */
     var html =
-      '<section class="hero hero-compact"><h2>نور الإيمان والمعرفة</h2>' +
-      '<p class="platform-slogan">افهم، تدرّب، وارتقِ</p>' +
-      '<div class="toolbar home-toolbar"><input type="search" id="searchBox" placeholder="ابحث عن مسابقة…" data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة"></div>' +
+      '<section class="hero hero-compact">' +
       inviteCard +
+      '<div class="home-search-row">' +
+      '<div class="field home-search-field"><label for="searchBox">بحث المسابقات</label>' +
+      '<input type="search" id="searchBox" placeholder="ابحث هنا..." data-i18n-ph="search_placeholder" value="' + esc(homeState.q) + '" aria-label="بحث عن مسابقة"></div>' +
       '<div class="home-filters">' +
       '<div class="field combo-field"><label for="homeCat">تصنيف المسابقات</label>' +
       '<select id="homeCat" class="combo">' + CATEGORIES.map(function (c) {
@@ -512,10 +515,7 @@
       '<option value="most"' + (homeState.sort === 'most' ? ' selected' : '') + '>الأكثر أسئلة</option>' +
       '<option value="fewest"' + (homeState.sort === 'fewest' ? ' selected' : '') + '>الأقل أسئلة</option>' +
       '<option value="name"' + (homeState.sort === 'name' ? ' selected' : '') + '>الاسم أبجدياً</option>' +
-      '</select></div></div>' +
-      '<p class="home-stats">' + cnt(visible.length, 'competition') + ' · ' +
-      cnt(catalog.totalQuestions, 'question') + ' · ' + cnt(totalLevels, 'level') +
-      ' و' + cntWord(totalLevels, 'station') + '</p></section>' +
+      '</select></div></div></div></section>' +
       /* المصاحف الثلاثة بارزة أعلى الأقسام: بطاقات كبيرة بجملة واحدة */
       '<section class="home-masahif" aria-label="المصاحف">' +
       '<h3 class="home-masahif-title"><a href="#/masahif">المصاحف</a></h3>' +
