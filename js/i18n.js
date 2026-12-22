@@ -3,8 +3,8 @@
    ترجمات معاني القرآن في قسمها الخاص (js/quran-translations.js).
    الاستخدام: عناصر [data-i18n="key"] و[placeholder عبر data-i18n-ph]
    و[aria-label عبر data-i18n-aria]، ومبدّل لغة switcherHTML()/wireSwitcher().
-   اللغة الافتراضية عند كل فتح جديد هي العربية بلا كشف للغة المتصفح؛
-   اختيار المستخدم يعمل أثناء جلسته فقط (sessionStorage) ولا يبقى لفتح جديد. */
+   اللغة الافتراضية أول مرة هي العربية بلا كشف للغة المتصفح؛
+   اختيار المستخدم يُحفظ على الجهاز (localStorage) ويبقى لفتح جديد. */
 (function (root) {
   'use strict';
   if (root.NourI18n) return;
@@ -655,9 +655,7 @@
   var byCode = {};
   LANGS.forEach(function (l) { byCode[l.code] = l; });
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-  function store(){ try { return root.sessionStorage || null; } catch(e){ return null; } }
-  /* إلغاء اختيار قديم محفوظ دائماً حتى تفتح المنصة بالعربية افتراضياً */
-  try { if (root.localStorage) root.localStorage.removeItem(STORAGE_KEY); } catch(e){}
+  function store(){ try { return root.localStorage || null; } catch(e){ return null; } }
   function current(){
     var s=store(), v=s? s.getItem(STORAGE_KEY):null;
     return (v && byCode[v]) ? v : 'ar';

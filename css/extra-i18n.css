@@ -203,3 +203,21 @@ h2.comp-head{display:flex!important;width:100%!important;flex-wrap:wrap;
 .level .info,.level .info>h3,.level .info>p{text-align:center!important;text-align-last:center!important}
 .path-picks li{justify-content:center!important;text-align:center!important}
 .challenge-card>p:first-child,.certificate p{text-align:center!important;text-align-last:center!important}
+
+/* ===== الترجمة الكاملة: شكل الموقع كاملاً باتجاه اللغة =====
+   English/Français: LTR ومحاذاة يسار مبررة للنصوص، والعناوين
+   والمسميات الموسطة تبقى موسطة؛ العربية RTL يمين مبررة. */
+html[dir="ltr"] .header-topbar,html[dir="ltr"] .visitor-topbar{direction:ltr}
+html[dir="rtl"] .header-topbar,html[dir="rtl"] .visitor-topbar{direction:rtl}
+html[dir="ltr"] footer.site p,html[dir="ltr"] .invite-card p,
+html[dir="ltr"] .identity-option span,html[dir="ltr"] .section-card p,
+html[dir="ltr"] .panel p,html[dir="ltr"] .guide-step p{
+  text-align:left;text-align-last:left;direction:ltr}
+html[dir="ltr"] main p:not(.center):not(.empty):not(.loading){
+  text-align:justify;text-align-last:left;direction:ltr}
+html[dir="ltr"] .tick-item{direction:ltr;text-align:left}
+html[dir="ltr"] .footer-brand,html[dir="ltr"] .brand{direction:ltr;text-align:left}
+html[dir="ltr"] .brand-text,html[dir="ltr"] .footer-brand>div{text-align:left}
+html[dir="ltr"] select.combo,html[dir="ltr"] .field label{direction:ltr}
+html[dir="ltr"] input[type="search"]{direction:ltr;text-align:left}
+html[dir="rtl"] footer.site p{text-align:right;text-align-last:right}
