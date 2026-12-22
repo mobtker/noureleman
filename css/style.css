@@ -3464,3 +3464,19 @@ footer.site .footer-rights{color:#cfe3d2;font-size:14.5px}
 .comp-head>span{text-align:center}
 .level .info{text-align:center}
 .level .info h3,.level .info p{text-align:center!important;text-align-last:center}
+
+/* توسيط شامل لمسميات المسابقات كما لقطة صلاح: المسار المناسب
+   وصفحة السؤال والنتيجة والتحدي والشهادة والمصادر، عربياً وغيره */
+.card .btn{margin-inline:auto;justify-content:center;text-align:center}
+#pathResult>p{text-align:center}
+.path-picks{list-style:none;padding:0}
+.path-picks li{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:10px;text-align:center}
+.path-picks li strong{text-align:center}
+main>h2{text-align:center!important;text-align-last:center}
+main>h2+p.muted{text-align:center}
+.challenge-card>p:first-child{text-align:center}
+.certificate{text-align:center}
+.certificate p{text-align:center;text-align-last:center}
+.cert-brand-text{text-align:center}
+.panel h3.has-ic{justify-content:center;text-align:center}
