@@ -407,3 +407,113 @@
 .home-masahif-title a { color: var(--primary, #0B4335); text-decoration: none; }
 .home-masahif-title a:hover, .home-masahif-title a:focus-visible { text-decoration: underline; }
 .home-masahif-grid .section-card { border: 2px solid var(--gold-dark, #8A5A17); }
+
+/* ============================================================
+   توسيط المسابقات كما لقطة صلاح — طبقة أخيرة حاسمة
+   extra-mushaf.css هو آخر ملف CSS يُحمَّل في index.html،
+   لذلك توضع القواعد هنا بعد extra-i18n.css حتى تكون الفائزة.
+   شريط التصنيف: الأيقونة والعنوان وشارة العدد مجموعة واحدة
+   في منتصف الشريط تماماً. بطاقة المسابقة: الأيقونة فوق الاسم
+   والاسم بسطريه والوسوم والبيانات وزر البدء، كلها موسطة،
+   في العربية وغيرها وعلى الهاتف والحاسوب.
+   ============================================================ */
+html[dir] .cat-section > header.cat-head {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-content: center !important;
+  text-align: center !important;
+  text-align-last: center !important;
+  margin-inline: auto !important;
+}
+html[dir] .cat-section > header.cat-head > .cat-star,
+html[dir] .cat-section > header.cat-head > .cat-count {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  align-self: center !important;
+  text-align: center !important;
+}
+html[dir] .cat-section > header.cat-head > h2 {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  align-self: center !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+
+html[dir] article.card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+html[dir] article.card > .icon {
+  flex: none !important;
+  align-self: center !important;
+  margin-inline: auto !important;
+}
+html[dir] article.card > h3.comp-name,
+html[dir] article.card > h3 {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  align-self: center !important;
+  margin-inline: auto !important;
+  padding-inline: 4px !important;
+  text-align: center !important;
+  text-align-last: center !important;
+  overflow-wrap: break-word !important;
+}
+html[dir] article.card > .meta {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+html[dir] article.card > .meta > .badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+html[dir] article.card > a.btn {
+  display: inline-flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+
+@media (max-width: 640px) {
+  html[dir] .cat-section > header.cat-head {
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  html[dir] article.card > h3.comp-name,
+  html[dir] article.card > h3,
+  html[dir] article.card > .meta,
+  html[dir] article.card > a.btn {
+    text-align: center !important;
+    text-align-last: center !important;
+  }
+}
