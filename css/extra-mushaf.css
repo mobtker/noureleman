@@ -517,3 +517,101 @@ html[dir] article.card > a.btn {
     text-align-last: center !important;
   }
 }
+
+/* ============================================================
+   مربعات التسميات نفسها موسطة في مساحة العمل (توضيح صلاح)
+   الشبكات الحقيقية: .grid بطاقات المسابقات في الرئيسية وواجهة
+   المسابقات ونتائج البحث، و.section-grid الأقسام،
+   و.home-masahif-grid المصاحف، و.mx-grid بطاقات المصاحف،
+   و.lib-grid المكتبة، و.tools-grid الأدوات.
+   تحويلها إلى صفوف مرنة موسطة: الصف الكامل يملأ العرض،
+   والصف الأخير الناقص (مربع أو مربعان أو ثلاثة) يتوسط
+   مساحة العمل ولا يلتصق باليمين أو اليسار، لأن المربع
+   له عرض أقصى فلا يتمدد ليملأ الفراغ وحده.
+   ============================================================ */
+html[dir] .cat-section > .grid,
+html[dir] .grid,
+html[dir] .section-grid,
+html[dir] .mx-grid,
+html[dir] .lib-grid,
+html[dir] .tools-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  align-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin-inline: auto !important;
+}
+html[dir] .grid > article.card {
+  flex: 1 1 260px !important;
+  max-width: 340px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html[dir] .section-grid > .section-card {
+  flex: 1 1 170px !important;
+  max-width: 260px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+html[dir] .home-masahif-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+}
+html[dir] .home-masahif-grid > .section-card {
+  flex: 1 1 180px !important;
+  max-width: 300px !important;
+}
+html[dir] .mx-grid > .mx-card {
+  flex: 1 1 280px !important;
+  max-width: 400px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html[dir] .lib-grid > .lib-card {
+  flex: 1 1 300px !important;
+  max-width: 400px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html[dir] .tools-grid > .tool-card {
+  flex: 1 1 330px !important;
+  max-width: 560px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html[dir] .tools-grid > .tools-group-title,
+html[dir] .tools-grid > .tools-grid { flex: 1 1 100% !important; max-width: 100% !important; }
+
+@media (max-width: 1024px) {
+  html[dir] .grid > article.card { flex-basis: 220px !important; max-width: 300px !important; }
+}
+@media (max-width: 860px) {
+  html[dir] .grid > article.card {
+    flex: 0 1 calc((100% - 28px) / 3) !important;
+    max-width: calc((100% - 28px) / 3) !important;
+  }
+}
+@media (max-width: 640px) {
+  html[dir] .grid > article.card {
+    flex: 0 1 calc((100% - 12px) / 2) !important;
+    max-width: calc((100% - 12px) / 2) !important;
+  }
+  html[dir] .section-grid > .section-card,
+  html[dir] .home-masahif-grid > .section-card {
+    flex: 0 1 calc((100% - 10px) / 2) !important;
+    max-width: calc((100% - 10px) / 2) !important;
+  }
+  html[dir] .lib-grid > .lib-card,
+  html[dir] .mx-grid > .mx-card,
+  html[dir] .tools-grid > .tool-card {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+  }
+}
