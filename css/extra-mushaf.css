@@ -676,3 +676,12 @@ html[dir="ltr"] .nm-ayah, html[dir="ltr"] .nt-ayah-text,
 html[dir="ltr"] .nour-tr-arabic, html[dir="ltr"] .lt-adhkar-text,
 html[dir="ltr"] .mushaf-ayah, html[dir="ltr"] .uthmani,
 html[dir="ltr"] .nour-tr { direction: rtl !important; }
+
+/* مساحة سفلية للفوتر حتى لا يحجبه شريط حجم الخط وزر «اسأل نور» العائمان */
+html { scroll-padding-bottom: 220px; }
+footer.site { padding-bottom: calc(220px + env(safe-area-inset-bottom)) !important; }
+@media (max-width: 640px) {
+  html { scroll-padding-bottom: 200px; }
+  footer.site { padding-bottom: calc(200px + env(safe-area-inset-bottom)) !important; }
+}
+@media print { footer.site { padding-bottom: 22px !important; } }

@@ -33,7 +33,7 @@
      الحجم موحد من CSS (.ic) والتباين يتبع لون النص (AA).
      ============================================================ */
   function txt(t, size) {
-    return '<text x="12" y="16.5" text-anchor="middle" font-size="' + (size || 12) +
+    return '<text class="no-translate-text" x="12" y="16.5" text-anchor="middle" font-size="' + (size || 12) +
       '" font-weight="700" fill="currentColor" stroke="none">' + t + '</text>';
   }
   var ARCH = '<path d="M5 21v-9a7 7 0 0 1 14 0v9"/><path d="M3 21h18"/>';
@@ -97,9 +97,9 @@
       '<circle cx="9.3" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="15.5" r="1" fill="currentColor" stroke="none"/>',
     blocks: '<rect x="3.5" y="13" width="8" height="8" rx="1"/><rect x="12.5" y="13" width="8" height="8" rx="1"/><path d="M12 3.5l4.5 7h-9z"/>',
     kidsArabic: '<rect x="4" y="9" width="10" height="11" rx="1.5"/><rect x="14" y="13" width="6.5" height="7" rx="1.5"/>' +
-      '<text x="9" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">أ</text>',
+      '<text class="no-translate-text" x="9" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">أ</text>',
     kidsEnglish: '<rect x="4" y="9" width="10" height="11" rx="1.5"/><rect x="14" y="13" width="6.5" height="7" rx="1.5"/>' +
-      '<text x="9" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">A</text>',
+      '<text class="no-translate-text" x="9" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">A</text>',
     abacus: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16"/>' +
       '<circle cx="8" cy="6.7" r="1.6"/><circle cx="12" cy="6.7" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/><circle cx="8" cy="17.3" r="1.6"/><circle cx="12" cy="17.3" r="1.6"/>',
     medallion99: '<rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/>' + txt('٩٩', 9),
@@ -158,7 +158,7 @@
     grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     sprout: '<path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-6.5-5.5 0 4 2.3 6 6.5 5.5zM12 11c0-3.5 2.5-5.5 6.5-5.5 0 4-2.3 6-6.5 5.5z"/>',
     column: '<path d="M4 4.5h16M5.5 7.5h13M7 7.5v9M10.3 7.5v9M13.7 7.5v9M17 7.5v9M5.5 19.5h13M4 16.5h16"/>',
-    dict: BOOK + '<text x="8" y="13.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">ع</text><text x="16" y="13.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">A</text>'
+    dict: BOOK + '<text class="no-translate-text" x="8" y="13.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">ع</text><text x="16" y="13.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">A</text>'
   };
   function ic(name, cls) {
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -544,11 +544,11 @@
       '<section class="home-about" aria-label="عن المنصة ومحتواها">' +
       '<h3 class="home-about-title">عن المنصة ومحتواها</h3>' +
       '<div class="home-stats">' +
-      '<div class="home-stat"><b>' + num(visible.length) + '</b><span>مسابقة</span></div>' +
-      '<div class="home-stat"><b>' + num(catalog.totalQuestions) + '</b><span>سؤال</span></div>' +
-      '<div class="home-stat"><b>' + num(totalLevels) + '</b><span>مستوى ومحطة</span></div>' +
-      '<div class="home-stat"><b>263</b><span>كتاباً في المكتبة</span></div>' +
-      '<div class="home-stat"><b>18</b><span>ترجمة لمعاني القرآن</span></div>' +
+      '<div class="home-stat"><b>' + num(visible.length) + '</b><span>مسابقات</span></div>' +
+      '<div class="home-stat"><b>' + num(catalog.totalQuestions) + '</b><span>أسئلة</span></div>' +
+      '<div class="home-stat"><b>' + num(totalLevels) + '</b><span>مستويات ومحطات</span></div>' +
+      '<div class="home-stat"><b>263</b><span>كتب في المكتبة</span></div>' +
+      '<div class="home-stat"><b>18</b><span>ترجمات لمعاني القرآن</span></div>' +
       '</div>' +
       '<nav class="section-grid home-about-grid" aria-label="أقسام المنصة">' +
       sectionCard('<h3>المسابقات</h3><p>' + num(visible.length) + ' مسابقة و' + num(catalog.totalQuestions) + ' سؤال بمستويات متدرجة.</p>', 'button type="button" data-scroll-comps', 'trophy', 'emerald') +

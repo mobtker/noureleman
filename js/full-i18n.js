@@ -16,7 +16,7 @@
   var ARABIC = /[\u0600-\u06FF]/;
   var SKIP = 'script,style,noscript,textarea,[data-no-translate],' +
     '.qa-quran-text,.qa-ayah,.nm-ayah,.nt-ayah-text,.nour-tr-arabic,' +
-    '.lt-adhkar-text,.mushaf-ayah,.uthmani,.asma-name,select.nour-lang-select,.mt-notice';
+    '.lt-adhkar-text,.mushaf-ayah,.uthmani,.asma-name,.no-translate-text,select.nour-lang-select,.mt-notice';
   var NOTICE = {
     en: ['Machine translation: questions and content are translated automatically and may err in religious terms. The Arabic original is authoritative.', 'Show Arabic original', 'Show translation'],
     fr: ['Traduction automatique : les questions et le contenu peuvent contenir des erreurs de terminologie religieuse. L’original arabe fait foi.', 'Afficher l’original arabe', 'Afficher la traduction'],
@@ -109,10 +109,15 @@
   "استمع للبث المباشر من القاهرة.": "Listen to the live broadcast from Cairo.",
   "عن المنصة ومحتواها": "About the platform and its content",
   "مسابقة": "quiz",
+  "مسابقات": "quizzes",
   "سؤال": "question",
+  "أسئلة": "questions",
   "مستوى ومحطة": "levels and stations",
+  "مستويات ومحطات": "levels and stations",
   "كتاباً في المكتبة": "books in the library",
+  "كتب في المكتبة": "books in the library",
   "ترجمة لمعاني القرآن": "translations of the Quran's meanings",
+  "ترجمات لمعاني القرآن": "translations of the Quran's meanings",
   "المسابقات": "Quizzes",
   "المكتبة": "Library",
   "263 كتاباً مرتباً بموضوعه.": "263 books arranged by subject.",
@@ -140,6 +145,9 @@
   "نحو ٥ دقائق": "About 5 minutes",
   "نحو ١٠ دقائق": "About 10 minutes",
   "نحو ٢٠ دقيقة": "About 20 minutes",
+  "نحو 5 دقائق": "About 5 minutes",
+  "نحو 10 دقائق": "About 10 minutes",
+  "نحو 20 دقيقة": "About 20 minutes",
   "اقترح المسار": "Suggest the path",
   "مسارك المقترح:": "Your suggested path:",
   "ابدأ التدريب": "Start training",
@@ -244,9 +252,9 @@
   "التنقل الرئيسي": "Navigation principale",
   "جارٍ تحميل المنصة…": "Chargement de la plateforme…",
   "اختبر معلوماتك — نور الإيمان والمعرفة": "Testez vos connaissances — Noor Al-Iman et Savoir",
-  "اختبر معلوماتك — نور الإيمان والمعرفة | 35 مسابقة و80,000 سؤال": "Testez vos connaissances — Noor Al-Iman et Savoir | 35 quizs et 80 000 questions",
+  "اختبر معلوماتك — نور الإيمان والمعرفة | 35 مسابقة و80,000 سؤال": "Testez vos connaissances — Noor Al-Iman et Savoir | 35 quiz et 80 000 questions",
   "معلومات الإعداد": "Informations de préparation",
-  "إعداد وتصميم وترجمة المسابقات: صلاح إبراهيم غندور محمد": "Quizs préparés, conçus et traduits par : Salah Ibrahim Ghandour Mohamed",
+  "إعداد وتصميم وترجمة المسابقات: صلاح إبراهيم غندور محمد": "Quiz préparés, conçus et traduits par : Salah Ibrahim Ghandour Mohamed",
   "مركز المبتكرون للإنترنت والخدمات العلمية · عمارة 137 شارع مصطفى النحاس، الحي الثامن، مدينة نصر، القاهرة، الدور الأول علوي": "Centre Al-Mubtakeron pour Internet et services scientifiques · Immeuble 137, rue Mostafa El-Nahas, 8e district, Nasr City, Le Caire, premier étage",
   "واتساب:": "WhatsApp :",
   "نتمنى لضيوف المنصة الفائدة والمتعة، ويسعدنا تلقي مقترحاتكم وتساؤلاتكم على الواتساب": "Nous souhaitons à nos invités bénéfice et plaisir, et accueillons vos suggestions et questions sur WhatsApp",
@@ -263,7 +271,7 @@
   "أخبار المنصة": "Actualités de la plateforme",
   "إخفاء": "Masquer",
   "إخفاء الشريط الإخباري": "Masquer le bandeau d'actualités",
-  "المسابقات:": "Quizs :",
+  "المسابقات:": "Quiz :",
   "الأسئلة:": "Questions :",
   "المصاحف الثلاثة:": "Les trois Mushafs :",
   "المصحف المعلم ومصحف المدينة الورقي وتسميع مصحف مكة": "Le Mushaf d'apprentissage, le Mushaf imprimé de Médine et la récitation de La Mecque",
@@ -292,11 +300,11 @@
   "تقدّمك وشهاداتك محفوظة في حسابك، وتُرحَّل إلى قاعدة بيانات المنصة فور ربطها.": "Votre progression et vos certificats sont enregistrés dans votre compte et seront migrés vers la base de la plateforme une fois liée.",
   "متابعة ملفي وتقدّمي": "Continuer vers mon profil et ma progression",
   "ابدأ جولة الآن": "Commencer une manche maintenant",
-  "بحث المسابقات": "Rechercher des quizs",
+  "بحث المسابقات": "Rechercher des quiz",
   "ابحث هنا...": "Rechercher ici...",
   "بحث عن مسابقة": "Rechercher un quiz",
-  "تصنيف المسابقات": "Catégorie de quizs",
-  "فرز المسابقات": "Trier les quizs",
+  "تصنيف المسابقات": "Catégorie de quiz",
+  "فرز المسابقات": "Trier les quiz",
   "الترتيب المعتمد": "Ordre approuvé",
   "الأكثر أسئلة": "Le plus de questions",
   "الأقل أسئلة": "Le moins de questions",
@@ -314,11 +322,16 @@
   "استمع للبث المباشر من القاهرة.": "Écoutez la diffusion en direct du Caire.",
   "عن المنصة ومحتواها": "À propos de la plateforme et de son contenu",
   "مسابقة": "quiz",
+  "مسابقات": "quiz",
   "سؤال": "question",
+  "أسئلة": "questions",
   "مستوى ومحطة": "niveaux et stations",
+  "مستويات ومحطات": "niveaux et stations",
   "كتاباً في المكتبة": "livres dans la bibliothèque",
+  "كتب في المكتبة": "livres dans la bibliothèque",
   "ترجمة لمعاني القرآن": "traductions des sens du Coran",
-  "المسابقات": "Quizs",
+  "ترجمات لمعاني القرآن": "traductions des sens du Coran",
+  "المسابقات": "Quiz",
   "المكتبة": "Bibliothèque",
   "263 كتاباً مرتباً بموضوعه.": "263 livres classés par sujet.",
   "الأدوات": "Outils",
@@ -345,6 +358,9 @@
   "نحو ٥ دقائق": "Environ 5 minutes",
   "نحو ١٠ دقائق": "Environ 10 minutes",
   "نحو ٢٠ دقيقة": "Environ 20 minutes",
+  "نحو 5 دقائق": "Environ 5 minutes",
+  "نحو 10 دقائق": "Environ 10 minutes",
+  "نحو 20 دقيقة": "Environ 20 minutes",
   "اقترح المسار": "Suggérer le parcours",
   "مسارك المقترح:": "Votre parcours suggéré :",
   "ابدأ التدريب": "Commencer l'entraînement",
@@ -448,11 +464,11 @@
     [/^شرح وتدريب\s+·\s+([\d,]+)\s+(?:درساً|دروس|درسان|درس)$/,
       { en: 'Explanation & training · $1 lessons', fr: 'Explication et entraînement · $1 leçons' }],
     [/^([\d,]+)\s+(?:مسابقات|مسابقة|مسابقتان)\s+تعليمية للكبار والشباب والأطفال$/,
-      { en: '$1 educational quizzes for adults, youth and children', fr: '$1 quizs éducatifs pour adultes, jeunes et enfants' }],
+      { en: '$1 educational quizzes for adults, youth and children', fr: '$1 quiz éducatifs pour adultes, jeunes et enfants' }],
     [/^([\d,]+)\s+(?:سؤالاً|أسئلة|سؤال|سؤالان)\s+في\s+([\d,]+)\s+(?:مستويات|مستوى|مستويان)\s+و(?:محطات|محطة|محطتان)$/,
       { en: '$1 questions in $2 levels and stations', fr: '$1 questions en $2 niveaux et stations' }],
     [/^([\d,]+)\s+مسابقة\s+و([\d,]+)\s+سؤال بمستويات متدرجة\.$/,
-      { en: '$1 quizzes and $2 questions in graded levels.', fr: '$1 quizs et $2 questions en niveaux progressifs.' }],
+      { en: '$1 quizzes and $2 questions in graded levels.', fr: '$1 quiz et $2 questions en niveaux progressifs.' }],
     [/^أفضل نتيجة:\s+([\d,]+)٪\s+—\s+(.+)$/,
       { en: 'Best result: $1% — $2', fr: 'Meilleur résultat : $1 % — $2' }],
     [/^اجتز المستوى السابق بنسبة\s+([\d,]+)٪\s+ليُفتح$/,
@@ -461,18 +477,67 @@
       { en: 'Welcome back, $1', fr: 'Bon retour, $1' }],
     [/^ملفي:\s+(.+)$/,
       { en: 'My profile: $1', fr: 'Mon profil : $1' }],
+    [/^([\d,]+)\s+(?:مسابقات|مسابقة|مسابقتان)$/,
+      { en: '$1 quizzes', fr: '$1 quiz' }],
+    [/^([\d,]+)\s+(?:أسئلة|سؤالاً|سؤال|سؤالان)$/,
+      { en: '$1 questions', fr: '$1 questions' }],
+    [/^([\d,]+)\s+(?:مستويات|مستوى|مستويان)$/,
+      { en: '$1 levels', fr: '$1 niveaux' }],
+    [/^([\d,]+)\s+(?:محطات|محطة|محطتان)$/,
+      { en: '$1 stations', fr: '$1 stations' }],
+    [/^([\d,]+)\s+(?:دروس|درساً|درس|درسان)$/,
+      { en: '$1 lessons', fr: '$1 leçons' }],
+    [/^([\d,]+)\s+(?:كتب|كتاباً|كتاب|كتابان)(?:\s+في المكتبة)?$/,
+      { en: '$1 books in the library', fr: '$1 livres dans la bibliothèque' }],
+    [/^([\d,]+)\s+(?:ترجمات|ترجمة|ترجمتان)(?:\s+لمعاني القرآن)?$/,
+      { en: "$1 translations of the Quran's meanings", fr: '$1 traductions des sens du Coran' }],
+    [/^نحو\s+([\d,]+)\s+(?:دقائق|دقيقة|دقيقتان)$/,
+      { en: 'About $1 minutes', fr: 'Environ $1 minutes' }],
     [/^أيقونة\s+(.+)$/, null], /* تُترجم بقية الاسم من القاموس إن وُجد */
     [/^ابدأ مسابقة\s+(.+)$/, null],
     [/^ابدأ تدريب\s+(.+)$/, null]
   ];
+  function frThousands(t) {
+    return String(t).replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1\u202f');
+  }
+  function singulariseCount(out, tl, captures) {
+    var words = tl === 'fr'
+      ? [['quiz','quiz'],['questions','question'],['niveaux','niveau'],['stations','station'],
+         ['leçons','leçon'],['livres','livre'],['traductions','traduction'],
+         ['minutes','minute'],['éducatifs','éducatif']]
+      : [['quizzes','quiz'],['questions','question'],['levels','level'],
+         ['stations','station'],['lessons','lesson'],['books','book'],
+         ['translations','translation'],['minutes','minute']];
+    out = out.replace('graded levels', '\u0001').replace('niveaux progressifs', '\u0002')
+      .replace(' and stations', '\u0003').replace(' et stations', '\u0004');
+    var numeric = captures.filter(function (x) { return /^[\d,]+$/.test(x || ''); });
+    numeric.map(function (num, idx) { return [num, idx]; }).reverse().forEach(function (pair) {
+      var num = pair[0], idx = pair[1];
+      if (Number(num.replace(/,/g, '')) !== 1) return;
+      var found = [];
+      words.forEach(function (pair) {
+        var re = new RegExp('\\b' + pair[0] + '\\b', 'g'), m;
+        while ((m = re.exec(out))) found.push({ at: m.index, from: pair[0], to: pair[1] });
+      });
+      found.sort(function (a, b) { return a.at - b.at; });
+      if (found[idx]) out = out.slice(0, found[idx].at) + found[idx].to +
+        out.slice(found[idx].at + found[idx].from.length);
+    });
+    if (numeric.length && Number(numeric[0].replace(/,/g, '')) === 1)
+      out = out.replace('éducatifs', 'éducatif');
+    return out.replace('\u0001', 'graded levels').replace('\u0002', 'niveaux progressifs')
+      .replace('\u0003', ' and stations').replace('\u0004', ' et stations');
+  }
   function builtinTranslate(s, tl) {
     var dict = BUILTIN[tl];
-    if (dict && dict[s] != null) return dict[s];
+    if (dict && dict[s] != null) return tl === 'fr' ? frThousands(dict[s]) : dict[s];
     for (var i = 0; i < PATTERNS.length; i++) {
       var m = s.match(PATTERNS[i][0]);
       if (!m) continue;
-      if (PATTERNS[i][1] && PATTERNS[i][1][tl])
-        return s.replace(PATTERNS[i][0], PATTERNS[i][1][tl]);
+      if (PATTERNS[i][1] && PATTERNS[i][1][tl]) {
+        var out = singulariseCount(s.replace(PATTERNS[i][0], PATTERNS[i][1][tl]), tl, m.slice(1));
+        return tl === 'fr' ? frThousands(out) : out;
+      }
       var rest = builtinTranslate(m[1], tl);
       if (rest && rest !== m[1]) {
         var pre = s.indexOf('أيقونة') === 0 ? (tl === 'fr' ? 'Icône : ' : 'Icon: ')
@@ -552,7 +617,8 @@
     if (originalTitle == null) originalTitle = document.title;
     if (tl === 'ar' || showOriginal) { document.title = originalTitle; return; }
     var key = originalTitle.trim();
-    document.title = builtinTranslate(key, tl) || cache[tl + '|' + key] || originalTitle;
+    var trTitle = builtinTranslate(key, tl) || cache[tl + '|' + key] || originalTitle;
+    document.title = tl === 'fr' ? frThousands(trTitle) : trTitle;
   }
   function collect() {
     var nodes = [], attrs = [], seen = {};
@@ -593,20 +659,32 @@
     if (originalTitle && ARABIC.test(originalTitle)) seen[originalTitle.trim()] = 1;
     return { nodes: nodes, attrs: attrs, strings: Object.keys(seen) };
   }
+  function localizeStandaloneNumbers(tl) {
+    if (!document || !document.body) return;
+    var walker = document.createTreeWalker(document.body, root.NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var orig = originals.has(n) ? originals.get(n) : n.nodeValue;
+      if (!/^\s*\d{1,3}(?:,\d{3})+\s*$/.test(orig)) continue;
+      if (!originals.has(n)) originals.set(n, n.nodeValue);
+      n.nodeValue = tl === 'fr' ? frThousands(orig) : orig;
+    }
+  }
   function applyCollected(c, tl) {
     applying = true;
     c.nodes.forEach(function (node) {
       if (!node.isConnected) return;
       var orig = originals.get(node), key = orig.trim();
       var tr = builtinTranslate(key, tl) || cache[tl + '|' + key];
-      if (tr) node.nodeValue = orig.replace(key, tr);
+      if (tr) node.nodeValue = orig.replace(key, tl === 'fr' ? frThousands(tr) : tr);
     });
     c.attrs.forEach(function (pair) {
       var rec = attrOriginals.get(pair[0]); if (!rec) return;
       var key = rec[pair[1]].trim();
       var tr = builtinTranslate(key, tl) || cache[tl + '|' + key];
-      if (tr) pair[0].setAttribute(pair[1], tr);
+      if (tr) pair[0].setAttribute(pair[1], tl === 'fr' ? frThousands(tr) : tr);
     });
+    localizeStandaloneNumbers(tl);
     applying = false;
     applyTitle(tl);
   }
