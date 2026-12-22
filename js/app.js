@@ -588,7 +588,7 @@
       return '<article class="card" style="--comp-color:' + esc(c.color) + '">' +
         '<div class="card-band" aria-hidden="true"></div>' +
         '<div class="icon">' + icLabel(compIconName(c), 'أيقونة ' + c.name, 'ic-comp') + '</div>' +
-        '<h3>' + esc(c.name) + '</h3>' +
+        '<h3 class="comp-name">' + esc(c.name) + '</h3>' +
         '<div class="meta"><span class="badge">' + esc(c.category) + '</span>' +
         (isNewComp(c) ? ' <span class="badge badge-new">جديد</span>' : '') +
         (c.hasLessons
@@ -693,7 +693,7 @@
     if (!comp) { app.innerHTML = '<p class="error">المسابقة غير موجودة.</p>'; return; }
     var user = Store.currentUser();
     var best = user ? Store.bestByLevel(user, slug) : {};
-    var head = '<h2 class="has-ic comp-head">' + compTitleIcon(comp) + '<span>' + esc(comp.name) + '</span></h2>' +
+    var head = '<h2 class="has-ic comp-head">' + compTitleIcon(comp) + '<span class="comp-name">' + esc(comp.name) + '</span></h2>' +
       (comp.hasLessons
         ? '<p class="panel center">شرح وتدريب: اقرأ دروس القاعدة أولاً، ثم أجب؛ ويمكنك مراجعة الشرح أثناء الجولة.</p>' : '') +
       '<p class="muted">' + cnt(comp.questions, 'question') + ' · ' + cnt(comp.levelsCount, 'level') + ' · ' +
@@ -754,7 +754,7 @@
       var user = Store.currentUser();
       /* حد تدريب الضيف: أول مستوى/محطة فقط، ولا حفظ ولا فتح ولا شهادة */
       if (!user && !data.isFirstLevel) {
-        app.innerHTML = '<div class="panel center"><h2>' + esc(comp.name) + '</h2>' +
+        app.innerHTML = '<div class="panel center"><h2 class="comp-name">' + esc(comp.name) + '</h2>' +
           '<p class="guest-limit-note">' + GUEST_LIMIT_TEXT + '</p>' + preRoundNotice(null) +
           '<p class="row" style="justify-content:center"><a class="btn primary" href="#/login/register">إنشاء حساب كامل</a>' +
           '<a class="btn" href="#/comp/' + esc(comp.slug) + '">مستويات المسابقة</a></p></div>';
@@ -781,7 +781,7 @@
         viewLessons(comp, levelId, data.levelTitle, data.lessons, data.questions.length, beginRound, user);
       } else {
         /* بيان قبل بدء الجولة بما يُحفظ ومن يراه */
-        app.innerHTML = '<div class="panel center pre-round"><h2>' + esc(comp.name) + '</h2>' +
+        app.innerHTML = '<div class="panel center pre-round"><h2 class="comp-name">' + esc(comp.name) + '</h2>' +
           '<p class="muted">' + esc(data.levelTitle) + ' · جولة من ' +
           cnt(Math.min(settings().roundSize, data.questions.length), 'question') + '</p>' +
           preRoundNotice(user) +
@@ -802,7 +802,7 @@
     round.answered = false;
     round.revealed = round.comp.type !== 'quran' && s.showOptionsDefault;
     var pct = Math.round(round.index / round.questions.length * 100);
-    var html = '<h2>' + esc(round.comp.name) + '</h2>' +
+    var html = '<h2 class="comp-name">' + esc(round.comp.name) + '</h2>' +
       '<p class="muted">' + esc(round.levelTitle) + '</p>' +
       '<div class="quiz-box"><div class="progress-bar"><div style="width:' + pct + '%"></div></div>' +
       '<div class="q-meta"><span>السؤال ' + num(round.index + 1) + ' من ' + num(round.questions.length) + '</span>' +
@@ -1438,7 +1438,7 @@
     app.innerHTML = privacyHTML() + '<h2>المصادر والتراخيص والتنبيهات</h2>' +
       '<p class="muted">حُفظت المصادر والتراخيص والتنبيهات كما وردت في ملفات البنوك الأصلية.</p>' +
       catalog.competitions.map(function (c) {
-        var html = '<div class="panel"><h3 class="has-ic">' + compTitleIcon(c, 'ic-comp-title ic-comp-title-sm') + '<span>' + esc(c.name) + '</span></h3>';
+        var html = '<div class="panel"><h3 class="has-ic">' + compTitleIcon(c, 'ic-comp-title ic-comp-title-sm') + '<span class="comp-name">' + esc(c.name) + '</span></h3>';
         if (c.notice) html += '<p>' + esc(c.notice) + '</p>';
         if (c.sources && c.sources.length) {
           html += '<ul>' + c.sources.map(function (s) {
@@ -1562,7 +1562,7 @@
   }
 
   function viewLessons(comp, levelId, levelTitle, lessons, questionCount, startRound, user) {
-    app.innerHTML = '<h2 class="has-ic comp-head">' + compTitleIcon(comp) + '<span>' + esc(comp.name) + '</span></h2>' +
+    app.innerHTML = '<h2 class="has-ic comp-head">' + compTitleIcon(comp) + '<span class="comp-name">' + esc(comp.name) + '</span></h2>' +
       '<p class="muted center">' + esc(levelTitle) + ' · ' + cnt(questionCount, 'question') + ' في هذا المستوى · ' +
       cnt(lessons.length, 'lesson') + ' شرح قبل التدريب</p>' +
       preRoundNotice(user) +

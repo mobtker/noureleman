@@ -3480,3 +3480,27 @@ main>h2+p.muted{text-align:center}
 .certificate p{text-align:center;text-align-last:center}
 .cert-brand-text{text-align:center}
 .panel h3.has-ic{justify-content:center;text-align:center}
+
+/* ===== توسيط حاسم لمسميات المسابقات (طلب صلاح المتكرر) =====
+   في آخر ملف يُحمَّل حتى لا تلغيه طبقة لاحقة، وبكلاس صريح
+   comp-name على الاسم نفسه إضافة إلى كلاسات البطاقة الحقيقية. */
+article.card{align-items:center!important;text-align:center!important}
+article.card>.icon{margin-inline:auto!important;align-self:center!important}
+article.card>h3.comp-name,article.card>h3,.comp-name{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin-inline:auto!important;padding-inline:4px;box-sizing:border-box;
+  text-align:center!important;text-align-last:center!important;
+  justify-content:center!important;align-self:center!important}
+article.card>.meta{display:flex!important;width:100%!important;flex-wrap:wrap;
+  align-items:center!important;justify-content:center!important;
+  text-align:center!important;text-align-last:center!important;margin-inline:auto!important}
+article.card>a.btn{margin-inline:auto!important;justify-content:center!important;
+  text-align:center!important;align-self:center!important}
+.cat-head{justify-content:center!important;text-align:center!important}
+.cat-head>h2{text-align:center!important;text-align-last:center!important}
+h2.comp-head{display:flex!important;width:100%!important;flex-wrap:wrap;
+  align-items:center!important;justify-content:center!important;
+  text-align:center!important;text-align-last:center!important}
+.level .info,.level .info>h3,.level .info>p{text-align:center!important;text-align-last:center!important}
+.path-picks li{justify-content:center!important;text-align:center!important}
+.challenge-card>p:first-child,.certificate p{text-align:center!important;text-align-last:center!important}
