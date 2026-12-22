@@ -39,6 +39,7 @@
   "التنقل الرئيسي": "Main navigation",
   "جارٍ تحميل المنصة…": "Loading the platform…",
   "اختبر معلوماتك — نور الإيمان والمعرفة": "Test Your Knowledge — Noor Al-Iman & Knowledge",
+  "اختبر معلوماتك — نور الإيمان والمعرفة | 35 مسابقة و80,000 سؤال": "Test Your Knowledge — Noor Al-Iman & Knowledge | 35 quizzes and 80,000 questions",
   "معلومات الإعداد": "Preparation information",
   "إعداد وتصميم وترجمة المسابقات: صلاح إبراهيم غندور محمد": "Quizzes prepared, designed and translated by: Salah Ibrahim Ghandour Mohamed",
   "مركز المبتكرون للإنترنت والخدمات العلمية · عمارة 137 شارع مصطفى النحاس، الحي الثامن، مدينة نصر، القاهرة، الدور الأول علوي": "Al-Mubtakeron Center for Internet & Scientific Services · Building 137 Mostafa El-Nahas St., District 8, Nasr City, Cairo, first floor",
@@ -243,6 +244,7 @@
   "التنقل الرئيسي": "Navigation principale",
   "جارٍ تحميل المنصة…": "Chargement de la plateforme…",
   "اختبر معلوماتك — نور الإيمان والمعرفة": "Testez vos connaissances — Noor Al-Iman et Savoir",
+  "اختبر معلوماتك — نور الإيمان والمعرفة | 35 مسابقة و80,000 سؤال": "Testez vos connaissances — Noor Al-Iman et Savoir | 35 quizs et 80 000 questions",
   "معلومات الإعداد": "Informations de préparation",
   "إعداد وتصميم وترجمة المسابقات: صلاح إبراهيم غندور محمد": "Quizs préparés, conçus et traduits par : Salah Ibrahim Ghandour Mohamed",
   "مركز المبتكرون للإنترنت والخدمات العلمية · عمارة 137 شارع مصطفى النحاس، الحي الثامن، مدينة نصر، القاهرة، الدور الأول علوي": "Centre Al-Mubtakeron pour Internet et services scientifiques · Immeuble 137, rue Mostafa El-Nahas, 8e district, Nasr City, Le Caire, premier étage",
@@ -544,11 +546,23 @@
       });
     });
   }
+  var originalTitle = null;
+  function applyTitle(tl) {
+    if (!document) return;
+    if (originalTitle == null) originalTitle = document.title;
+    if (tl === 'ar' || showOriginal) { document.title = originalTitle; return; }
+    var key = originalTitle.trim();
+    document.title = builtinTranslate(key, tl) || cache[tl + '|' + key] || originalTitle;
+  }
   function collect() {
     var nodes = [], attrs = [], seen = {};
     var walker = document.createTreeWalker(document.body, root.NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        if (!ARABIC.test(n.nodeValue)) return root.NodeFilter.FILTER_REJECT;
+        /* عقدة تُرجمت للغة سابقة: نصها الحالي غير عربي لكن أصلها
+           العربي محفوظ، فتُجمع لتُترجم للغة الجديدة من الأصل */
+        if (!ARABIC.test(n.nodeValue) &&
+            !(originals.has(n) && ARABIC.test(originals.get(n))))
+          return root.NodeFilter.FILTER_REJECT;
         var p = n.parentElement;
         if (!p || p.closest(SKIP)) return root.NodeFilter.FILTER_REJECT;
         return root.NodeFilter.FILTER_ACCEPT;
@@ -556,7 +570,10 @@
     });
     var n;
     while ((n = walker.nextNode())) {
-      if (!originals.has(n)) originals.set(n, n.nodeValue);
+      /* نص عربي جديد حلّ محل مترجم: هو الأصل الجديد */
+      if (!originals.has(n) ||
+          (ARABIC.test(n.nodeValue) && n.nodeValue.trim() !== originals.get(n).trim()))
+        originals.set(n, n.nodeValue);
       var orig = originals.get(n).trim();
       if (orig && ARABIC.test(orig)) { nodes.push(n); seen[orig] = 1; }
     }
@@ -564,12 +581,16 @@
       if (el.closest(SKIP)) return;
       ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (a) {
         var v = el.getAttribute(a);
-        if (!v || !ARABIC.test(v)) return;
         var rec = attrOriginals.get(el) || {};
-        if (rec[a] == null) { rec[a] = v; attrOriginals.set(el, rec); }
+        if (!v || (!ARABIC.test(v) && rec[a] == null)) return;
+        if (rec[a] == null || (ARABIC.test(v) && v.trim() !== rec[a].trim())) {
+          rec[a] = v; attrOriginals.set(el, rec);
+        }
         attrs.push([el, a]); seen[rec[a].trim()] = 1;
       });
     });
+    if (originalTitle == null && document) originalTitle = document.title;
+    if (originalTitle && ARABIC.test(originalTitle)) seen[originalTitle.trim()] = 1;
     return { nodes: nodes, attrs: attrs, strings: Object.keys(seen) };
   }
   function applyCollected(c, tl) {
@@ -587,6 +608,7 @@
       if (tr) pair[0].setAttribute(pair[1], tr);
     });
     applying = false;
+    applyTitle(tl);
   }
   function restore() {
     if (!document || !document.body) return;
@@ -599,6 +621,7 @@
       Object.keys(rec).forEach(function (a) { el.setAttribute(a, rec[a]); });
     });
     applying = false;
+    applyTitle(lang());
   }
   function noticeBar(tl) {
     var bar = document.getElementById('mtNotice');
@@ -625,7 +648,8 @@
     if (!document || !document.body) return Promise.resolve();
     var tl = lang();
     noticeBar(tl);
-    if (tl === 'ar' || showOriginal) { if (tl === 'ar') restore(); return Promise.resolve(); }
+    applyTitle(tl);
+    if (tl === 'ar' || showOriginal) { if (tl === 'ar') restore(); applyTitle(tl); return Promise.resolve(); }
     if (translating) { pending = true; return Promise.resolve(); }
     translating = true;
     var c = collect();

@@ -615,3 +615,64 @@ html[dir] .tools-grid > .tools-grid { flex: 1 1 100% !important; max-width: 100%
     max-width: 100% !important;
   }
 }
+
+/* ===== انعكاس LTR كامل (English/Français) =====
+   السبب الجذري للانعكاس الجزئي: style.css يفرض html{direction:rtl}
+   فيلغي أثر dir="ltr" على ترتيب flex/grid. هذه الطبقة في آخر ملف
+   محمَّل تجعل اتجاه الصفحة يتبع اللغة فعلاً: القوائم والشريط وبطاقات
+   الهوية وشبكات المسابقات وروابط الفوتر تبدأ يساراً، مع بقاء
+   المسميات موسطة والصفوف موسطة، والقرآن والأذكار RTL كما هي. */
+html[dir="ltr"] { direction: ltr !important; }
+html[dir="rtl"] { direction: rtl !important; }
+html[dir="ltr"] body { direction: ltr; text-align: left; }
+html[dir="ltr"] nav.main,
+html[dir="ltr"] .news-ticker,
+html[dir="ltr"] .header-topbar,
+html[dir="ltr"] .identity-options,
+html[dir="ltr"] .identity-card,
+html[dir="ltr"] .grid,
+html[dir="ltr"] .section-grid,
+html[dir="ltr"] .home-masahif-grid,
+html[dir="ltr"] .mx-grid,
+html[dir="ltr"] .lib-grid,
+html[dir="ltr"] .tools-grid,
+html[dir="ltr"] .footer-links,
+html[dir="ltr"] .invite-actions,
+html[dir="ltr"] .search-row,
+html[dir="ltr"] .cat-head {
+  direction: ltr !important;
+}
+html[dir="ltr"] nav.main { justify-content: flex-start !important; }
+html[dir="ltr"] .footer-links { justify-content: flex-start !important; text-align: left; }
+html[dir="ltr"] footer.site .wrap { text-align: left; }
+/* الشريط: الشارة يساراً وزر الإخفاء يميناً، والحركة يميناً لليسار
+   كما تقرأ اللغات اللاتينية، ونص كل عنصر LTR */
+html[dir="ltr"] .tick-badge { order: -1; border-inline-end: 2px solid rgba(201,168,106,.65); }
+html[dir="ltr"] .tick-viewport { order: 0; direction: ltr !important; }
+html[dir="ltr"] .tick-hide { order: 1; margin-inline-start: auto; }
+html[dir="ltr"] .tick-item { direction: ltr !important; text-align: left; }
+html[dir="ltr"] .news-ticker .tick-track {
+  animation: tick-move-right-to-left 48s linear infinite !important;
+  animation-play-state: running !important;
+}
+html[dir="ltr"] .news-ticker:hover .tick-track,
+html[dir="ltr"] .news-ticker.tick-paused .tick-track { animation-play-state: paused !important; }
+@keyframes tick-move-right-to-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* الهوية والشبكات: أول بطاقة يساراً، والصفوف موسطة كما هي */
+html[dir="ltr"] .identity-options { justify-content: center; }
+html[dir="ltr"] .grid, html[dir="ltr"] .section-grid,
+html[dir="ltr"] .home-masahif-grid, html[dir="ltr"] .mx-grid,
+html[dir="ltr"] .lib-grid, html[dir="ltr"] .tools-grid {
+  justify-content: center !important;
+}
+html[dir="ltr"] article.card, html[dir="ltr"] .section-card,
+html[dir="ltr"] .identity-option { text-align: center !important; }
+html[dir="ltr"] .comp-name, html[dir="ltr"] article.card > h3 {
+  text-align: center !important; text-align-last: center !important;
+}
+/* القرآن والأذكار عربية RTL دائماً مهما كانت لغة الواجهة */
+html[dir="ltr"] .qa-quran-text, html[dir="ltr"] .qa-ayah,
+html[dir="ltr"] .nm-ayah, html[dir="ltr"] .nt-ayah-text,
+html[dir="ltr"] .nour-tr-arabic, html[dir="ltr"] .lt-adhkar-text,
+html[dir="ltr"] .mushaf-ayah, html[dir="ltr"] .uthmani,
+html[dir="ltr"] .nour-tr { direction: rtl !important; }
