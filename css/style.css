@@ -9,6 +9,14 @@
   src: url('../fonts/ae-almateen.ttf') format('truetype');
   font-display: swap;
 }
+/* خط «متين» الذي أرسله صلاح: أعيد ترميزه من ترميز قديم خاص إلى يونيكود
+   مع قواعد اتصال الحروف، ويوظَّف في العناوين والمسميات والأزرار والشريط فقط */
+@font-face {
+  font-family: 'Mateen';
+  src: url('../fonts/mateen.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   --ink: #14302a;
   --ink-soft: #3c5a50;
@@ -1605,7 +1613,7 @@ nav.main a.qa-nav-link:hover { background: linear-gradient(180deg, #fff8e1, #e8c
   --emerald-mid: #2B6253; --green-light: #E4EFE8; --turquoise: #2B6253;
   --gold: #8A5A17; --gold-bright: #8A5A17; --gold-pale: #F4F1E7;
   --gold-text: #8A5A17; --danger: #A12C33; --muted: #56645D;
-  --font-head: 'Noto Kufi Arabic', 'ae-almateen', 'Segoe UI', Tahoma, sans-serif;
+  --font-head: 'Mateen', 'Noto Kufi Arabic', 'ae-almateen', 'Segoe UI', Tahoma, sans-serif;
   --font-body: 'Noto Sans Arabic', 'ae-almateen', 'Segoe UI', Tahoma, sans-serif;
   --font-verse: 'Noto Naskh Arabic', 'ae-almateen', serif;
 }
