@@ -726,3 +726,54 @@ html[dir="ltr"] footer.site .our-sites-links a{text-align:center!important;text-
   }
 }
 @media print{footer.site .our-sites{display:none!important}}
+
+/* ===== فوتر مدمج: أيقونة بجوار المسمى في سطر واحد وأقل صفوف (طلب صلاح) ===== */
+footer.site .ic-foot{width:19px;height:19px;flex:none}
+footer.site .footer-inline-link{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap}
+footer.site .footer-inline-link .ic-foot{width:16px;height:16px}
+footer.site .footer-brand{margin-bottom:8px;gap:10px}
+footer.site .footer-brand img{width:44px;height:44px}
+footer.site .footer-brand strong{font-size:18px;line-height:1.4}
+footer.site .footer-brand span{font-size:13.5px;line-height:1.4}
+footer.site .footer-prep,footer.site .footer-welcome{font-size:14.5px;line-height:1.75;margin:6px auto}
+footer.site .muted,footer.site .footer-rights{font-size:13px;line-height:1.7;margin:6px auto}
+/* مستطيل مواقعنا: خمسة أزرار في صف واحد على الحاسوب */
+footer.site .our-sites{margin:12px auto 12px;padding:12px 14px 14px}
+footer.site .our-sites h2{margin:0 0 10px;font-size:20px;line-height:1.4}
+footer.site .our-sites-links{gap:8px;flex-wrap:wrap}
+footer.site .our-sites-links a{
+  flex:1 1 0;min-width:0;max-width:none;min-height:44px;padding:7px 6px;gap:6px;
+  font-size:14.5px;line-height:1.35;border-radius:12px;
+}
+footer.site .our-sites-links a span{min-width:0}
+/* روابط الفوتر: سبعة أزرار في صف واحد على الحاسوب */
+footer.site .footer-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:stretch;margin:4px auto 8px}
+footer.site .footer-links a{
+  flex:1 1 0;min-width:0;min-height:42px;padding:6px 6px;gap:6px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  font-size:13.5px;line-height:1.35;
+}
+footer.site .footer-links a span{min-width:0}
+@media (max-width:1024px){
+  footer.site .our-sites-links a{flex:1 1 30%;font-size:14px}
+  footer.site .footer-links a{flex:1 1 22%}
+}
+@media (max-width:640px){
+  footer.site .ic-foot{width:16px;height:16px}
+  footer.site .footer-brand img{width:38px;height:38px}
+  footer.site .footer-brand strong{font-size:16px}
+  footer.site .footer-prep,footer.site .footer-welcome{font-size:13.5px;line-height:1.7}
+  footer.site .our-sites{padding:10px 10px 12px}
+  footer.site .our-sites h2{font-size:18px;margin-bottom:8px}
+  /* هاتف: مواقعنا ٣+٢ في صفين، وروابط الفوتر ٣+٣+١ في ثلاثة صفوف */
+  footer.site .our-sites-links{gap:8px}
+  footer.site .our-sites-links a{
+    flex:1 1 calc((100% - 16px)/3);max-width:calc((100% - 16px)/3);
+    min-height:42px;padding:5px 4px;gap:4px;font-size:12px;line-height:1.3;
+  }
+  footer.site .footer-links{gap:8px}
+  footer.site .footer-links a{
+    flex:1 1 calc((100% - 16px)/3);max-width:calc((100% - 16px)/3);
+    min-height:40px;padding:5px 4px;gap:4px;font-size:12px;line-height:1.3;
+  }
+}
