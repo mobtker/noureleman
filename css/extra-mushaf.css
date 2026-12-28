@@ -872,3 +872,98 @@ html[dir="ltr"] .option{text-align:left}
   .chips .chip,.tool-picker-btns .tool-picker-btn{flex-basis:calc((100% - 8px)/2)}
   .btn{padding-inline:14px}
 }
+
+/* ===== إصلاح مواضع أيقونة+مسمى المتبقية (اختبار نقر 2026-12-28) ===== */
+/* بطاقات حدّد هويتك: الأيقونة ثم المسمى في سطر واحد موسّط، والوصف تحتهما */
+.identity-option{
+  display:grid;grid-template-columns:auto auto;justify-content:center;
+  align-items:center;align-content:center;column-gap:10px;row-gap:6px;
+  text-align:center;
+}
+.identity-ic{width:48px;height:48px}
+.identity-ic .ic-section{width:28px;height:28px}
+.identity-option strong{
+  white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  font-size:clamp(15px,1.8vw,19px);line-height:1.5;
+}
+.identity-option>span:last-child{grid-column:1/-1}
+/* بطاقات المصاحف الخمس في الرئيسية: أيقونة ثم المسمى سطراً واحداً،
+   والوصف تحتهما، ومتساوية العرض في الصف والصف الناقص موسّط بنفس العرض */
+.home-masahif-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.home-masahif-grid>.section-card{
+  flex:0 1 calc((100% - 48px)/5);min-width:0;
+  display:grid;grid-template-columns:auto auto;justify-content:center;
+  align-items:center;align-content:center;column-gap:8px;row-gap:6px;
+  min-height:132px;padding:14px 8px;
+}
+.home-masahif-grid .section-icon{width:44px;height:44px}
+.home-masahif-grid .section-icon .ic-section{width:26px;height:26px}
+.home-masahif-grid .section-card h3{
+  white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  min-height:0;font-size:clamp(14px,1.45vw,18px);line-height:1.5;
+}
+.home-masahif-grid .section-card p{grid-column:1/-1;min-height:0}
+/* أزرار دخول المصاحف الثلاثة: أيقونة ثم المسمى سطراً واحداً */
+.mx-card-btn{
+  gap:.45em;white-space:nowrap;
+  font-family:'Mateen','Noto Kufi Arabic','ae-almateen','Segoe UI',Tahoma,sans-serif;
+}
+.mx-card-btn .ic{width:1.3em;height:1.3em;flex:none}
+/* أزرار الشرح: أيقونة معبرة قبل المسمى مع بقاء الشارة والشيفرون */
+.acc-btn{gap:8px}
+.acc-btn>.btn-ic{width:1.35em;height:1.35em;flex:none}
+.acc-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* تبويبات الأدوات: شبكة متساوية الأعمدة حتى الصف الأخير،
+   ومسمى مختصر سطراً واحداً بلا التفاف */
+.tool-picker-btns{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;justify-content:stretch;
+}
+.tool-picker-btns .tool-picker-btn{
+  width:100%;min-width:0;min-height:50px;padding:8px 10px;gap:6px;
+  font-size:14.5px;white-space:nowrap;
+}
+.tool-picker-btn span{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.tool-picker-btn .ic{width:19px;height:19px;flex:none}
+/* عدّاد الأذكار: أيقونة سبحة بجوار المسمى سطراً واحداً */
+.lt-count-btn{white-space:nowrap;gap:.45em}
+.lt-count-btn .ic{width:1.3em;height:1.3em;flex:none}
+@media (max-width:1023px){
+  .tool-picker-btns{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tool-picker-btns .tool-picker-btn{font-size:14px}
+}
+@media (max-width:900px){
+  .home-masahif-grid>.section-card{flex-basis:calc((100% - 24px)/3)}
+}
+@media (max-width:720px){
+  .tool-picker-btns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool-picker-btns .tool-picker-btn{font-size:13px;padding:7px 8px;min-height:48px}
+  .tool-picker-btn .ic{width:17px;height:17px}
+  .identity-ic{width:44px;height:44px}
+  .identity-ic .ic-section{width:26px;height:26px}
+  .acc-btn{font-size:15px;padding:9px 12px;gap:6px}
+  .acc-state{font-size:11px;padding:2px 7px}
+}
+@media (max-width:640px){
+  .home-masahif-grid{gap:10px}
+  .home-masahif-grid>.section-card{
+    flex-basis:calc((100% - 10px)/2);min-height:118px;padding:10px 6px;column-gap:6px;
+  }
+  .home-masahif-grid .section-icon{width:34px;height:34px}
+  .home-masahif-grid .section-icon .ic-section{width:21px;height:21px}
+  .home-masahif-grid .section-card h3{font-size:clamp(11.5px,3.5vw,15px)}
+  .home-masahif-grid .section-card p{font-size:13.5px;line-height:1.6}
+  .mx-card-btn{font-size:17px;padding:10px 12px}
+}
+@media (max-width:380px){
+  .tool-picker-btns .tool-picker-btn{font-size:12.5px;padding:7px 6px;gap:5px}
+  .tool-picker-btn .ic{width:16px;height:16px}
+}
+@media (max-width:360px){
+  .home-masahif-grid .section-icon{width:30px;height:30px}
+  .home-masahif-grid .section-icon .ic-section{width:19px;height:19px}
+  .home-masahif-grid .section-card h3{font-size:11px}
+  .home-masahif-grid>.section-card{column-gap:5px;padding:10px 4px}
+}

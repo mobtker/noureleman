@@ -123,6 +123,13 @@
     ['upload', ['رفع', 'استيراد', 'upload', 'import', 'importer']],
     ['copy', ['نسخ', 'copy', 'copier']],
     ['share', ['مشاركة', 'share', 'partager']],
+    ['bulb', ['لماذا هذه الإجابة', 'الفائدة المستفادة', 'فائدة', 'why', 'benefit', 'pourquoi']],
+    ['scales', ['مقارنة البدائل', 'مقارنة', 'compare', 'comparer']],
+    ['plan', ['القاعدة', 'قاعدة', 'rule', 'règle', 'regle']],
+    ['library', ['المصدر والمرجع', 'المصدر', 'المرجع', 'source', 'référence', 'reference']],
+    ['book', ['المعنى والتفسير', 'التفسير', 'meaning', 'interprétation', 'interpretation']],
+    ['quill', ['ملحوظة لغوية', 'لغوية', 'linguistic', 'linguistique']],
+    ['review', ['أسئلة مراجعة', 'مراجعة ذات صلة', 'review questions']],
     ['chat', ['اسأل نور', 'ask nour', 'demander à nour']],
     ['send', ['إرسال', 'ارسال', 'اسأل', 'send', 'ask', 'envoyer', 'demander']],
     ['phone', ['واتساب', 'اتصال', 'whatsapp', 'call', 'appeler']],
@@ -203,7 +210,7 @@
   }
 
   var SEL = 'button, a.btn, nav.main a, .chip, .lib-chip, .lib-cat-count, ' +
-    '.acc-btn, .mx-cross-btn, .nb-actions a, .footer-links a, .our-sites-links a';
+    '.acc-btn, .mx-cross-btn, .mx-card-btn, .nb-actions a, .footer-links a, .our-sites-links a';
   var SKIP = ['lt-calc-key', 'tasbih-btn', 'nm-page', 'nour-tr-ayah',
     'identity-option', 'section-card', 'mx-card', 'lib-card', 'lesson-card',
     'card', 'level', 'ticker-item', 'tick-item', 'skip-link'];
@@ -215,6 +222,27 @@
     if (!el || !el.classList) return;
     for (var i = 0; i < SKIP.length; i++) {
       if (el.classList.contains(SKIP[i])) return;
+    }
+    /* زر الشرح: الشيفرون في آخره ليس أيقونة مسمى، فتضاف أيقونة
+       معبرة قبل عنوان الشرح مع بقاء الشيفرون وشارة الإظهار/الإخفاء */
+    if (el.classList.contains('acc-btn')) {
+      if (!el.querySelector('.btn-ic')) {
+        var accTitle = el.querySelector('.acc-title');
+        var accLabel = accTitle ? accTitle.textContent : (el.textContent || '');
+        el.insertAdjacentHTML('afterbegin', svg(iconFor(accLabel, el)));
+      }
+      el.classList.add('has-btn-ic');
+      el.setAttribute('data-btn-ic', '1');
+      return;
+    }
+    /* عدّاد الأذكار: أيقونة سبحة بجوار «عدّ: ن من ك» */
+    if (el.classList.contains('lt-count-btn')) {
+      if (!el.querySelector('.btn-ic')) {
+        el.insertAdjacentHTML('afterbegin', svg('beads'));
+      }
+      el.classList.add('has-btn-ic');
+      el.setAttribute('data-btn-ic', '1');
+      return;
     }
     if (hasIcon(el)) { el.classList.add('has-btn-ic'); return; }
     var label = (el.textContent || '').replace(/\s+/g, ' ').trim();

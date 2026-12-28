@@ -558,31 +558,39 @@
     'border-radius:999px;background:#0B4335;color:#F4F1E7;text-decoration:none;font-weight:700;font-size:14.5px;',
     'border:1.5px solid #8A5A17}',
     '#noorBot .nb-actions a:hover,#noorBot .nb-actions a:focus-visible{background:#8A5A17;color:#fff}',
-    '#noorBot .nb-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px;background:#efe8d3}',
-    '#noorBot .nb-chips button{min-height:48px;padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;',
-    'font-size:14px;background:#fffdf4;color:#0B4335;border:1.5px solid #8A5A17}',
+    '#noorBot .nb-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px 10px;background:#efe8d3}',
+    '#noorBot .nb-chips button{min-height:46px;min-width:0;width:100%;padding:7px 8px;border-radius:999px;cursor:pointer;font:inherit;',
+    'font-size:12.5px;white-space:nowrap;background:#fffdf4;color:#0B4335;border:1.5px solid #8A5A17}',
+    '#noorBot .nb-chips button .btn-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+    '#noorBot .nb-chips button .ic{width:17px;height:17px;flex:none}',
     '#noorBot .nb-chips button:hover,#noorBot .nb-chips button:focus-visible{background:#0B4335;color:#F4F1E7}',
-    '#noorBot .nb-form{display:flex;gap:8px;padding:12px;background:#fffdf4;border-top:2px solid #d8c690}',
-    '#noorBot .nb-input{flex:1;min-height:52px;padding:10px 14px;border-radius:14px;font:inherit;font-size:16px;',
+    '#noorBot .nb-form{display:flex;align-items:stretch;gap:8px;padding:12px;background:#fffdf4;border-top:2px solid #d8c690}',
+    '#noorBot .nb-input{flex:1 1 auto;min-height:52px;padding:10px 14px;border-radius:14px;font:inherit;font-size:16px;',
     'border:1.5px solid #8A5A17;background:#fff;color:#17352b;text-align:right;min-width:0}',
-    '#noorBot .nb-send{min-height:52px;min-width:64px;padding:10px 16px;border-radius:14px;cursor:pointer;',
+    '#noorBot .nb-send{flex:0 0 104px;min-height:52px;padding:10px 12px;border-radius:14px;cursor:pointer;white-space:nowrap;',
     'font:inherit;font-weight:800;font-size:16px;background:#0B4335;color:#F4F1E7;border:2px solid #8A5A17}',
     '#noorBot .nb-send:hover,#noorBot .nb-send:focus-visible{background:#8A5A17;color:#fff}',
     '.nb-hidden{display:none!important}',
     '@media (max-width:640px){#noorBot{width:calc(100vw - 16px);inset-inline-start:8px;',
-    'height:min(78dvh,calc(100dvh - 92px))}#noorBotBtn{font-size:16px;padding:10px 16px}}',
+    'height:min(78dvh,calc(100dvh - 92px))}#noorBotBtn{font-size:16px;padding:10px 16px}',
+    '#noorBot .nb-chips{padding:0 10px 10px;gap:7px}',
+    '#noorBot .nb-chips button{font-size:11.5px;padding:6px 6px;min-height:44px}',
+    '#noorBot .nb-send{flex-basis:88px}}',
+    '@media (max-width:360px){#noorBot .nb-chips{grid-template-columns:minmax(0,1fr)}',
+    '#noorBot .nb-chips button{font-size:12.5px}}',
     '@media print{#noorBot,#noorBotBtn{display:none!important}}'
   ].join('');
 
+  /* [مسمى مختصر يعرض في الشريحة سطراً واحداً، السؤال الكامل عند النقر] */
   var SUGGESTED = [
-    'كم عدد المسابقات والأسئلة؟',
-    'أخبرني عن مسابقة الكمبيوتر والإنترنت',
-    'أخبرني عن مسابقة الحديث النبوي',
-    'هل يوجد كتاب صحيح البخاري؟',
-    'كيف أستخدم المصحف المعلم؟',
-    'أين المصاحف الثلاثة؟',
-    'كيف أبدأ كضيف؟',
-    'كيف أتواصل مع مركز المبتكرون؟'
+    ['عدد المسابقات والأسئلة؟', 'كم عدد المسابقات والأسئلة؟'],
+    ['الكمبيوتر والإنترنت', 'أخبرني عن مسابقة الكمبيوتر والإنترنت'],
+    ['مسابقة الحديث النبوي', 'أخبرني عن مسابقة الحديث النبوي'],
+    ['كتاب صحيح البخاري؟', 'هل يوجد كتاب صحيح البخاري؟'],
+    ['المصحف المعلم؟', 'كيف أستخدم المصحف المعلم؟'],
+    ['المصاحف الثلاثة؟', 'أين المصاحف الثلاثة؟'],
+    ['البدء كضيف؟', 'كيف أبدأ كضيف؟'],
+    ['التواصل مع المركز؟', 'كيف أتواصل مع مركز المبتكرون؟']
   ];
 
   var btn, panel, msgsEl, inputEl, greeted = false;
@@ -694,11 +702,13 @@
       close(); btn.focus();
     });
     var chips = panel.querySelector('.nb-chips');
-    SUGGESTED.forEach(function (q) {
+    SUGGESTED.forEach(function (item) {
       var chip = document.createElement('button');
       chip.type = 'button';
-      chip.textContent = q;
-      chip.addEventListener('click', function () { ask(q); });
+      chip.textContent = item[0];
+      chip.setAttribute('aria-label', item[1]);
+      chip.title = item[1];
+      chip.addEventListener('click', function () { ask(item[1]); });
       chips.appendChild(chip);
     });
     panel.querySelector('.nb-form').addEventListener('submit', function (e) {
