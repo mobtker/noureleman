@@ -6,7 +6,7 @@
    ============================================================ */
 @font-face {
   font-family: 'ae-almateen';
-  src: url('../fonts/ae-almateen.ttf') format('truetype');
+  src: url('../fonts/ae-almateen.woff2') format('woff2'), url('../fonts/ae-almateen.ttf') format('truetype');
   font-display: swap;
 }
 /* خط «متين» الذي أرسله صلاح: أعيد ترميزه من ترميز قديم خاص إلى يونيكود

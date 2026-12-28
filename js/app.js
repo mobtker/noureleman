@@ -2154,7 +2154,7 @@
     app.innerHTML = '<section class="guide panel"><h2 class="has-ic">' + ic('guide', 'ic-head-lg') + '<span>الدليل</span></h2>' +
       '<p class="muted center">إحدى عشرة خطوة قصيرة، وفيديو تعريفي.</p>' + welcome +
       '<div class="guide-video-wrap">' +
-      '<video class="guide-video" controls preload="metadata" poster="assets/og-image.png" ' +
+      '<video class="guide-video" controls preload="none" poster="assets/og-image.png" ' +
       'src="assets/guide-video.mp4" aria-label="فيديو تعريفي بالمنصة">' +
       'متصفحك لا يدعم تشغيل الفيديو؛ اقرأ الخطوات أسفل.</video>' +
       '<button type="button" class="guide-play has-ic" id="guidePlayBtn" aria-label="تشغيل الفيديو التعريفي">' + ic('play') + '<span>تشغيل الفيديو</span></button>' +
