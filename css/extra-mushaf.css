@@ -793,3 +793,82 @@ footer.site .footer-brand strong{
 .skip-link:focus{top:0;color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c9a86a;outline-offset:2px}
 img{max-width:100%}
+
+/* ===== كل الأزرار: أيقونة + مسمى في سطر واحد، متساوية في الصف
+   (طلب صلاح 2026-12-28 مثل أزرار مدرسة رمضان) ===== */
+.btn,.chip,.lib-chip,.lib-cat-count,.nt-btn,.nm-btn,.acc-btn,
+.tool-picker-btn,.mx-cross-btn,.nb-send,.vol-mute,.tick-hide,.ticker-hide,
+.mt-toggle,.guide-play{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:.45em;text-align:center;
+}
+.btn .ic,.chip .ic,.lib-chip .ic,.nt-btn .ic,.nm-btn .ic,.acc-btn .ic,
+.tool-picker-btn .ic,.mx-cross-btn .ic,.nb-send .ic,.vol-mute .ic,
+.tick-hide .ic,.ticker-hide .ic,.mt-toggle .ic,.option .ic{
+  width:1.3em;height:1.3em;flex:none;
+}
+.btn .btn-label,.chip .btn-label,.nt-btn .btn-label,.nm-btn .btn-label{
+  min-width:0;overflow-wrap:break-word;
+}
+/* خط متين لمسميات كل الأزرار (الخيارات تبقى بخط القراءة) */
+.chip,.lib-chip,.lib-cat-count,.nt-btn,.nm-btn,.acc-btn,.tool-picker-btn,
+.nb-send,.vol-mute,.tick-hide,.ticker-hide,.mt-toggle{
+  font-family:'Mateen','Noto Kufi Arabic','ae-almateen','Segoe UI',Tahoma,sans-serif;
+}
+/* القائمة الرئيسية: سبعة أزرار متساوية تملأ الصف */
+nav.main{gap:8px;align-items:stretch}
+nav.main a,nav.main button{
+  flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;white-space:nowrap;
+}
+nav.main .ic{width:1.3em;height:1.3em;flex:none}
+/* صفوف الأزرار العامة: متساوية العرض والارتفاع، والصف الناقص يتمدد */
+.row{align-items:stretch}
+.row>.btn,.row>button.btn,.invite-actions .btn,.cert-actions .btn,
+.result-actions .btn,.lessons-actions .btn,.tx-actions .btn,
+.qa-play-row .btn,.qa-crosslinks .btn,.lib-card-actions .btn{
+  flex:1 1 170px;min-width:0;max-width:none;
+}
+.invite-actions,.cert-actions,.tx-actions,.lib-card-actions{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;
+}
+/* شرائح التصنيفات وأزرار الأدوات والمكتبة: شبكة متساوية */
+.chips{gap:8px}
+.chips .chip{flex:1 1 150px;min-width:0}
+.tool-picker-btns{gap:8px;justify-content:stretch}
+.tool-picker-btns .tool-picker-btn{flex:1 1 170px;min-width:0}
+.lib-filters .lib-chip,.lib-cat-count{flex:1 1 150px;min-width:0}
+/* أشرطة المصحف والتسميع والترجمات */
+.nt-toolbar,.nt-controls,.nt-ayah-btns,.nm-toolbar,.nm-controls,
+.nour-tr-controls,.qa-controls{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;
+}
+.nt-toolbar button,.nt-controls button,.nt-ayah-btns button,
+.nm-toolbar button,.nm-controls button,.nour-tr-controls .btn,
+.qa-controls .btn{flex:1 1 150px;min-width:0}
+/* خيارات الإجابة: أيقونة دائرة بجوار النص، متساوية في الشبكة */
+.option{display:flex;align-items:center;gap:.5em;text-align:start}
+.option .btn-label{min-width:0;overflow-wrap:break-word}
+.option::before{content:none}
+html[dir="ltr"] .option{text-align:left}
+/* بوت نور: زر عائم وشرائح وأزرار إجراءات أيقونة+مسمى */
+#noorBotBtn{display:inline-flex;align-items:center;gap:.45em}
+#noorBotBtn .ic{width:1.3em;height:1.3em;flex:none}
+.nb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nb-chips button{flex:1 1 45%;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+.nb-actions{display:flex;flex-wrap:wrap;gap:8px}
+.nb-actions a,.nb-actions button{flex:1 1 140px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+/* شريط حجم الخط: أيقونة بجوار المسمى */
+.font-toolbar button{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:5px}
+.font-toolbar .ft-sym{display:inline-flex;align-items:center}
+.font-toolbar .ft-sym .ic{width:20px;height:20px}
+@media (max-width:720px){
+  nav.main a,nav.main button{flex:1 1 calc((100% - 16px)/3);font-size:15px;padding:6px 4px}
+  .row>.btn,.row>button.btn,.invite-actions .btn{flex-basis:calc((100% - 10px)/2)}
+  .chips .chip,.tool-picker-btns .tool-picker-btn{flex-basis:calc((100% - 16px)/3);font-size:14.5px;padding-inline:6px}
+  .nt-toolbar button,.nt-controls button,.nt-ayah-btns button,
+  .nm-toolbar button,.nm-controls button{flex-basis:calc((100% - 8px)/2)}
+}
+@media (max-width:420px){
+  .chips .chip,.tool-picker-btns .tool-picker-btn{flex-basis:calc((100% - 8px)/2)}
+  .btn{padding-inline:14px}
+}
