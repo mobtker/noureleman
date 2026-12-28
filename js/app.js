@@ -806,7 +806,7 @@
       '<p class="muted">' + esc(round.levelTitle) + '</p>' +
       '<div class="quiz-box"><div class="progress-bar"><div style="width:' + pct + '%"></div></div>' +
       '<div class="q-meta"><span>السؤال ' + num(round.index + 1) + ' من ' + num(round.questions.length) + '</span>' +
-      '<span>الإجابات الصحيحة: ' + num(round.correct) + '</span>' +
+      '<span>الإجابات الصحيحة: <span id="correctCounter">' + num(round.correct) + '</span></span>' +
       (s.timerSeconds > 0 ? '<span class="timer" id="timerBox"></span>' : '') + '</div>' +
       (round.lessons && round.lessons.length
         ? '<p class="row lessons-review-row"><button type="button" class="btn small" id="lessonsBtn">' +
@@ -1037,10 +1037,17 @@
     if (!round.revealed) { round.revealed = true; drawOptions(); }
     var q = round.questions[round.index];
     var isCorrect = choice === q.answerIndex;
-    if (isCorrect) round.correct++;
-    if (!round.answers[round.index]) {
+    /* النتيجة تُحسب من المحاولة الأولى فقط؛ إعادة محاولة التسميع
+       للتدريب ولا تضيف إلى العداد ولا تغيّر النتيجة أو الشهادة. */
+    var firstAttempt = !round.answers[round.index];
+    if (isCorrect && firstAttempt) round.correct++;
+    if (firstAttempt) {
       round.answers[round.index] = { q: q, choice: choice, isCorrect: isCorrect };
     }
+    /* تحديث العداد الظاهر فوراً؛ كان يُرسم عند عرض السؤال فقط
+       فيبقى «صحيحة: 0» بعد إجابة صحيحة حتى السؤال التالي. */
+    var counter = document.getElementById('correctCounter');
+    if (counter) counter.textContent = num(round.correct);
     Array.prototype.forEach.call(document.querySelectorAll('.option'), function (btn, i) {
       btn.disabled = true;
       if (i === q.answerIndex) btn.classList.add('correct');
